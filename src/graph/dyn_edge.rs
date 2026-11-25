@@ -1,5 +1,5 @@
 use super::EdgeKind;
-use crate::property::DynRef;
+use crate::ankurah_patch::DynRef;
 use ankurah::{property::Ref, Model};
 use serde::{Deserialize, Serialize};
 

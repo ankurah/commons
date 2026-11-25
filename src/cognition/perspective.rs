@@ -1,4 +1,4 @@
-use crate::property::SnapshotRef;
+use crate::ankurah_patch::SnapshotRef;
 use ankurah::Model;
 use serde::{Deserialize, Serialize};
 
@@ -24,7 +24,7 @@ pub struct Perspective {
 #[cfg(test)]
 mod tests {
     use super::{Perspective, PerspectiveView};
-    use crate::property::SnapshotRef;
+    use crate::ankurah_patch::SnapshotRef;
     use ankurah::{
         policy::DEFAULT_CONTEXT,
         proto::{Clock, EventId},

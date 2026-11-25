@@ -1,4 +1,4 @@
-use crate::property::DynRef;
+use crate::ankurah_patch::DynRef;
 use ankurah::Model;
 use serde::{Deserialize, Serialize};
 

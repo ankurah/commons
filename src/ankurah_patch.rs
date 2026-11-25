@@ -1,4 +1,7 @@
-//! Property types the namespaces share.
+//! Temporary foundational property types missing from the pinned Ankurah revision.
+//!
+//! These belong in Ankurah rather than the Commons. Keep their stored representations
+//! stable when moving them upstream so existing records remain readable.
 
 use std::collections::BTreeMap;
 

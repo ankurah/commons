@@ -19,7 +19,7 @@ graph     = []
 cognition = []
 work      = []
 messaging = []
-# Conversions between `property::Timestamp` and `jiff::Timestamp`.
+# Conversions between `ankurah_patch::Timestamp` and `jiff::Timestamp`.
 jiff      = ["dep:jiff"]
 
 [dependencies]

@@ -1,5 +1,5 @@
 use super::PhysicalActivity;
-use crate::property::Timestamp;
+use crate::ankurah_patch::Timestamp;
 use ankurah::{property::Ref, Model};
 use serde::{Deserialize, Serialize};
 

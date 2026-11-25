@@ -1,4 +1,4 @@
-use crate::property::Timestamp;
+use crate::ankurah_patch::Timestamp;
 use ankurah::Model;
 use serde::{Deserialize, Serialize};
 

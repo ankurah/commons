@@ -1,5 +1,5 @@
+use crate::ankurah_patch::Timestamp;
 use crate::identity::Principal;
-use crate::property::Timestamp;
 use crate::support::string_enum;
 use ankurah::{property::Ref, Model};
 use serde::{Deserialize, Serialize};
