@@ -68,7 +68,7 @@ fn main() -> ExitCode {
 /// The crate's own sources, where the kept mint lives.
 fn sources() -> PathBuf {
     let mint = Path::new(env!("CARGO_MANIFEST_DIR"));
-    mint.parent().expect("the mint crate sits in the workspace").join("src")
+    mint.parent().expect("the mint crate sits in the workspace").join("src/component")
 }
 
 fn mint(src: &Path) -> Result<(), CommandError> {

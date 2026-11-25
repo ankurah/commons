@@ -74,7 +74,7 @@ fn a_model_declared_anew_is_minted_from_its_declaration_alone() {
     copy(&workspace().join("mint").join("src"), &root.path().join("mint").join("src"));
 
     let src = root.path().join("src");
-    let cognition = src.join("cognition");
+    let cognition = src.join("component/cognition");
     fs::write(cognition.join("hunch.rs"), HUNCH).unwrap();
     edit(&cognition.join("mod.rs"), "mod intuition;\n", "mod hunch;\nmod intuition;\n");
     edit(&cognition.join("mod.rs"), "pub use intuition::*;\n", "pub use hunch::*;\npub use intuition::*;\n");
@@ -98,7 +98,7 @@ fn a_model_declared_anew_is_minted_from_its_declaration_alone() {
     for kept in ["intuition.akev", "intention.akev"] {
         assert_eq!(
             fs::read_to_string(cognition.join(kept)).unwrap(),
-            fs::read_to_string(workspace().join("src/cognition").join(kept)).unwrap()
+            fs::read_to_string(workspace().join("src/component/cognition").join(kept)).unwrap()
         );
     }
     run(root.path(), "verify");

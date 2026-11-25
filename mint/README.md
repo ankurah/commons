@@ -4,7 +4,7 @@ Mints the definitions of the Commons' models and the Commons' kinds of edge, and
 a mint. `mint` writes the creation event of every entity it mints as a block of an
 `.akev` file (`ankurah_commons::akev`), text from which a node builds the very event:
 each model's definitions beside the struct that declares it, and the records of the
-kinds of edge after `EdgeKind`'s definitions, in `src/graph/edge_kind.akev`. `verify`
+kinds of edge after `EdgeKind`'s definitions, in `src/component/graph/edge_kind.akev`. `verify`
 checks those files.
 
 Every creation event is a genesis in the format of the Ankurah revision the workspace
@@ -21,9 +21,9 @@ committed to. Statements about the events can be added later without changing an
     cargo run -p ankurah-commons-mint -- mint [--src <dir>]
     cargo run -p ankurah-commons-mint -- verify [--src <dir>]
 
-Both work on the namespaces' parent directory, the crate's `src/` by default. `mint`
+Both work on the namespaces' parent directory, the crate's `src/component/` by default. `mint`
 replaces the kept mint's files there; git keeps the old ones. A trial run is given a copy
-of `src/` with `--src`. A mint that is to be kept is written into `src/` and committed.
+of `src/component/` with `--src`. A mint that is to be kept is written into `src/component/` and committed.
 
 `verify` exits with a failure, naming the first file that fails and why, unless every
 check below passes.
@@ -62,7 +62,7 @@ attributes that do not read, stop the mint with every file as it was.
 
 It mints a record of each kind of edge in the table in the `graph` namespace's source
 (`EDGE_KINDS`), its name and description, as it mints a definition, and writes it after
-`EdgeKind`'s definitions in `src/graph/edge_kind.akev`. A record is not a definition, so
+`EdgeKind`'s definitions in `src/component/graph/edge_kind.akev`. A record is not a definition, so
 nothing declares its id; `EdgeKind`'s fields declare their properties' ids as every
 model's do.
 
@@ -84,7 +84,7 @@ mint.
 ## The text form
 
 A file is a list of events, one block each, with blank lines between the blocks. The
-first three of `src/cognition/intention.akev`:
+first three of `src/component/cognition/intention.akev`:
 
     [W_PUyePLDVZm5ly-2sTyWjIHyu4zihZ5QWcCUGG-mHY]
     nonce: I-QnwMppDz-TldUGtuitFV23BYGElMoId6A_2Xdqs2s, timestamp: 2026-11-16T02:14:23.846Z
@@ -176,7 +176,7 @@ The crate's `src/namespaces.rs` lists every namespace and the declarations of it
 and gives `graph` the table of edge kinds from that namespace's source. `mint` mints the
 whole list. A test there keeps the list complete, so that a model added to a namespace,
 or a new namespace, cannot be forgotten: for every namespace module, a module of the
-crate's root behind the feature of its own name, it compares the structs the sources in
+`component` module behind the feature of its own name, it compares the structs the sources in
 the module's directory derive `Model` for with the models listed for that namespace, and
 fails naming the first one missing on either side.
 
@@ -186,7 +186,7 @@ listed with no id, and `mint` writes its file and gives its struct and its field
 ids; its file is then added to the seed's list, which the crate's seed test checks.
 
 It relies on one convention more: a model is a struct with `#[derive(Model, ..)]` written
-directly on it, in a file under its namespace's directory in `src/`. A model declared
+directly on it, in a file under its namespace's directory in `src/component/`. A model declared
 any other way is not seen.
 
 ## Known limits

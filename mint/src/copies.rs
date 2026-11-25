@@ -16,7 +16,7 @@ use crate::{minting, placement, writing};
 
 /// The crate's own sources.
 pub fn sources() -> PathBuf {
-    Path::new(env!("CARGO_MANIFEST_DIR")).parent().unwrap().join("src")
+    Path::new(env!("CARGO_MANIFEST_DIR")).parent().unwrap().join("src/component")
 }
 
 /// A copy of the crate's Rust sources, with the kept mint's files.

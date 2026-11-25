@@ -59,15 +59,15 @@ where
     node.import_events(&kept_mint()?).await.map_err(|error| SeedError::Import(Box::new(error)))
 }
 
-/// Each file's path under `src/` and its text, compiled in.
+/// Each file's path under `src/component/` and its text, compiled in.
 macro_rules! kept {
     ($($path:literal),* $(,)?) => {
-        &[$(($path, include_str!($path))),*]
+        &[$(($path, include_str!(concat!("component/", $path)))),*]
     };
 }
 
 /// The kept mint of every namespace this build enables, as compiled into the crate: each
-/// model's `.akev` file, by its path under `src/`.
+/// model's `.akev` file, by its path under `src/component/`.
 const KEPT_MINT: &[&[(&str, &str)]] = &[
     #[cfg(feature = "identity")]
     kept!["identity/identity_binding.akev", "identity/principal.akev"],

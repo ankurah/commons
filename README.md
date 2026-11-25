@@ -19,28 +19,28 @@ the minted ids.
 One crate, `ankurah-commons`, with a module per namespace, one file per model, and
 beside each model's file the `.akev` file of its minted definitions:
 
-    src/cognition/         what parties want, assert, understand, sense and decide:
+    src/component/cognition/         what parties want, assert, understand, sense and decide:
                            intentions, claims, perspectives, intuitions, decisions and
                            expectations
-    src/work/              tasks, the scopes they are worked in, and submissions of
+    src/component/work/              tasks, the scopes they are worked in, and submissions of
                            finished work
-    src/graph/             edges between records, the kinds of edge, and the table of
+    src/component/graph/             edges between records, the kinds of edge, and the table of
                            the kinds the Commons mints
-    src/messaging/         messages and mentions
-    src/identity/          the people and agents who act, and the accounts and
+    src/component/messaging/         messages and mentions
+    src/component/identity/          the people and agents who act, and the accounts and
                            sessions that act as them
-    src/records/           what any record says about its own life, in three groups:
+    src/component/records/           what any record says about its own life, in three groups:
                            lifecycle/ (made, edited, accepted, checked, closed),
                            provenance/ (whose words, made from what) and
                            responsibility/ (waits on whom, owned by whom); and at the
                            top, a note, a deferral and a place among siblings
-    src/health/            physical activity, workouts, distance and heart rate
-    src/text/              parts of documents that someone marked, and words someone
+    src/component/health/            physical activity, workouts, distance and heart rate
+    src/component/text/              parts of documents that someone marked, and words someone
                            said, quoted
-    src/git/               repositories, where a marked part sits in a file and what
+    src/component/git/               repositories, where a marked part sits in a file and what
                            the checkout held when it was marked, and where a body of
                            work happens
-    src/property.rs        the property types the namespaces share: Timestamp, DynRef,
+    src/property/ankurah_patch.rs        the property types the namespaces share: Timestamp, DynRef,
                            SnapshotRef and RefMap
     src/support.rs         what the namespaces share that is not a model or a property
                            type
@@ -139,7 +139,7 @@ that event once and keeping what was minted.
 `graph` namespace's table, and writes each entity's creation event as a block of an
 `.akev` file, text from which a node builds the very event: each model's definitions
 beside the struct that declares it, and the edge kinds' records after `EdgeKind`'s
-definitions in `src/graph/edge_kind.akev`. A mint that is kept is committed to this
+definitions in `src/component/graph/edge_kind.akev`. A mint that is kept is committed to this
 repository, and that text is then the authority. Each creation event names no system
 root and no author, so it is the same entity on every node.
 
