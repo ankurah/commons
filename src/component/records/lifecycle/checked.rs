@@ -22,3 +22,5 @@ pub struct Checked {
     #[property(id = "2oBVJ-u-dW072-V7p5wt6a9foW_7WwUNUqMxiVRU89Q")]
     pub by: Option<Ref<Principal>>,
 }
+
+crate::minted::minted!(Checked, "checked.akev");

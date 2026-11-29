@@ -39,3 +39,5 @@ pub struct Principal {
     #[property(id = "rZShtG3Z-n1Iq4nQOY8jgmhBPc5u57D8adSW4C7JHuU")]
     pub display_name: String,
 }
+
+crate::minted::minted!(Principal, "principal.akev");

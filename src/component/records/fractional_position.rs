@@ -20,3 +20,5 @@ pub struct FractionalPosition {
     #[property(id = "LpXXe33UW5ZuhLTzFdRGS0tsB2_nO8CswNNo77jy82U")]
     pub key: String,
 }
+
+crate::minted::minted!(FractionalPosition, "fractional_position.akev");

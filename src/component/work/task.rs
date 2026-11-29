@@ -50,3 +50,5 @@ pub struct Task {
     #[property(id = "6TM5QGG5VRvtXBSqwdg3-ohmJ1q2BNV_Sb9hlpf8Wfo")]
     pub labels: Json,
 }
+
+crate::minted::minted!(Task, "task.akev");

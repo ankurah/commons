@@ -1,8 +1,8 @@
 [package]
 name    = "ankurah-commons"
 version = "0.0.0"
-edition.workspace = true
-license.workspace = true
+edition = "2021"
+license = "MIT OR Apache-2.0"
 # Not yet: crates.io refuses git dependencies, and this builds against an unreleased
 # revision of Ankurah.
 publish = false
@@ -25,43 +25,23 @@ authority = ["identity"]
 jiff      = ["dep:jiff"]
 
 [dependencies]
-ankurah   = { workspace = true }
-# Operation bytes of any length in `.akev` files, in the base64 of Ankurah's ids.
-base64    = "0.22.1"
-jiff      = { workspace = true, optional = true }
-serde     = { workspace = true }
-strum     = { workspace = true }
-
-[dev-dependencies]
-# Registration by a node that a declaration is sent to, to compare the mint with.
-ankurah-connector-local-process = { workspace = true }
-ankurah-storage-sled   = { workspace = true }
-ankurah-storage-sqlite = { workspace = true }
-serde_json             = "1"
-# The guard on the list of models reads the namespaces' sources.
-syn                    = { workspace = true }
-tempfile               = { workspace = true }
-tokio                  = { version = "1", features = ["macros", "rt"] }
-
-[workspace]
-resolver = "2"
-members  = ["mint"]
-
-[workspace.package]
-edition = "2021"
-license = "MIT OR Apache-2.0"
-
-[workspace.dependencies]
 # Ankurah's main at c8df01cc, where a node imports events made outside it. An application
 # that uses this crate pins the same revision: crates from two revisions would not share
 # Ankurah's types.
-ankurah = { git = "https://github.com/ankurah/ankurah", rev = "c8df01cc9354a1236d36443476baf7dc65f8ddee", features = ["derive"] }
-ankurah-connector-local-process = { git = "https://github.com/ankurah/ankurah", rev = "c8df01cc9354a1236d36443476baf7dc65f8ddee" }
-ankurah-storage-sled = { git = "https://github.com/ankurah/ankurah", rev = "c8df01cc9354a1236d36443476baf7dc65f8ddee" }
-ankurah-storage-sqlite = { git = "https://github.com/ankurah/ankurah", rev = "c8df01cc9354a1236d36443476baf7dc65f8ddee" }
-jiff      = { version = "0.2", default-features = false, features = ["std"] }
+ankurah   = { git = "https://github.com/ankurah/ankurah", rev = "c8df01cc9354a1236d36443476baf7dc65f8ddee", features = ["derive"] }
+# Operation bytes of any length in `.akev` files, in the base64 of Ankurah's ids.
+base64    = "0.22.1"
+jiff      = { version = "0.2", default-features = false, features = ["std"], optional = true }
 serde     = { version = "1", features = ["derive"] }
 strum     = { version = "0.26", features = ["derive"] }
-syn       = { version = "2", features = ["full"] }
-tempfile  = "3"
-thiserror = "2"
+
+[dev-dependencies]
+# Registration by a node that a declaration is sent to, to compare `registration` with.
+ankurah-connector-local-process = { git = "https://github.com/ankurah/ankurah", rev = "c8df01cc9354a1236d36443476baf7dc65f8ddee" }
+ankurah-storage-sled   = { git = "https://github.com/ankurah/ankurah", rev = "c8df01cc9354a1236d36443476baf7dc65f8ddee" }
+ankurah-storage-sqlite = { git = "https://github.com/ankurah/ankurah", rev = "c8df01cc9354a1236d36443476baf7dc65f8ddee" }
+# The nonce of an event that a struct's mint does not hold yet.
+rand                   = "0.9"
+serde_json             = "1"
+tempfile               = "3"
+tokio                  = { version = "1", features = ["macros", "rt"] }

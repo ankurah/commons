@@ -26,3 +26,5 @@ pub struct DynEdge {
     #[property(id = "AM6khFY5gCeYKwfho882j6c8asrno5Br7uGDxPD1V1A")]
     pub kind: Ref<EdgeKind>,
 }
+
+crate::minted::minted!(DynEdge, "dyn_edge.akev");

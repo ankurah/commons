@@ -14,3 +14,5 @@ pub struct Expiry {
     #[property(id = "1x-_L3uXhdgnpj75fJ0nA6DO85-1QVMf4Z9_1oghaVo")]
     pub expires: Timestamp,
 }
+
+crate::minted::minted!(Expiry, "expiry.akev");

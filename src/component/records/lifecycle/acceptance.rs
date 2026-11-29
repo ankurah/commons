@@ -36,3 +36,5 @@ pub struct Acceptance {
     #[property(id = "Mwc6ua0n6wjoNYPAup2fX7ElTgcbsfLRayVPKJXgrfU")]
     pub answered: Option<Timestamp>,
 }
+
+crate::minted::minted!(Acceptance, "acceptance.akev");

@@ -15,3 +15,5 @@ pub struct Assignment {
     #[property(id = "uKkGmHREKBdvRC_7KBRDD39CrOmZ3pvQYriyC0_vrVg")]
     pub assigned_by: Option<Ref<Principal>>,
 }
+
+crate::minted::minted!(Assignment, "assignment.akev");

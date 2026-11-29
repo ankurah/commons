@@ -13,3 +13,5 @@ pub struct Ownership {
     #[property(id = "HZGDHguUBj2jRPaUFU-stkebCMx7zMxQP2GSb6MpjAI")]
     pub owner: Ref<Principal>,
 }
+
+crate::minted::minted!(Ownership, "ownership.akev");

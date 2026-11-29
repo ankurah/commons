@@ -51,3 +51,5 @@ pub struct CheckoutState {
     #[property(id = "ZBwXXXJKG8hZfNRhFaSpvlEKGnnRegDYMM9SMTANFZA")]
     pub pieces: Json,
 }
+
+crate::minted::minted!(CheckoutState, "checkout_state.akev");

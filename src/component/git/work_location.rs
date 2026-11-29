@@ -22,3 +22,5 @@ pub struct WorkLocation {
     #[property(id = "-Ba421-NnCBV4M5pjXZvbjzM9x7-TxPHhAoetaHjPpQ")]
     pub branches: Json,
 }
+
+crate::minted::minted!(WorkLocation, "work_location.akev");

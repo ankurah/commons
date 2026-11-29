@@ -25,3 +25,5 @@ pub struct Decision {
     #[property(id = "mJKAzxaKJqrIIT1vpLxwEa-lETHbrl1uNTPppxOPnJs")]
     pub consequences: Option<String>,
 }
+
+crate::minted::minted!(Decision, "decision.akev");

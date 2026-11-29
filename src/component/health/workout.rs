@@ -8,3 +8,5 @@ use serde::{Deserialize, Serialize};
 #[model(id = "k68MpVbs8iiCtqo4_SlGSvFl4QK6kQuF9ZKJUym5AN8")]
 #[model(no_ffi)]
 pub struct Workout {}
+
+crate::minted::minted!(Workout, "workout.akev");

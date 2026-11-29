@@ -19,3 +19,5 @@ pub struct ScopeMember {
     #[property(id = "BUOsJUxEF6QSukhIAyzz02lxSi1FFz5bgaB9gAid_AU")]
     pub scope: Ref<Scope>,
 }
+
+crate::minted::minted!(ScopeMember, "scope_member.akev");

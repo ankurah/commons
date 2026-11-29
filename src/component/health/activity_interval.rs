@@ -23,3 +23,5 @@ pub struct ActivityInterval {
     #[property(id = "8r9hmQ1kkKu8Q6kIZvNP7RTeufbAj8wSXwlY_8n7hSE")]
     pub ended_at: Option<Timestamp>,
 }
+
+crate::minted::minted!(ActivityInterval, "activity_interval.akev");

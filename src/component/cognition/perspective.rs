@@ -21,10 +21,12 @@ pub struct Perspective {
     pub words: String,
 }
 
+crate::minted::minted!(Perspective, "perspective.akev");
+
 #[cfg(test)]
 mod tests {
     use super::{Perspective, PerspectiveView};
-    use crate::ankurah_patch::SnapshotRef;
+    use crate::{ankurah_patch::SnapshotRef, Minted};
     use ankurah::{
         policy::DEFAULT_CONTEXT,
         proto::{Clock, EventId},
@@ -37,7 +39,7 @@ mod tests {
     async fn a_fetch_by_the_entity_a_perspective_is_of_finds_it() {
         let node = Node::new_durable(Arc::new(SledStorageEngine::new_test().unwrap()), PermissiveAgent::new());
         node.system.create().await.unwrap();
-        crate::seed(&node).await.unwrap();
+        crate::seed(&node, &[Perspective::MINT]).await.unwrap();
         let context = node.context_async(DEFAULT_CONTEXT).await.unwrap();
         let [intention, claim] = [1, 2].map(|byte| EntityId::from_bytes([byte; 32]));
         let head = Clock::new(vec![(1, EventId::from_bytes([3; 32]))]).unwrap();

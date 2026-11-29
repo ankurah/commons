@@ -20,3 +20,5 @@ pub struct HeartRate {
     #[property(id = "ytJOMFpTSDNnNW7N0RR9ejzzPkjKIB00dgaKZQC4XF0")]
     pub beats_per_minute: f64,
 }
+
+crate::minted::minted!(HeartRate, "heart_rate.akev");

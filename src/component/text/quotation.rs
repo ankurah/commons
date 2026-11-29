@@ -23,3 +23,5 @@ pub struct Quotation {
     #[property(id = "1B3hxhMRFIWLZG1i3NS3Rixs_kI88YL13FJbcKfbX5o")]
     pub source: Option<DynRef>,
 }
+
+crate::minted::minted!(Quotation, "quotation.akev");

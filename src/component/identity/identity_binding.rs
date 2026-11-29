@@ -19,3 +19,5 @@ pub struct IdentityBinding {
     #[property(id = "TCCXz_n-W51q-SN5hHb2Hr_1GkvdzN1EzCK1z0KOkrU")]
     pub subject: String,
 }
+
+crate::minted::minted!(IdentityBinding, "identity_binding.akev");

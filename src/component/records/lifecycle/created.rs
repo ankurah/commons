@@ -14,3 +14,5 @@ pub struct Created {
     #[property(id = "c6pglo2jowz4GSblapVg9Lwz6309q0PiNsw64oAWP3s")]
     pub by: Ref<Principal>,
 }
+
+crate::minted::minted!(Created, "created.akev");

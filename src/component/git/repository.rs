@@ -17,3 +17,5 @@ pub struct Repository {
     #[property(id = "OCYYRQ-gzPS2FsSmzOuxd5BuGl-dxYDYBBa-9c-3A2Q")]
     pub default_branch: String,
 }
+
+crate::minted::minted!(Repository, "repository.akev");

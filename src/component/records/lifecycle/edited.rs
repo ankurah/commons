@@ -20,3 +20,5 @@ pub struct Edited {
     #[property(id = "bU9rfGhXCIhhq3gGRTkkSP_pGENGUpwUspLpg-wlu_w")]
     pub by: Option<Ref<Principal>>,
 }
+
+crate::minted::minted!(Edited, "edited.akev");

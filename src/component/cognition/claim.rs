@@ -18,3 +18,5 @@ pub struct Claim {
     #[property(id = "ScTsNP3ag-Kl8VkaqkUFRYFTqWqvcId6maYzX2kgqEc")]
     pub words: String,
 }
+
+crate::minted::minted!(Claim, "claim.akev");
