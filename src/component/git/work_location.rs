@@ -7,7 +7,7 @@ use serde::{Deserialize, Serialize};
 use super::Repository;
 
 /// Where a body of work happens in git. Added to an entity that also carries
-/// `Scope`, from the `work` namespace, when the scope is first given a place.
+/// `Scope`, from the `scopes` namespace, when the scope is first given a place.
 #[derive(Model, Debug, Clone, Serialize, Deserialize)]
 #[model(label = "git.work_location")]
 #[model(id = "R8za6z12K9IMC6UQcO-7xxzfAEO19W1nOd-5-bTOpB4")]

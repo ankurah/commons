@@ -196,7 +196,7 @@ mod tests {
         }
         let value_types: BTreeSet<&str> = declared.iter().map(|(value_type, _)| *value_type).collect();
         let backends: BTreeSet<&str> = declared.iter().map(|(_, backend)| *backend).collect();
-        assert_eq!(value_types, BTreeSet::from(["bool", "entityid", "f64", "i64", "json", "string"]));
+        assert_eq!(value_types, BTreeSet::from(["binary", "bool", "entityid", "f64", "i64", "json", "string"]));
         assert_eq!(backends, BTreeSet::from(["lww", "yrs"]));
     }
 

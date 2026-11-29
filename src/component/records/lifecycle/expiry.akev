@@ -1,0 +1,23 @@
+[R1jofUBwKVRThrIA4_8OOFStGQINg2hXFI75e8qKxHU]
+nonce: 7Ql1V807FMh1pGKZjql15LEKXI4nKd9M-u8LBGbkMuo, timestamp: 2026-11-29T08:37:05.206Z
+lww: { label: "org.ankurah.commons.records.expiry", name: "Expiry" }, member: system:model
+
+[1x-_L3uXhdgnpj75fJ0nA6DO85-1QVMf4Z9_1oghaVo]
+nonce: -uTmXKBdHaBIHEUwsE9GZau60oKm1jn8yG1htehzO9A, timestamp: 2026-11-29T08:37:05.206Z
+lww: {
+    name: "expires"
+    backend: "lww"
+    value_type: "i64"
+    minted_for: $org.ankurah.commons.records.expiry
+    target_model: none
+}
+member: system:property
+
+[IVgVUx1LCgW2E6lsJ6TZ6LE3uW4UXiQHn3QxaPdXjXc]
+nonce: MPr55Q47gKuSFjYqTzMhi8pkAIge3CXwssde9lDv6no, timestamp: 2026-11-29T08:37:05.206Z
+lww: {
+    model: $org.ankurah.commons.records.expiry
+    property: $expires
+    optional: false
+}
+member: system:model-property

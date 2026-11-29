@@ -9,7 +9,7 @@ publish = false
 
 [features]
 default   = ["identity"]
-full      = ["identity", "records", "health", "text", "git", "graph", "cognition", "work", "messaging"]
+full      = ["identity", "records", "health", "text", "git", "graph", "cognition", "work", "messaging", "scopes", "authority"]
 identity  = []
 records   = ["identity"]
 health    = ["identity"]
@@ -17,8 +17,10 @@ text      = []
 git       = []
 graph     = []
 cognition = []
-work      = []
+work      = ["scopes"]
 messaging = []
+scopes    = []
+authority = ["identity"]
 # Conversions between `ankurah_patch::Timestamp` and `jiff::Timestamp`.
 jiff      = ["dep:jiff"]
 
