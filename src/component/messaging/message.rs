@@ -23,3 +23,5 @@ pub struct Message {
     #[property(id = "DmnIbHs6iAFp2EXXJZlGidreEH6iHOB9aH-DrqLjS4A")]
     pub thread: Option<Ref<Message>>,
 }
+
+crate::minted::minted!(Message, "message.akev");

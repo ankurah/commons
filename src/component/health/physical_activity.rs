@@ -24,3 +24,5 @@ pub struct PhysicalActivity {
     #[property(id = "twq-dRs3zzexHZ6JoB4n-tdQQtJXiHZj-7TrThDiLn8")]
     pub ended_at: Option<Timestamp>,
 }
+
+crate::minted::minted!(PhysicalActivity, "physical_activity.akev");

@@ -23,3 +23,5 @@ pub struct Mention {
     #[property(id = "iSVc8q7vV0139lJjIz0xkyq5TnN-O0p8Dk36oBSyacg")]
     pub added_by_edit: bool,
 }
+
+crate::minted::minted!(Mention, "mention.akev");

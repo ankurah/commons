@@ -21,3 +21,5 @@ pub struct KeyOwnership {
     #[property(id = "jbrFSa2ZmHqna7ILCFfFSMs8sJfEoWZh6UE1cywJsvA")]
     pub key: Identity,
 }
+
+crate::minted::minted!(KeyOwnership, "key_ownership.akev");

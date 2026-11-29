@@ -14,3 +14,5 @@ pub struct Attribution {
     #[property(id = "ndaehucnhocM6kSFp8JbyzUw2xoyM5Z7PzouhPAnkNE")]
     pub speaker: Option<Ref<Principal>>,
 }
+
+crate::minted::minted!(Attribution, "attribution.akev");

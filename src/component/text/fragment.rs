@@ -25,3 +25,5 @@ pub struct Fragment {
     #[property(id = "3j341mhVVNM7K-TG7Zq15gkbgPtTEvLfVJAj3eRAw5s")]
     pub context_after: String,
 }
+
+crate::minted::minted!(Fragment, "fragment.akev");

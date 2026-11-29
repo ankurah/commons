@@ -19,3 +19,5 @@ pub struct Intuition {
     #[property(id = "yvmPI59mrZ-Z7S3YywCHXIvBpFCgoo3po5yRIJhRrUg")]
     pub words: String,
 }
+
+crate::minted::minted!(Intuition, "intuition.akev");

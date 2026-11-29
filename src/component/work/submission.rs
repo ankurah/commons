@@ -21,3 +21,5 @@ pub struct Submission {
     #[property(id = "V23FeeQTh0UT5en2HGOV5lYIGu6ZXBAnmSPgCisvinI")]
     pub evidence: String,
 }
+
+crate::minted::minted!(Submission, "submission.akev");

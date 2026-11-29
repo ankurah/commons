@@ -179,23 +179,39 @@ mod tests {
         }
     }
 
-    /// Every model of the Commons, registered for the first time by a durable node, is what
-    /// `definitions` makes of its declaration, but for the root the node names. Between them
-    /// the models declare every value type and both backends a definition holds, so that a
-    /// change in how Ankurah encodes any of them fails here.
-    #[cfg(feature = "full")]
+    /// A model that declares every value type a definition holds today, and both backends.
+    #[derive(Model, Debug, Clone)]
+    #[model(label = "example.every_value_type")]
+    #[model(no_ffi)]
+    pub struct EveryValueType {
+        #[active_type(LWW)]
+        pub string: String,
+        #[active_type(YrsString)]
+        pub text: String,
+        #[active_type(LWW)]
+        pub integer: i64,
+        #[active_type(LWW)]
+        pub float: f64,
+        #[active_type(LWW)]
+        pub flag: Option<bool>,
+        pub reference: ankurah::property::Ref<EveryValueType>,
+        pub json: ankurah::property::Json,
+        #[active_type(LWW)]
+        pub bytes: crate::ankurah_patch::Identity,
+    }
+
+    /// A model registered for the first time by a durable node is what `definitions` makes
+    /// of its declaration, but for the root the node names. The model declares every value
+    /// type and both backends a definition holds, so that a change in how Ankurah encodes any
+    /// of them fails here.
     #[tokio::test]
-    async fn every_model_is_made_as_a_node_registers_it_but_for_the_root() {
+    async fn a_model_is_made_as_a_node_registers_it_but_for_the_root() {
         use std::collections::BTreeSet;
         let (registrar, requester, _connection) = registrar().await;
-        let mut declared = BTreeSet::new();
-        for model in crate::namespaces::NAMESPACES.iter().flat_map(|namespace| namespace.models) {
-            let descriptor = model();
-            made_as_registered(&registrar, descriptor, &register(&requester, &registrar, descriptor).await).await;
-            declared.extend(descriptor.properties.iter().map(|property| (property.value_type, property.backend)));
-        }
-        let value_types: BTreeSet<&str> = declared.iter().map(|(value_type, _)| *value_type).collect();
-        let backends: BTreeSet<&str> = declared.iter().map(|(_, backend)| *backend).collect();
+        let descriptor = EveryValueType::descriptor();
+        made_as_registered(&registrar, descriptor, &register(&requester, &registrar, descriptor).await).await;
+        let value_types: BTreeSet<&str> = descriptor.properties.iter().map(|property| property.value_type).collect();
+        let backends: BTreeSet<&str> = descriptor.properties.iter().map(|property| property.backend).collect();
         assert_eq!(value_types, BTreeSet::from(["binary", "bool", "entityid", "f64", "i64", "json", "string"]));
         assert_eq!(backends, BTreeSet::from(["lww", "yrs"]));
     }

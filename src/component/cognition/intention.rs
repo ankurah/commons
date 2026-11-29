@@ -18,3 +18,5 @@ pub struct Intention {
     #[property(id = "iDl_GO55nXHHAgtTXOPJFECE_Luscg5XcT5LYRTyiv0")]
     pub description: String,
 }
+
+crate::minted::minted!(Intention, "intention.akev");

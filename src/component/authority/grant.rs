@@ -49,3 +49,5 @@ pub struct Grant {
     #[property(id = "pxBpfG5atLQpRftY9jouTjy1sxG0xld1W6rpYXiOfA4")]
     pub targets: RefList,
 }
+
+crate::minted::minted!(Grant, "grant.akev");

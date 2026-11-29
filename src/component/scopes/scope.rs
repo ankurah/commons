@@ -19,3 +19,5 @@ pub struct Scope {
     #[property(id = "Plt5j-bbvzLDTdpgDGcNwEr5E9DfN5UU98Ncmapejg4")]
     pub title: String,
 }
+
+crate::minted::minted!(Scope, "scope.akev");

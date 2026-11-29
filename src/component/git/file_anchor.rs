@@ -33,3 +33,5 @@ pub struct FileAnchor {
     #[property(id = "s020MccN2-1qqZN4dY2NxysLctzBTdb7N3poLdCPtck")]
     pub whole_file: bool,
 }
+
+crate::minted::minted!(FileAnchor, "file_anchor.akev");

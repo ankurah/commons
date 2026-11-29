@@ -33,3 +33,5 @@ pub struct Closed {
     #[property(id = "pvDpaO5E8DWlt4Ik9_xOzXknPydsdnT-8n2iYnBuLBc")]
     pub reason: Option<String>,
 }
+
+crate::minted::minted!(Closed, "closed.akev");

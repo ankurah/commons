@@ -19,6 +19,8 @@ pub struct EdgeKind {
     pub description: String,
 }
 
+crate::minted::minted!(EdgeKind, "edge_kind.akev", &super::kinds());
+
 /// The kinds of edge the Commons mints, as `EdgeKind` records: each kind's
 /// name, and its description, which says which way an edge of it runs and
 /// what its ends may be.
@@ -61,3 +63,13 @@ pub const EDGE_KINDS: &[(&str, &str)] = &[
          of changes to it. It gives no power over the intention's words.",
     ),
 ];
+
+/// The record of each kind in the table, which `EdgeKind`'s mint holds after its definitions.
+#[cfg(test)]
+fn kinds() -> Vec<crate::minted::check::Record> {
+    let record = |&(name, description): &(&'static str, &'static str)| crate::minted::check::Record {
+        name,
+        values: vec![("name", name.to_owned().into()), ("description", description.to_owned().into())],
+    };
+    EDGE_KINDS.iter().map(record).collect()
+}

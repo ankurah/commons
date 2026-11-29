@@ -18,20 +18,22 @@ The crate currently depends on an unreleased Ankurah revision. Consumers must us
 the same revision listed in [Cargo.toml](Cargo.toml) so their Ankurah types match.
 
 Enable the namespace features your application uses. `identity` is enabled by
-default; `full` enables every namespace. Features select what is compiled and
-seeded, while all builds use the same minted IDs. The optional `jiff` feature adds
+default; `full` enables every namespace. Features select what is compiled, while
+all builds use the same minted IDs. The optional `jiff` feature adds
 checked conversions between the timestamp property and `jiff::Timestamp`.
 
-After initializing a durable node, seed it before creating, reading, querying or
-otherwise binding any Commons component:
+After initializing a durable node, seed it with the mint of every component the
+application uses, before creating, reading, querying or otherwise binding any of them:
 
 ```rust
-ankurah_commons::seed(&node).await?;
+use ankurah_commons::{identity::Principal, scopes::Scope, seed, Minted};
+
+seed(&node, &[Principal::MINT, Scope::MINT]).await?;
 ```
 
-Seeding imports the definitions kept in this repository. It is safe to repeat at
-each startup, including when a later build enables more namespaces. Without the
-seed, a component cannot resolve its declared ID.
+Seeding imports those components' definitions, which are kept in this repository. It is
+safe to repeat at each startup, and with more components than before. Without it, a
+component cannot resolve its declared ID.
 
 Every component is marked `no_ffi`, so the derive generates no JavaScript or Swift
 bindings for it. The crate depends on neither binding library, so without the mark
@@ -39,39 +41,47 @@ it would not compile in a build that turns on Ankurah's `wasm` or `uniffi` deriv
 
 ## Shared identities
 
-Each component's Rust declaration sits beside an `.akev` file containing the
-creation events for its component and property definitions. The declaration names
-those entities with `#[model(id = "...")]` and `#[property(id = "...")]`.
+Each component's Rust declaration sits beside an `.akev` file containing the creation
+events for its component and property definitions: its mint. The declaration names
+those entities with `#[model(id = "...")]` and `#[property(id = "...")]`, and a
+`minted!` line after the struct ties the two together.
 
 Those IDs come from the kept events, not from a local registration or a field's
-position. Every seeded node therefore binds the same definitions. The mint is
-unsigned; this repository is its source of trust. The definitions are still draft.
+position. Every node seeded with a component's mint therefore binds the same
+definitions. A mint is unsigned; this repository is its source of trust. The
+definitions are still draft.
 
-The [mint documentation](mint/README.md) explains the event format, how IDs are
-preserved, what verification establishes, and the limits on changing definitions.
+The [`akev` module](src/akev/mod.rs) documents the event format, and the
+[`minted` module](src/minted.rs) what a mint is and the limits on changing definitions.
 
 ## Adding or changing a component
 
-Keep the definition and its semantics together in its namespace. Register it in
-the namespace module and [namespace inventory](src/namespaces.rs). For a new
-namespace, expose its module in [component/mod.rs](src/component/mod.rs), add its
-Cargo feature, and include that feature in `full`, which the mint tool enables.
-Then mint its definitions:
+Keep the definition and its semantics together in its namespace, and export it from
+the namespace module. For a new namespace, expose its module in
+[component/mod.rs](src/component/mod.rs), add its Cargo feature, and include that
+feature in `full`. Label a new component `org.ankurah.commons.<namespace>.<name>`.
 
-```sh
-cargo run -p ankurah-commons-mint -- mint
+Give the struct its mint where it is declared. Create an empty `.akev` file beside
+its source, and after the struct write:
+
+```rust
+crate::minted::minted!(Expiry, "expiry.akev");
 ```
 
-Add a new component's generated `.akev` file to [the seed inventory](src/seed.rs),
-and check the result:
+That line also gives the struct a test, which fails until the file states exactly
+what the struct declares. Run that one test with `ANKURAH_COMMONS_MINT` set, and it
+writes the file:
 
 ```sh
-cargo run -p ankurah-commons-mint -- verify
-cargo test --workspace --all-features
+ANKURAH_COMMONS_MINT=1 cargo test --all-features expiry::mint
 ```
 
-Review changes to declarations and generated identities together. Minting unchanged
-declarations preserves their events and IDs.
+The failure prints the `#[model(id = "...")]` and `#[property(id = "...")]`
+attributes to add to the struct. With them the test passes.
+
+A struct whose declaration changes is minted the same way: the events it still needs
+keep their IDs, and only what changed is drawn anew. Nothing mints the whole crate.
+Review a declaration and its mint together.
 
 ## Temporary Ankurah support
 

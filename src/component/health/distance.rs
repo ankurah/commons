@@ -13,3 +13,5 @@ pub struct Distance {
     #[property(id = "-_XFMjEA3xhBpOIqiv0OUIn9vmMqK2UK6BguEcnF36E")]
     pub meters: measure::Distance,
 }
+
+crate::minted::minted!(Distance, "distance.akev");

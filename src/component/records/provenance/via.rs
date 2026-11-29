@@ -16,3 +16,5 @@ pub struct Via {
     #[property(id = "TPAZQ-engXvv1VeoJ2lTtWwXtmL04IoKDBK2Qaq6cEw")]
     pub via: RefMap,
 }
+
+crate::minted::minted!(Via, "via.akev");

@@ -16,3 +16,5 @@ pub struct Deferred {
     #[property(id = "cBqg4i8tL80d6sgbESlAI-EBlHUYYA5LIbGAxLAFdbU")]
     pub until: Option<Timestamp>,
 }
+
+crate::minted::minted!(Deferred, "deferred.akev");

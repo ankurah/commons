@@ -29,3 +29,5 @@ pub struct HeartRateSummary {
     #[property(id = "68fkGWZswuO6Ma0iv0R7bSjOlsIn2-cCcrIkj3pI0Sg")]
     pub max_bpm: f64,
 }
+
+crate::minted::minted!(HeartRateSummary, "heart_rate_summary.akev");

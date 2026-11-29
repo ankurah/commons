@@ -33,3 +33,5 @@ pub struct Expectation {
     #[property(id = "vxuIJYLjnpovF7oIw9eD8oTqGCJtGb2acsw_NISKEk4")]
     pub probability: Option<i64>,
 }
+
+crate::minted::minted!(Expectation, "expectation.akev");
