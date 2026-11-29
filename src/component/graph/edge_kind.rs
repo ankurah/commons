@@ -44,6 +44,7 @@ pub const EDGE_KINDS: &[(&str, &str)] = &[
     ),
     ("depends_on", "From a task to a task: the first is not ready until the second is done."),
     ("subtask_of", "From a task to a task: the first is part of the second."),
+    ("subscope_of", "From a scope to a scope: the first is part of the second. A scope may be part of several; no cycles."),
     ("worked_in", "From a task to a scope: the task's work happens in the scope."),
     ("step_of", "From any record to a task: the first is a step of the task's checklist."),
     ("duplicates", "From a task to a task: both are the same work."),

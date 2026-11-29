@@ -11,9 +11,11 @@ mod checked;
 mod closed;
 mod created;
 mod edited;
+mod expiry;
 
 pub use acceptance::*;
 pub use checked::*;
 pub use closed::*;
 pub use created::*;
 pub use edited::*;
+pub use expiry::*;

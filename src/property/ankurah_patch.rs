@@ -3,16 +3,39 @@
 //! These belong in Ankurah rather than the Commons. Keep their stored representations
 //! stable when moving them upstream so existing records remain readable.
 
+mod identity;
+
 use std::collections::BTreeMap;
 
 use ankurah::{property::PropertyError, proto::Clock, value::Value, EntityId, Property};
 use serde::{de::DeserializeOwned, Deserialize, Serialize};
+
+pub use identity::{Identity, InvalidIdentity};
 
 /// A reference to a record of any model, for a field whose target is not one
 /// model, such as either end of an edge. A field whose target is one model is
 /// a `Ref` to that model instead.
 // TODO: Ankurah's own reference to a record of any model, once it has one.
 pub type DynRef = EntityId;
+
+/// References to entities of any component, stored as a JSON array of full
+/// entity IDs in base64. This is an LWW value, not a CRDT set: editing the list
+/// replaces it. An empty list names nothing, never every entity.
+#[derive(Debug, Clone, Default, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(transparent)]
+pub struct RefList(pub Vec<DynRef>);
+
+impl Property for RefList {
+    const VALUE_TYPE: &'static str = "json";
+
+    fn into_value(&self) -> Result<Option<Value>, PropertyError> {
+        into_json(self)
+    }
+
+    fn from_value(value: Option<Value>) -> Result<Self, PropertyError> {
+        from_json(value, "RefList")
+    }
+}
 
 /// A reference to a record as it was at a given head, so that what refers to
 /// it says which version it read. Stored as JSON, `{"entity": <the record's
@@ -150,13 +173,26 @@ impl std::error::Error for SubMillisecondError {}
 
 #[cfg(test)]
 mod tests {
-    use super::{RefMap, SnapshotRef, Timestamp};
+    use super::{RefList, RefMap, SnapshotRef, Timestamp};
     use ankurah::{
         proto::{Clock, EventId},
         value::Value,
         EntityId, Property,
     };
     use serde_json::json;
+
+    #[test]
+    fn reference_lists_store_entity_ids_and_reject_positions_or_bad_ids() {
+        let ids = RefList(vec![EntityId::from_bytes([1; 32]), EntityId::from_bytes([2; 32])]);
+        let stored = ids.into_value().unwrap();
+        assert_eq!(stored, Some(Value::Json(json!(ids.0.iter().map(EntityId::to_base64).collect::<Vec<_>>()))));
+        assert_eq!(RefList::from_value(stored).unwrap(), ids);
+        assert_eq!(RefList::from_value(Some(Value::Json(json!([])))).unwrap(), RefList::default());
+        for value in [json!([0, 1]), json!(["not an entity id"]), json!({})] {
+            assert!(RefList::from_value(Some(Value::Json(value))).is_err());
+        }
+        assert!(RefList::from_value(None).is_err());
+    }
 
     // A field that held Unix milliseconds as an i64 reads its old values as timestamps.
     #[test]

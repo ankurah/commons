@@ -114,6 +114,14 @@ lww: {
 }
 member: $graph.edge_kind
 
+[M06z_g62YdENR0mMSWEgDDJ1JfmSiGWqw9B_lXujnbk]
+nonce: KbJ9ZGbveMSvTMppWCgODpoyv-5kK7kA6iQva_VIMDs, timestamp: 2026-11-29T08:37:05.213Z
+lww: {
+    $name: "subscope_of"
+    $description: "From a scope to a scope: the first is part of the second. A scope may be part of several; no cycles."
+}
+member: $graph.edge_kind
+
 [Y6v74d6BVSnFWPZNSXedeeA47ES_a6h8rosrJ-ZvJ5Q]
 nonce: 1sMQjWGKVpIiOCxWMLu9saOuTGWIK1PSZL7923dxfnk, timestamp: 2026-11-16T02:14:23.699Z
 lww: {

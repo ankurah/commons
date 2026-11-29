@@ -6,10 +6,10 @@
 //! from the `records` namespace, added to the same entity. How records
 //! connect is the `graph` namespace's edges.
 
-mod scope;
 mod submission;
 mod task;
 
-pub use scope::*;
+// The shared scope type, kept available at its original import path.
+pub use crate::scopes::{Scope, ScopeMut, ScopeView};
 pub use submission::*;
 pub use task::*;

@@ -36,10 +36,18 @@ pub(crate) const fn declared<M: Model>() -> Declaration {
 /// Every namespace this build enables, in the order the crate lists them, and each one's
 /// models in the order its module declares them.
 pub const NAMESPACES: &[Namespace] = &[
+    #[cfg(feature = "authority")]
+    Namespace { name: "authority", models: &[declared::<crate::authority::Grant>()], edge_kinds: None },
+    #[cfg(feature = "scopes")]
+    Namespace { name: "scopes", models: &[declared::<crate::scopes::Scope>(), declared::<crate::scopes::ScopeMember>()], edge_kinds: None },
     #[cfg(feature = "identity")]
     Namespace {
         name: "identity",
-        models: &[declared::<crate::identity::IdentityBinding>(), declared::<crate::identity::Principal>()],
+        models: &[
+            declared::<crate::identity::IdentityBinding>(),
+            declared::<crate::identity::KeyOwnership>(),
+            declared::<crate::identity::Principal>(),
+        ],
         edge_kinds: None,
     },
     #[cfg(feature = "records")]
@@ -53,6 +61,7 @@ pub const NAMESPACES: &[Namespace] = &[
             declared::<crate::records::Closed>(),
             declared::<crate::records::Created>(),
             declared::<crate::records::Edited>(),
+            declared::<crate::records::Expiry>(),
             declared::<crate::records::Note>(),
             declared::<crate::records::Attribution>(),
             declared::<crate::records::Via>(),
@@ -107,11 +116,7 @@ pub const NAMESPACES: &[Namespace] = &[
         edge_kinds: None,
     },
     #[cfg(feature = "work")]
-    Namespace {
-        name: "work",
-        models: &[declared::<crate::work::Scope>(), declared::<crate::work::Submission>(), declared::<crate::work::Task>()],
-        edge_kinds: None,
-    },
+    Namespace { name: "work", models: &[declared::<crate::work::Submission>(), declared::<crate::work::Task>()], edge_kinds: None },
     #[cfg(feature = "messaging")]
     Namespace {
         name: "messaging",

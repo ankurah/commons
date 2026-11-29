@@ -1,177 +1,81 @@
 # Ankurah Commons
 
-Definitions of models and their properties that Ankurah applications can share, so
-that two applications, or two nodes, mean the same thing by "a message" or "a task".
+Shared component definitions for applications built on Ankurah. Using the same
+components and property IDs lets applications agree on what their records mean.
 
-**Status: draft, with a mint kept, and no id final.** The draft covers models
-used by Fwd Centaur and proposed by BLE Activity Logger. The definitions of every model
-in the nine namespaces, 39 models with 107 properties and their links, and the 20 kinds
-of edge in the `graph` namespace's table are minted, unsigned, in the `.akev` files
-beside the structs, in the format of the Ankurah revision this crate builds against.
+A component describes one aspect of an entity. A part is its own component when
+some entities carry it and others do not, or when several kinds of record share it.
+Applications compose components on an entity and enforce their own authorization
+policies. Recording ownership or a grant does not enforce that policy by itself.
 
-The crate builds against a revision of Ankurah's main named in `Cargo.toml`, where a
-node imports events made outside it. An application that uses the crate pins the same
-revision, and seeds its node with the kept mint (see Seeding) so that the models take
-the minted ids.
+Component definitions live under `src/component/`, with their minted `.akev`
+files beside them. Reusable property value types live under `src/property/`;
+for example, a component can declare a field of type `property::measure::Distance`.
 
-## Layout
+## Using the crate
 
-One crate, `ankurah-commons`, with a module per namespace, one file per model, and
-beside each model's file the `.akev` file of its minted definitions:
+The crate currently depends on an unreleased Ankurah revision. Consumers must use
+the same revision listed in [Cargo.toml](Cargo.toml) so their Ankurah types match.
 
-    src/component/cognition/         what parties want, assert, understand, sense and decide:
-                           intentions, claims, perspectives, intuitions, decisions and
-                           expectations
-    src/component/work/              tasks, the scopes they are worked in, and submissions of
-                           finished work
-    src/component/graph/             edges between records, the kinds of edge, and the table of
-                           the kinds the Commons mints
-    src/component/messaging/         messages and mentions
-    src/component/identity/          the people and agents who act, and the accounts and
-                           sessions that act as them
-    src/component/records/           what any record says about its own life, in three groups:
-                           lifecycle/ (made, edited, accepted, checked, closed),
-                           provenance/ (whose words, made from what) and
-                           responsibility/ (waits on whom, owned by whom); and at the
-                           top, a note, a deferral and a place among siblings
-    src/component/health/            physical activity, workouts, distance and heart rate
-    src/component/text/              parts of documents that someone marked, and words someone
-                           said, quoted
-    src/component/git/               repositories, where a marked part sits in a file and what
-                           the checkout held when it was marked, and where a body of
-                           work happens
-    src/property/ankurah_patch.rs        the property types the namespaces share: Timestamp, DynRef,
-                           SnapshotRef and RefMap
-    src/support.rs         what the namespaces share that is not a model or a property
-                           type
-    src/akev/              the text form of events, `.akev` files, read and written
-                           without knowing any model
-    src/registration.rs    the events that registering a model's declaration writes
-    src/namespaces.rs      the namespaces a build enables and their models
-    src/seed.rs            seeding a node with the kept mint, which it compiles in
-    mint/                  the tool that mints the definitions and checks a mint
-                           (mint/README.md)
+Enable the namespace features your application uses. `identity` is enabled by
+default; `full` enables every namespace. Features select what is compiled and
+seeded, while all builds use the same minted IDs. The optional `jiff` feature adds
+checked conversions between the timestamp property and `jiff::Timestamp`.
 
-The Rust declarations are the source: each `#[derive(Model)]` struct states a
-model, its properties, how each is stored and which are optional, and names the id the
-kept mint gives the model.
+After initializing a durable node, seed it before creating, reading, querying or
+otherwise binding any Commons component:
 
-Every model is marked `no_ffi`, so the derive generates no JavaScript or Swift
-bindings for it. Without the mark the crate does not compile in a build that
-turns on Ankurah's `wasm` or `uniffi` derive, because it depends on neither
-`wasm-bindgen` nor `uniffi`. Bindings can come later, behind a feature, when an
-application needs them.
+```rust
+ankurah_commons::seed(&node).await?;
+```
 
-## Features
+Seeding imports the definitions kept in this repository. It is safe to repeat at
+each startup, including when a later build enables more namespaces. Without the
+seed, a component cannot resolve its declared ID.
 
-Each namespace is a cargo feature of the same name, which also turns on the
-namespaces its models refer to; `identity` is the default, and `full` turns on all
-nine:
+Every component is marked `no_ffi`, so the derive generates no JavaScript or Swift
+bindings for it. The crate depends on neither binding library, so without the mark
+it would not compile in a build that turns on Ankurah's `wasm` or `uniffi` derive.
 
-    identity    identity
-    records     records, identity
-    health      health, identity
-    text        text
-    git         git
-    graph       graph
-    cognition   cognition
-    work        work
-    messaging   messaging
+## Shared identities
 
-One more feature, `jiff`, converts between the Commons' `Timestamp` and
-`jiff::Timestamp`.
+Each component's Rust declaration sits beside an `.akev` file containing the
+creation events for its component and property definitions. The declaration names
+those entities with `#[model(id = "...")]` and `#[property(id = "...")]`.
 
-A feature chooses what a build compiles and seeds, not what is minted: the kept mint is
-always whole, whatever features a build uses, so that every build means the same ids. A
-store seeded by a build with fewer features can be seeded again by one with more.
+Those IDs come from the kept events, not from a local registration or a field's
+position. Every seeded node therefore binds the same definitions. The mint is
+unsigned; this repository is its source of trust. The definitions are still draft.
 
-## One entity, several components
+The [mint documentation](mint/README.md) explains the event format, how IDs are
+preserved, what verification establishes, and the limits on changing definitions.
 
-A model is an Ankurah component, and one entity may carry several. The models are
-cut along the lines Fwd Centaur uses them: a part is its own component when some
-entities carry it and others do not, or when several kinds of record share it.
+## Adding or changing a component
 
-    a walk          PhysicalActivity, with Distance when known
-    a workout       PhysicalActivity + Workout, with Ownership when an owner is known
-    a pulse         HeartRate, which can also be observed before or after exercise
-    a task          Task + Created + Assignment, with Acceptance when proposed and
-                    Deferred when put off, later Closed
-    a hand-in       Submission + Created, later Acceptance, and Closed when returned
-    a comment       Message + Created, later Edited and Closed
-    a question      Message + Created + Assignment, later Closed
-    a mention       DynEdge + Mention + Created, later Closed
-    a decision      Decision + Created + Acceptance, later Closed
-    an intention    Intention + Created, later Edited and Closed
-    a perspective   Perspective + Created, with Attribution when someone else
-                    recorded it, later Edited
-    a forecast      Expectation + Created, later Closed
-    a quotation     Quotation + Created; Attribution when someone else recorded it
-    a scope         Scope + Created, WorkLocation when it has a place in git,
-                    later Closed
-    an edge         DynEdge + Created, with Acceptance, Via, Note and
-                    FractionalPosition when they apply, later Closed; Checked on a
-                    checked step
-    a highlight     Fragment + FileAnchor + Created, with CheckoutState when it was
-                    made in a checkout
-    a person or     Principal, later Closed when retired
-    an agent
-    an account or   IdentityBinding + Created, later Closed when unbound
-    a session
+Keep the definition and its semantics together in its namespace. Register it in
+the namespace module and [namespace inventory](src/namespaces.rs). For a new
+namespace, expose its module in [component/mod.rs](src/component/mod.rs), add its
+Cargo feature, and include that feature in `full`, which the mint tool enables.
+Then mint its definitions:
 
-On a personal workout, `PhysicalActivity.performed_by` names the person who exercised.
-`Ownership.owner` names the principal whose record it is, and `Created.by`
-names the principal that created the record. On an imported ride the performer and
-owner might be the same person while an importer creates the record a day later.
-Recording an owner leaves authorization to the application's access policy.
+```sh
+cargo run -p ankurah-commons-mint -- mint
+```
 
-A query that filters or sorts on properties of two components of one entity, such
-as "the open tasks assigned to me", is a typed query over a tuple of views in
-Ankurah. Still missing from Ankurah: a typed way to make an entity with several
-components in one step.
+Add a new component's generated `.akev` file to [the seed inventory](src/seed.rs),
+and check the result:
 
-## Publishing
+```sh
+cargo run -p ankurah-commons-mint -- verify
+cargo test --workspace --all-features
+```
 
-A definition's id is the hash of its creation event, so two nodes mean the same
-model only if they hold the same event. Publishing a model therefore means minting
-that event once and keeping what was minted.
+Review changes to declarations and generated identities together. Minting unchanged
+declarations preserves their events and IDs.
 
-`mint/` does this: it mints every definition, and a record of each kind of edge in the
-`graph` namespace's table, and writes each entity's creation event as a block of an
-`.akev` file, text from which a node builds the very event: each model's definitions
-beside the struct that declares it, and the edge kinds' records after `EdgeKind`'s
-definitions in `src/component/graph/edge_kind.akev`. A mint that is kept is committed to this
-repository, and that text is then the authority. Each creation event names no system
-root and no author, so it is the same entity on every node.
+## Temporary Ankurah support
 
-The mint is unsigned: what vouches for the events is this repository. Signed statements
-can be added later without changing an id.
-
-Each struct declares the id its kept mint gives its model, `#[model(id = "...")]`, which
-the mint tool writes.
-
-Still to come: changes to a definition after it is minted, as further events beside its
-creation.
-
-A comment that starts with `OPEN:` marks a question still to settle. Settling one that
-changes a model changes its definitions, which then need minting again.
-
-## Seeding
-
-`seed` imports the kept mint of the namespaces a build enables into a durable node,
-through Ankurah's `Node::import_events`, so that the models bind to the minted
-definitions instead of minting their own:
-
-    let node = Node::new_durable(Arc::new(engine), agent);
-    node.system.create().await?; // a fresh store; on one that holds a root, wait_system_ready()
-    ankurah_commons::seed(&node).await?;
-
-Seed the node before it first binds any of the Commons' models: registering a model
-binds it, and so do a fetch, a query, a get and a create of it. Each model declares its
-minted id and binds by that id, never by its label. On a node not yet seeded it fails
-with Ankurah's `RegistrationError::ExplicitModelIdNotFound` rather than minting
-definitions of its own; on a seeded node it binds to its minted definition even where the
-store holds an older one under the same label, and finds its properties within that
-definition, by name.
-
-Seeding a store that holds the kept mint already changes nothing, so a node can be
-seeded at every start.
+[ankurah_patch](src/property/ankurah_patch.rs) contains foundational property types
+that belong upstream in Ankurah. Their encoding and limitations are documented
+with the types. Existing imports through `ankurah_patch` and directly through
+`property`, such as `property::Timestamp`, remain available.

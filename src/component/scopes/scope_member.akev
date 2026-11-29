@@ -1,0 +1,23 @@
+[K1fxWFdWrkRjfHUyZkzOAJ5zFzPNGSYZpmLks9BA8SY]
+nonce: EYKBhB6rLTIjpF9nBQzN_FSCcwOAXTXHT3YlNQdra7g, timestamp: 2026-11-29T08:37:05.202Z
+lww: { label: "org.ankurah.commons.scopes.scope_member", name: "ScopeMember" }, member: system:model
+
+[BUOsJUxEF6QSukhIAyzz02lxSi1FFz5bgaB9gAid_AU]
+nonce: OEMJRPahoRg1st8Bkle1xl_Bpbm90CrnUtdXRF5zcrk, timestamp: 2026-11-29T08:37:05.202Z
+lww: {
+    name: "scope"
+    backend: "lww"
+    value_type: "entityid"
+    minted_for: $org.ankurah.commons.scopes.scope_member
+    target_model: none
+}
+member: system:property
+
+[xB-SqT-nLqhCdwgrmfZQDjlFGaXB9FQq_CgG19Y3QMg]
+nonce: phrL0hu3Og0Rd-LWOgE8nqkHOh7Si6K1FEwiDMR7b2k, timestamp: 2026-11-29T08:37:05.202Z
+lww: {
+    model: $org.ankurah.commons.scopes.scope_member
+    property: $scope
+    optional: false
+}
+member: system:model-property
