@@ -4,6 +4,7 @@
 //! stable when moving them upstream so existing records remain readable.
 
 mod identity;
+mod ulid;
 
 use std::collections::BTreeMap;
 
@@ -11,6 +12,7 @@ use ankurah::{property::PropertyError, proto::Clock, value::Value, EntityId, Pro
 use serde::{de::DeserializeOwned, Deserialize, Serialize};
 
 pub use identity::{Identity, InvalidIdentity};
+pub use ulid::Ulid;
 
 /// A reference to a record of any model, for a field whose target is not one
 /// model, such as either end of an edge. A field whose target is one model is

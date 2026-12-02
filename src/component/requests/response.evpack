@@ -1,0 +1,23 @@
+[UeEIWaPkuEguI3LS1tc0Sz__tuELkdHgRtF2VM70PuA]
+nonce: MlV7IQOCLSWXPgNqpHzaH2_z2Ho9DI6xa-DcRmoadrg, timestamp: 2026-12-02T09:53:07.890Z
+lww: { label: "org.ankurah.commons.requests.response", name: "Response" }, member: system:model
+
+[Pi6fN45bUFYQCyAHjTGclEodyyAIQ3pOvt86JVSBzek]
+nonce: qpCrm0EGfPfkpTov_C1nALUJ5eVRRvLaSG2YA1RPbn4, timestamp: 2026-12-02T09:53:07.890Z
+lww: {
+    name: "request_id"
+    backend: "lww"
+    value_type: "binary"
+    minted_for: $org.ankurah.commons.requests.response
+    target_model: none
+}
+member: system:property
+
+[iCwTwFVO1yjR9BW08hA1iE78POXdnmXwOd_8UuGrTIw]
+nonce: F30ABXOpch8HXQvmbE0TWHX42iWO5BvrHBRnjHG_tIU, timestamp: 2026-12-02T09:53:07.890Z
+lww: {
+    model: $org.ankurah.commons.requests.response
+    property: $request_id
+    optional: false
+}
+member: system:model-property

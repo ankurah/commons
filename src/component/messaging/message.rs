@@ -1,5 +1,4 @@
-use ankurah::{property::Ref, Model};
-use serde::{Deserialize, Serialize};
+use crate::component::prelude::*;
 
 /// Something one principal said, perhaps in reply to another message.
 ///
@@ -9,19 +8,14 @@ use serde::{Deserialize, Serialize};
 ///
 /// A message that asks something also carries `Assignment`: with an assignee
 /// it asks that principal, and with none it asks no one in particular.
-#[derive(Model, Debug, Clone, Serialize, Deserialize)]
-#[model(label = "messaging.message")]
-#[model(id = "R_Ft_laLg0H4VphuMecTyiSEokfleA9LzgJ2r5Q4RxA")]
-#[model(no_ffi)]
+#[cfg_attr(feature = "envelope", derive(crate::envelope::EnvelopeComponent))]
+#[derive(Component, Debug, Clone, Serialize, Deserialize)]
+#[component(mint = "message.evpack")]
+#[cfg_attr(feature = "no-ffi", component(no_ffi))]
 pub struct Message {
     #[active_type(YrsString)]
-    #[property(id = "HGgN3Tv-a_yhGS2DpsapOGK8L3KbXp-17TeZcUJADRA")]
     pub content: String,
-    #[property(id = "fRuMFZ3if9rZLjbVQgvin6MLU0h3nkGeyNxb5m-6SFg")]
     pub reply_to: Option<Ref<Message>>,
     /// The first message of the thread this one belongs to.
-    #[property(id = "DmnIbHs6iAFp2EXXJZlGidreEH6iHOB9aH-DrqLjS4A")]
     pub thread: Option<Ref<Message>>,
 }
-
-crate::minted::minted!(Message, "message.akev");

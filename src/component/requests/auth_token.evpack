@@ -1,0 +1,43 @@
+[tpDHe43bp3LWSHRvoONRyYibLAY484X2LbZjix2p8uA]
+nonce: -Lw3xF8Wb22aybtNcUbEd4QM0NvtTxdEmPj-UMRN_XE, timestamp: 2026-12-02T09:53:08.234Z
+lww: { label: "org.ankurah.commons.requests.auth_token", name: "AuthToken" }, member: system:model
+
+[a4tTIC7odhnSYsk-XaUpQwlvWrTHiWqMhDwtgfACbvc]
+nonce: G-bDJZthuEIkSVfV5XGty9AokrzmMfkTe2kS4RyrJ0E, timestamp: 2026-12-02T09:53:08.235Z
+lww: {
+    name: "format"
+    backend: "lww"
+    value_type: "entityid"
+    minted_for: $org.ankurah.commons.requests.auth_token
+    target_model: none
+}
+member: system:property
+
+[3zomT0WLJRS3y5-weBLWbIWNMAEISevnTMmbB_7tZGc]
+nonce: d3qygN0n74KuppEvwplfDw0J1TCUH2A5vzojRaB-kbc, timestamp: 2026-12-02T09:53:08.235Z
+lww: {
+    model: $org.ankurah.commons.requests.auth_token
+    property: $format
+    optional: false
+}
+member: system:model-property
+
+[kHFFrhp_mxoW3gHhgIjzKJey1xp4bs3rAHR-vwG4c2k]
+nonce: ENs8z68nWGDw6VuBasnfjZZbC9euhV9IA5UgwSu5VyI, timestamp: 2026-12-02T09:53:08.235Z
+lww: {
+    name: "credential"
+    backend: "lww"
+    value_type: "binary"
+    minted_for: $org.ankurah.commons.requests.auth_token
+    target_model: none
+}
+member: system:property
+
+[hytCPpjPvvLqFkWwyEkeHQXUG6JlT7xwzneSwfBumpo]
+nonce: U-QiGy6VZFl2aFOUKhXLx-Fp91xdifgCjYjyfVfxQ-I, timestamp: 2026-12-02T09:53:08.235Z
+lww: {
+    model: $org.ankurah.commons.requests.auth_token
+    property: $credential
+    optional: false
+}
+member: system:model-property

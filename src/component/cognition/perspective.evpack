@@ -1,0 +1,47 @@
+[2PfLcALddSUu6FJBrqH6pmyy_OBNpy9k0a47PCcRyGI]
+nonce: pq9kAeCgrhL6om9tH7AkWYflXGEtwagqqMXauo-0IxQ, timestamp: 2026-11-30T18:26:47.826Z
+lww: {
+    label: "org.ankurah.commons.cognition.perspective"
+    name: "Perspective"
+}
+member: system:model
+
+[ORToGw9B184L_DG6CNTgofLeHbPhWW1gyS5MuEl8g64]
+nonce: W386GKBL-KjH5mc8CXPCVzmftqIptMqBT7SS0XmU4r4, timestamp: 2026-11-30T18:26:47.827Z
+lww: {
+    name: "of"
+    backend: "lww"
+    value_type: "json"
+    minted_for: $org.ankurah.commons.cognition.perspective
+    target_model: none
+}
+member: system:property
+
+[DQ7NKzeHpmjTD2ReqoborZO39HVlDl3T6A8R6vBj2_c]
+nonce: mXoV6vSLU2q2a9wWH6J0UTO9YSOBApjadOE2DSDnfig, timestamp: 2026-11-30T18:26:47.827Z
+lww: {
+    model: $org.ankurah.commons.cognition.perspective
+    property: $of
+    optional: false
+}
+member: system:model-property
+
+[zr4JFtfR3maFcN9vBSm25-MEk0Q7u7oy_jWMMwaAUNc]
+nonce: jUA-xgSMPeHgGotcMHPMVvp3RNhk1WOudoRVIQ3tppQ, timestamp: 2026-11-30T18:26:47.827Z
+lww: {
+    name: "words"
+    backend: "lww"
+    value_type: "string"
+    minted_for: $org.ankurah.commons.cognition.perspective
+    target_model: none
+}
+member: system:property
+
+[c639t1GhYsQiQIVlYIWNg9SunCyrI6z-HeZD0yCpK0Q]
+nonce: WdvWtGafuoFPNpnsH_SlHElWiB2PEnY6wMGy5YwyaMw, timestamp: 2026-11-30T18:26:47.827Z
+lww: {
+    model: $org.ankurah.commons.cognition.perspective
+    property: $words
+    optional: false
+}
+member: system:model-property

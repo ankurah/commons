@@ -1,5 +1,4 @@
-use ankurah::Model;
-use serde::{Deserialize, Serialize};
+use crate::component::prelude::*;
 
 /// Where a record stands among its siblings, such as a step in a task's
 /// checklist, as a key that sorts between its neighbours' keys, so that a
@@ -11,14 +10,11 @@ use serde::{Deserialize, Serialize};
 /// that comparing two keys as text compares their fractions. Records with the
 /// same key stand in the order of their entity ids.
 // OPEN: whether to name it DivisiblePosition instead.
-#[derive(Model, Debug, Clone, Serialize, Deserialize)]
-#[model(label = "records.fractional_position")]
-#[model(id = "dj9ZT3_8j6ryDe-JoSnrhkGdgOGoevly5WJIzkQ5rAw")]
-#[model(no_ffi)]
+#[cfg_attr(feature = "envelope", derive(crate::envelope::EnvelopeComponent))]
+#[derive(Component, Debug, Clone, Serialize, Deserialize)]
+#[component(mint = "fractional_position.evpack")]
+#[cfg_attr(feature = "no-ffi", component(no_ffi))]
 pub struct FractionalPosition {
     #[active_type(LWW)]
-    #[property(id = "LpXXe33UW5ZuhLTzFdRGS0tsB2_nO8CswNNo77jy82U")]
     pub key: String,
 }
-
-crate::minted::minted!(FractionalPosition, "fractional_position.akev");

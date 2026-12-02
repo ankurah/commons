@@ -1,0 +1,63 @@
+[MN_Q0hrsKUr1MkFzVZ9Zq6KvGdmLF8hszANpMK2jbA8]
+nonce: LbZpLpQsjBmM_ER5P66241Hf7nRd4dTvy7_BQOnYuAI, timestamp: 2026-11-30T18:26:47.819Z
+lww: { label: "org.ankurah.commons.health.heart_rate", name: "HeartRate" }, member: system:model
+
+[4lABtCSclUrmAw2lXby86deCzhuaLqa_Cf9QhDzc6lw]
+nonce: 6cl-yjPHO7lv_YE0O0f_iNGEP1BJMR3Qnk5g4FDL64M, timestamp: 2026-11-30T18:26:47.819Z
+lww: {
+    name: "measured_person"
+    backend: "lww"
+    value_type: "entityid"
+    minted_for: $org.ankurah.commons.health.heart_rate
+    target_model: none
+}
+member: system:property
+
+[nYZhq8xzRABYRExqaojoaznGxOAfmh68_oyJN39lDyU]
+nonce: Kdzx71Fp1jM55dCA916ovFixfrxmsxBe7NKd113MNKo, timestamp: 2026-11-30T18:26:47.819Z
+lww: {
+    model: $org.ankurah.commons.health.heart_rate
+    property: $measured_person
+    optional: false
+}
+member: system:model-property
+
+[87wHP0bV4jgA-veqTL7s3ucNH801-GNh1rPZdLe9erk]
+nonce: 5gFlC5h3uy6VbWMYDP7AomkDDrewaD9nsrkkw-L19fU, timestamp: 2026-11-30T18:26:47.819Z
+lww: {
+    name: "observed_at"
+    backend: "lww"
+    value_type: "i64"
+    minted_for: $org.ankurah.commons.health.heart_rate
+    target_model: none
+}
+member: system:property
+
+[tCOBfetjgHteCzLAx-n0vMnwhVWG54myeUGWSu-j0Fs]
+nonce: yIG3nmrhpPUmnRtUd39D501pcR6mynLoy3DRxppcJoI, timestamp: 2026-11-30T18:26:47.819Z
+lww: {
+    model: $org.ankurah.commons.health.heart_rate
+    property: $observed_at
+    optional: false
+}
+member: system:model-property
+
+[jvwtYRM9DldoggMx99IEKacfSun26IFrZ-N2AGzfEgM]
+nonce: rb7OueoMJA2RXdTzWjFceCn0CQCoeQPR8_YK0q5_LUc, timestamp: 2026-11-30T18:26:47.819Z
+lww: {
+    name: "beats_per_minute"
+    backend: "lww"
+    value_type: "f64"
+    minted_for: $org.ankurah.commons.health.heart_rate
+    target_model: none
+}
+member: system:property
+
+[ev8o4jylRgdukePb_IdUxhb4hbv9EVwymwhKYCPzd8Q]
+nonce: znMh3jhB9k2l7L09ccXqGAPbMfAJrI7X0Q0rwJq9LIY, timestamp: 2026-11-30T18:26:47.819Z
+lww: {
+    model: $org.ankurah.commons.health.heart_rate
+    property: $beats_per_minute
+    optional: false
+}
+member: system:model-property

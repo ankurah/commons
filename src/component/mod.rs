@@ -1,5 +1,7 @@
 //! Shared component definitions, grouped by subject.
 
+mod prelude;
+
 #[cfg(feature = "authority")]
 pub mod authority;
 #[cfg(feature = "cognition")]
@@ -22,3 +24,6 @@ pub mod scopes;
 pub mod text;
 #[cfg(feature = "work")]
 pub mod work;
+
+#[cfg(feature = "requests")]
+pub mod requests;

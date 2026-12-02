@@ -1,0 +1,23 @@
+[yev6T1OHx9qQgYj_1R3ImQIkrN_5FQ4Zg3ltrNjUQIM]
+nonce: MsokVVJQ4iFXiuS1htkDDAd5Sq-L6s5bpmMgXQsv_yE, timestamp: 2026-11-30T18:26:47.817Z
+lww: { label: "org.ankurah.commons.records.note", name: "Note" }, member: system:model
+
+[NWG8LPeHJim7xju-WFkB1wSBpEAlf7uocaLATB0Fc5U]
+nonce: T4cdDTY2QbqDg9gUreVeNMA4b0Wsctbr4wzGHzKLbQM, timestamp: 2026-11-30T18:26:47.817Z
+lww: {
+    name: "note"
+    backend: "lww"
+    value_type: "string"
+    minted_for: $org.ankurah.commons.records.note
+    target_model: none
+}
+member: system:property
+
+[Y6NtHznMkMQVb91gqoUXdnUTFsLW6ZREiHr4YpXor4Y]
+nonce: 4IveKRmy3Xw4RPw1gkO81ypjtGhXJolzDTTGAuc0khM, timestamp: 2026-11-30T18:26:47.817Z
+lww: {
+    model: $org.ankurah.commons.records.note
+    property: $note
+    optional: true
+}
+member: system:model-property

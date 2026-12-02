@@ -1,0 +1,23 @@
+[NnsYtMaHn0C_Eo0sw-AyoM7aEf3gJM0xQuF7Y_LarNo]
+nonce: EYV8uHTDRKVPzgi6Y8TovAGPVXUZIa_cs4NnErpdsOQ, timestamp: 2026-11-30T18:26:47.814Z
+lww: { label: "org.ankurah.commons.records.deferred", name: "Deferred" }, member: system:model
+
+[yLfEjmudOQOlAT2IbTsKXdlxqpHPD5PjQfABCcgrqYU]
+nonce: -pOWunZmZ5rxafaKYQe3EtUaC47nyyCpUNZYBz8637g, timestamp: 2026-11-30T18:26:47.814Z
+lww: {
+    name: "until"
+    backend: "lww"
+    value_type: "i64"
+    minted_for: $org.ankurah.commons.records.deferred
+    target_model: none
+}
+member: system:property
+
+[atMuqV2LObLyjRPcBGFytCEH0TzrWYSqjwA7q5yUXTU]
+nonce: vC4Q7RwMNNhBKKfabnxeBmyoYqW8m5Jb5hdbbrMXsYI, timestamp: 2026-11-30T18:26:47.814Z
+lww: {
+    model: $org.ankurah.commons.records.deferred
+    property: $until
+    optional: true
+}
+member: system:model-property

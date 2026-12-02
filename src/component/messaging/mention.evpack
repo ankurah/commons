@@ -1,0 +1,43 @@
+[X2_qrYLZV_zPQG_P3G9n5m7Z1R5N1iW8xAgNKO-vB_w]
+nonce: ASxi5KcgTMTTQC3Ceuh6dB_NA-h7SO7Pt5oYerHzBUE, timestamp: 2026-11-30T18:26:47.828Z
+lww: { label: "org.ankurah.commons.messaging.mention", name: "Mention" }, member: system:model
+
+[B1b4nMGTe4J0JmA4CW17C3AQeIuUKvxPZQuBowX7OiU]
+nonce: yOs-8GrMF83hWU7aHCi6_kb5kH2SiddUYqVYSRdsYjc, timestamp: 2026-11-30T18:26:47.828Z
+lww: {
+    name: "ordinal"
+    backend: "lww"
+    value_type: "i64"
+    minted_for: $org.ankurah.commons.messaging.mention
+    target_model: none
+}
+member: system:property
+
+[rO_Re7ifzEnddra3lGOeyhmHexkIrj5RAp-9vBwV3IQ]
+nonce: Uxqxa22P4fQgAHB8rUHnVhtq6YsW9KQrhTQce1eI2e0, timestamp: 2026-11-30T18:26:47.828Z
+lww: {
+    model: $org.ankurah.commons.messaging.mention
+    property: $ordinal
+    optional: false
+}
+member: system:model-property
+
+[Sxrxyitfh7MC1oxkmC9KJreOSPnzoGjRL01_QPS6A38]
+nonce: 27F3DerTKPzTIvivVe4dV8PDeHCtXylOFGc-qEGrxTE, timestamp: 2026-11-30T18:26:47.828Z
+lww: {
+    name: "added_by_edit"
+    backend: "lww"
+    value_type: "bool"
+    minted_for: $org.ankurah.commons.messaging.mention
+    target_model: none
+}
+member: system:property
+
+[UwLnMLOO42TDJXXDgmi5ASVxdlLcROXFz1TDZtQ2As0]
+nonce: Doo7e_ICYTPz6foFV3nHMx8zrmJd7sbsSMRxwF8w54Y, timestamp: 2026-11-30T18:26:47.828Z
+lww: {
+    model: $org.ankurah.commons.messaging.mention
+    property: $added_by_edit
+    optional: false
+}
+member: system:model-property

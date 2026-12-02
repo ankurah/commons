@@ -1,0 +1,147 @@
+[Zac6-gt9R8XadV9WEG_XnzjH2YI2kltCmkry4POUw9w]
+nonce: W-M29tmZC7_Bj2zAnXMCCfeZ2EJPsmm_hZB-PLIhCxU, timestamp: 2026-11-30T18:26:47.822Z
+lww: {
+    label: "org.ankurah.commons.git.checkout_state"
+    name: "CheckoutState"
+}
+member: system:model
+
+[8EZjNxovNHj0Vpjs0nm5dxUX0zHOEejW4MO-uyLnlRY]
+nonce: CaXqNHkKvQN6L0m81NKo9vVECDoIshhiVYSqu3E2Wg0, timestamp: 2026-11-30T18:26:47.822Z
+lww: {
+    name: "side"
+    backend: "lww"
+    value_type: "string"
+    minted_for: $org.ankurah.commons.git.checkout_state
+    target_model: none
+}
+member: system:property
+
+[nT6GxNi3y7TD1vHW2oXVGEswXkSSTvQNgjXYoKjsW1g]
+nonce: rrEdyhpzSC1w4k5UwgIVRz6o2VbWiG9NJQu_sPEms8o, timestamp: 2026-11-30T18:26:47.822Z
+lww: {
+    model: $org.ankurah.commons.git.checkout_state
+    property: $side
+    optional: false
+}
+member: system:model-property
+
+[gQffz30zhl6wHYtddYIzriAe6_aRPFYVtWEpTtkgplU]
+nonce: PYAhA5uKYCQlDWYoIcl1Gv-VOYuBGMNlCORvdmwDI6E, timestamp: 2026-11-30T18:26:47.822Z
+lww: {
+    name: "commit_sha"
+    backend: "lww"
+    value_type: "string"
+    minted_for: $org.ankurah.commons.git.checkout_state
+    target_model: none
+}
+member: system:property
+
+[Vb1hOTzOOOPKkuqbdsH-t_VPGR1oQf3yDplJFUszFjg]
+nonce: I0QvtoA2_54EnBHZD54m9PtgqyLNVd7-hW4vbQmRxkg, timestamp: 2026-11-30T18:26:47.822Z
+lww: {
+    model: $org.ankurah.commons.git.checkout_state
+    property: $commit_sha
+    optional: true
+}
+member: system:model-property
+
+[qJq37aDiouIlh5eFTVdJCaUC9EWOtEEYKyJZOZzv9-U]
+nonce: UoR_ArCNNDnLhmt2TforgIwT-FYEpXN_d4NZqVmZSmY, timestamp: 2026-11-30T18:26:47.822Z
+lww: {
+    name: "head_blob"
+    backend: "lww"
+    value_type: "string"
+    minted_for: $org.ankurah.commons.git.checkout_state
+    target_model: none
+}
+member: system:property
+
+[NvonutksyiAi9537jXhE5lQMOrOAwKJ5FxHaUpNfh70]
+nonce: xk7SFK1qCVAu5qZDabIsaP4I-oEtsa1z4mMPaT9jVRc, timestamp: 2026-11-30T18:26:47.822Z
+lww: {
+    model: $org.ankurah.commons.git.checkout_state
+    property: $head_blob
+    optional: true
+}
+member: system:model-property
+
+[W7lyzWBzgcwFZ2wgYV9pGhdI24mILdrTYfeuUD5avdM]
+nonce: VLIPyozESFkD0Ao9I3KDQKiuz7qwJmswHy0_XAjNETo, timestamp: 2026-11-30T18:26:47.822Z
+lww: {
+    name: "index_blob"
+    backend: "lww"
+    value_type: "string"
+    minted_for: $org.ankurah.commons.git.checkout_state
+    target_model: none
+}
+member: system:property
+
+[ftcVjzUPGiUrkDvMOtl8rkGMU98pHDECrqyiY7H5x0c]
+nonce: TF1qlJdAYFantwmqHGxOGImX_4BJ9ZsWJP0O8DaqS7o, timestamp: 2026-11-30T18:26:47.822Z
+lww: {
+    model: $org.ankurah.commons.git.checkout_state
+    property: $index_blob
+    optional: true
+}
+member: system:model-property
+
+[26S9U-mYWtiuANXxxuG8MbyiCLykHW6LgOSNH3OEDTk]
+nonce: WsIc5CQAMAARN9ARcluRMBEx9iVm4TKRg29Uj0dDrzU, timestamp: 2026-11-30T18:26:47.822Z
+lww: {
+    name: "nearest_blob"
+    backend: "lww"
+    value_type: "string"
+    minted_for: $org.ankurah.commons.git.checkout_state
+    target_model: none
+}
+member: system:property
+
+[kvrwlzb0zRNPZiANgBa6aRac-bV1y9kFwgC03IohZ90]
+nonce: ChxM2z2wlSsDe4vsPvPz2cDFEaHGTAMDCOVL3dZEDqU, timestamp: 2026-11-30T18:26:47.822Z
+lww: {
+    model: $org.ankurah.commons.git.checkout_state
+    property: $nearest_blob
+    optional: true
+}
+member: system:model-property
+
+[QII9ULuUgqvkgtfrqAc1aN1erZh_3Zjz8pis12GDd6I]
+nonce: 2sdic6nZBuR5Z-YE-U1R3WGxFwdt7OoE6FHb2RsVlJ4, timestamp: 2026-11-30T18:26:47.822Z
+lww: {
+    name: "basis_patch"
+    backend: "lww"
+    value_type: "string"
+    minted_for: $org.ankurah.commons.git.checkout_state
+    target_model: none
+}
+member: system:property
+
+[csStUjCXO0uH3WD1JaLEtIuoThCQTSJHBH7JQlVstsU]
+nonce: H8F-f7-Wy1JLGH34D3DRN3y4kr1HN8th_-bStjcO1Rs, timestamp: 2026-11-30T18:26:47.822Z
+lww: {
+    model: $org.ankurah.commons.git.checkout_state
+    property: $basis_patch
+    optional: true
+}
+member: system:model-property
+
+[1T3L0PqbUkYE4FNaKSdJpLFZbEf2wu7DTAxZjJbYFs0]
+nonce: AK4SytxEDElNIZhyqns4Dr1FQqydriK8_BW21VeBO2A, timestamp: 2026-11-30T18:26:47.822Z
+lww: {
+    name: "pieces"
+    backend: "lww"
+    value_type: "json"
+    minted_for: $org.ankurah.commons.git.checkout_state
+    target_model: none
+}
+member: system:property
+
+[bwfjoGTf6ziPd-lAIUwvtOUiDmdLFggAKjNMCYC6PKs]
+nonce: ig7NZbgzpTTcGwSAkQs_jk6CbCEq0R3JgDS4ohGe7jk, timestamp: 2026-11-30T18:26:47.822Z
+lww: {
+    model: $org.ankurah.commons.git.checkout_state
+    property: $pieces
+    optional: false
+}
+member: system:model-property

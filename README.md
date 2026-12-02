@@ -1,91 +1,70 @@
 # Ankurah Commons
 
-Shared component definitions for applications built on Ankurah. Using the same
-components and property IDs lets applications agree on what their records mean.
-
-A component describes one aspect of an entity. A part is its own component when
-some entities carry it and others do not, or when several kinds of record share it.
-Applications compose components on an entity and enforce their own authorization
-policies. Recording ownership or a grant does not enforce that policy by itself.
-
-Component definitions live under `src/component/`, with their minted `.akev`
-files beside them. Reusable property value types live under `src/property/`;
-for example, a component can declare a field of type `property::measure::Distance`.
+Shared components and property types for applications built on Ankurah. Using the
+same component and property entity IDs lets applications agree on what records
+mean. Applications compose components on an entity and enforce their own access
+policies; recording ownership or a grant does not enforce a policy by itself.
 
 ## Using the crate
 
-The crate currently depends on an unreleased Ankurah revision. Consumers must use
-the same revision listed in [Cargo.toml](Cargo.toml) so their Ankurah types match.
+Enable the namespaces your application uses, or `full` for all namespaces.
+`identity` is enabled by default. Use the same Ankurah revision as this crate's
+[Cargo.toml](Cargo.toml), so your contexts and these components share their types.
 
-Enable the namespace features your application uses. `identity` is enabled by
-default; `full` enables every namespace. Features select what is compiled, while
-all builds use the same minted IDs. The optional `jiff` feature adds
-checked conversions between the timestamp property and `jiff::Timestamp`.
+Each component names a checked-in `.evpack` file beside its source. Ankurah reads
+those creation events at compile time and installs them locally when the
+component is first used, on durable and ephemeral nodes alike. There is no seed
+call or list of components for an application to maintain. Bundled records, such
+as the kinds of edge, are installed with their component's definitions.
 
-After initializing a durable node, seed it with the mint of every component the
-application uses, before creating, reading, querying or otherwise binding any of them:
+The default `no-ffi` feature keeps these components as Rust types even when an
+application enables Ankurah's JavaScript or Swift bindings. They remain usable
+from Rust code compiled to WebAssembly. The optional `jiff` feature adds checked
+conversions between the timestamp property and `jiff::Timestamp`.
 
-```rust
-use ankurah_commons::{identity::Principal, scopes::Scope, seed, Minted};
+The `envelope` feature adds byte-preserving component envelopes, signatures and
+streamed attachments. The `requests` feature adds general request, response,
+credential and refusal components and enables envelopes. `full` includes both.
+Components support envelope conversion through their same minted entity IDs;
+properties never acquire permanent numeric identifiers.
 
-seed(&node, &[Principal::MINT, Scope::MINT]).await?;
-```
-
-Seeding imports those components' definitions, which are kept in this repository. It is
-safe to repeat at each startup, and with more components than before. Without it, a
-component cannot resolve its declared ID.
-
-Every component is marked `no_ffi`, so the derive generates no JavaScript or Swift
-bindings for it. The crate depends on neither binding library, so without the mark
-it would not compile in a build that turns on Ankurah's `wasm` or `uniffi` derive.
-
-## Shared identities
-
-Each component's Rust declaration sits beside an `.akev` file containing the creation
-events for its component and property definitions: its mint. The declaration names
-those entities with `#[model(id = "...")]` and `#[property(id = "...")]`, and a
-`minted!` line after the struct ties the two together.
-
-Those IDs come from the kept events, not from a local registration or a field's
-position. Every node seeded with a component's mint therefore binds the same
-definitions. A mint is unsigned; this repository is its source of trust. The
-definitions are still draft.
-
-The [`akev` module](src/akev/mod.rs) documents the event format, and the
-[`minted` module](src/minted.rs) what a mint is and the limits on changing definitions.
-
-## Adding or changing a component
-
-Keep the definition and its semantics together in its namespace, and export it from
-the namespace module. For a new namespace, expose its module in
-[component/mod.rs](src/component/mod.rs), add its Cargo feature, and include that
-feature in `full`. Label a new component `org.ankurah.commons.<namespace>.<name>`.
-
-Give the struct its mint where it is declared. Create an empty `.akev` file beside
-its source, and after the struct write:
-
-```rust
-crate::minted::minted!(Expiry, "expiry.akev");
-```
-
-That line also gives the struct a test, which fails until the file states exactly
-what the struct declares. Run that one test with `ANKURAH_COMMONS_MINT` set, and it
-writes the file:
+For a browser WASM build, select the JavaScript entropy backend required by the
+pinned Ankurah revision:
 
 ```sh
-ANKURAH_COMMONS_MINT=1 cargo test --all-features expiry::mint
+RUSTFLAGS='--cfg getrandom_backend="wasm_js"' cargo check --target wasm32-unknown-unknown --features full,ankurah/wasm
 ```
 
-The failure prints the `#[model(id = "...")]` and `#[property(id = "...")]`
-attributes to add to the struct. With them the test passes.
+## Adding a component
 
-A struct whose declaration changes is minted the same way: the events it still needs
-keep their IDs, and only what changed is drawn anew. Nothing mints the whole crate.
-Review a declaration and its mint together.
+Keep a component and its semantics together in its namespace. Mint a new
+component explicitly with Ankurah's `evpack mint` command and keep its output
+beside the declaration. For example, from an Ankurah checkout:
 
-## Temporary Ankurah support
+```sh
+cargo run -p ankurah-evpack-cli -- mint \
+  --label org.ankurah.commons.example.title --name Title \
+  --property text:lww:string --out title.evpack
+```
 
-[ankurah_patch](src/property/ankurah_patch.rs) contains foundational property types
-that belong upstream in Ankurah. Their encoding and limitations are documented
-with the types. Existing imports through `ankurah_patch` and directly through
-`property`, such as `property::Timestamp`, remain available.
+Then name that file in the declaration:
+
+```rust,ignore
+#[derive(Component, Debug, Clone)]
+#[component(mint = "title.evpack")]
+#[cfg_attr(feature = "no-ffi", component(no_ffi))]
+pub struct Title {
+    #[active_type(LWW)]
+    pub text: String,
+}
+```
+
+The file supplies the label and every entity ID. A build never creates or
+rewrites it. The command refuses to replace an existing output file, and a new
+invocation creates new identities: preserve existing definition events when
+extending a component. Review the declaration and its mint together.
+
+Component definitions live under `src/component/`; reusable property types live
+under `src/property/`. The latter includes temporary Ankurah support in
+`ankurah_patch`. Those types document their stored encodings so they can move
+upstream without changing records.

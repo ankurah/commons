@@ -1,0 +1,43 @@
+[6N5pO7Z011Qyk6bocPekBOQ7QjzBzU1M7icGr3rpa2k]
+nonce: DO_JOjPwOuM9ZmZ4NXAO5F_eWEKSet5HebVfbGtf3Js, timestamp: 2026-12-02T09:53:08.570Z
+lww: { label: "org.ankurah.commons.requests.refusal", name: "Refusal" }, member: system:model
+
+[FoTw3qX1iZFbQ3JAlmyz9wRj8rObVCmXcCiDMc3UGGk]
+nonce: eyJOF94HJZ6w_upeowDk_3IYOxRJ2pr9YJcEklex7b8, timestamp: 2026-12-02T09:53:08.571Z
+lww: {
+    name: "code"
+    backend: "lww"
+    value_type: "string"
+    minted_for: $org.ankurah.commons.requests.refusal
+    target_model: none
+}
+member: system:property
+
+[McFpwzfMH9ILPPzMa9g4VXMi0EsEftLupAlkrYbNay8]
+nonce: juu-rAwR5mMO5B41N1UiSW9NOgqKrt3tL5mV1f8Doys, timestamp: 2026-12-02T09:53:08.571Z
+lww: {
+    model: $org.ankurah.commons.requests.refusal
+    property: $code
+    optional: false
+}
+member: system:model-property
+
+[VWy8zromwAq2DriGsBlBmlOjV-Gjpjpg7UiSkR7abwU]
+nonce: 2pr6T9T_8MkVVp8uQ1-sI40B-0XWgJmTWTDbFIZydGU, timestamp: 2026-12-02T09:53:08.571Z
+lww: {
+    name: "message"
+    backend: "lww"
+    value_type: "string"
+    minted_for: $org.ankurah.commons.requests.refusal
+    target_model: none
+}
+member: system:property
+
+[NjqbaZrVh7V-UMm0JjVgXel8m_7bVMr4BybnRkLpuNU]
+nonce: oNj8ABJtc54KBnZMqzgH5CVok0K5jue6-Sw5sM_HH9M, timestamp: 2026-12-02T09:53:08.571Z
+lww: {
+    model: $org.ankurah.commons.requests.refusal
+    property: $message
+    optional: false
+}
+member: system:model-property

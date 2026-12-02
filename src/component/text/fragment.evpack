@@ -1,0 +1,63 @@
+[a52ElRMYaD-jJ92iF0-VQ_Oise285tZgO9HoqUN8xkQ]
+nonce: XBuf_phc3GYJx3P0yV-FApHp0NvoGEUjK9iQA9txxsw, timestamp: 2026-11-30T18:26:47.821Z
+lww: { label: "org.ankurah.commons.text.fragment", name: "Fragment" }, member: system:model
+
+[xHIBiT9CVre_aHT24vvTlTCT65uIIs3QZrIzyIjcxj4]
+nonce: sxxYqI1rCg151INW-lalXLbKQFycKET3XlZ0ZAHNzXQ, timestamp: 2026-11-30T18:26:47.821Z
+lww: {
+    name: "anchored_text"
+    backend: "lww"
+    value_type: "string"
+    minted_for: $org.ankurah.commons.text.fragment
+    target_model: none
+}
+member: system:property
+
+[8tSf8-XwFv4UU1ucghZ7NwSTz4uwjHS3p9HZHqdgyi8]
+nonce: 4orzSRZ1FRGdXb4rm0S89I4xD30NPBBLwFEYZyru4LA, timestamp: 2026-11-30T18:26:47.821Z
+lww: {
+    model: $org.ankurah.commons.text.fragment
+    property: $anchored_text
+    optional: false
+}
+member: system:model-property
+
+[Vz6vlgkwJsJWba72drgIJXd8oGIjgbnmJh9N_98vIrs]
+nonce: ZtyQcyN-Wym9DcvU_bt6iSaT9qgvnvGgnGZZR3wqWEY, timestamp: 2026-11-30T18:26:47.821Z
+lww: {
+    name: "context_before"
+    backend: "lww"
+    value_type: "string"
+    minted_for: $org.ankurah.commons.text.fragment
+    target_model: none
+}
+member: system:property
+
+[U_D2xSSMswCQH9YHRCgDxCGZSzBy8MehFRwUIoN_xxM]
+nonce: lkeFx_b201nrY6RVJ9qYi8EyIAaUXXCMkThvYhbXGAo, timestamp: 2026-11-30T18:26:47.821Z
+lww: {
+    model: $org.ankurah.commons.text.fragment
+    property: $context_before
+    optional: false
+}
+member: system:model-property
+
+[jyFK_YNEm_kNR4zWlVCnguLktGlVzLS_kxOo9j3O2SU]
+nonce: JtYZ95dmCow7t5TLwkA4tMRRdb4kN2k28NV2KYKXry0, timestamp: 2026-11-30T18:26:47.821Z
+lww: {
+    name: "context_after"
+    backend: "lww"
+    value_type: "string"
+    minted_for: $org.ankurah.commons.text.fragment
+    target_model: none
+}
+member: system:property
+
+[cubvC1MZEbIkP_FwYbXozNCI5qzFBB9oy60xzK5x5sY]
+nonce: AEJ4k3uow3B0oNmrwmelNbxvxOVDYfbyenG44X84vrM, timestamp: 2026-11-30T18:26:47.821Z
+lww: {
+    model: $org.ankurah.commons.text.fragment
+    property: $context_after
+    optional: false
+}
+member: system:model-property

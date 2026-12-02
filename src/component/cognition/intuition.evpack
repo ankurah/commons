@@ -1,0 +1,43 @@
+[8PJmyHt44NmLSvBBGrr1Hy382OIkV3OgA0iE8e0Di1Y]
+nonce: eBdu84uDvvw2iqIrewCHHrMRyr5-rLvKf5EPDyk2Xso, timestamp: 2026-11-30T18:26:47.826Z
+lww: { label: "org.ankurah.commons.cognition.intuition", name: "Intuition" }, member: system:model
+
+[F2tdcQIpHIS5eFZnt258By470HfhaF81u5rVjqXp99s]
+nonce: 9CAs3f1XgU9hVVOC_ILL8wf5AKG4wS7yD5tSPrpv4pM, timestamp: 2026-11-30T18:26:47.826Z
+lww: {
+    name: "title"
+    backend: "lww"
+    value_type: "string"
+    minted_for: $org.ankurah.commons.cognition.intuition
+    target_model: none
+}
+member: system:property
+
+[ETm7TXeNTxQ1NwwgYaMG2qWaZRoySl8x2e1idUUtNUc]
+nonce: UjUGcQCaMmtD_F9VYzIIbzl3AIG7YchsB22lmkG2kvY, timestamp: 2026-11-30T18:26:47.826Z
+lww: {
+    model: $org.ankurah.commons.cognition.intuition
+    property: $title
+    optional: false
+}
+member: system:model-property
+
+[7MnIhuyzWNxqDwTamXWQLR2bISPp3l5aQScJaXiCAP0]
+nonce: u3crpmvRqxE3fxIONxEfS4ZrpLdjopRjuJAKMq1F-tI, timestamp: 2026-11-30T18:26:47.826Z
+lww: {
+    name: "words"
+    backend: "lww"
+    value_type: "string"
+    minted_for: $org.ankurah.commons.cognition.intuition
+    target_model: none
+}
+member: system:property
+
+[wlIH_8_z3Xxv7xptHNxOJu9xhBhB2fbKgixQQRJkfoQ]
+nonce: BnxzIrccHqdAHWcH1JyHq0P_OCpy2_ln0yWfd0VTWF0, timestamp: 2026-11-30T18:26:47.826Z
+lww: {
+    model: $org.ankurah.commons.cognition.intuition
+    property: $words
+    optional: false
+}
+member: system:model-property

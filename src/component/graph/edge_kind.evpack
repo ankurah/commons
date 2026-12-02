@@ -1,0 +1,211 @@
+[5_A9G_7NM8AdHnmuFdDZnqSwLpJjUCGY2gCUaVqRsyI]
+nonce: iMUoFWMip-W1-ZB6ijv8ZuV-X6OB3pWvB-GWncsjHxM, timestamp: 2026-11-30T18:26:47.824Z
+lww: { label: "org.ankurah.commons.graph.edge_kind", name: "EdgeKind" }, member: system:model
+
+[9TLheyp1WbHqd08Cq-AOpezuq2Sd7abbHHGKd4XIZ6c]
+nonce: 7L1yyxLRngCBFG9JnMwcZSX9vonZC4q1dZPoUDMNM_s, timestamp: 2026-11-30T18:26:47.824Z
+lww: {
+    name: "name"
+    backend: "lww"
+    value_type: "string"
+    minted_for: $org.ankurah.commons.graph.edge_kind
+    target_model: none
+}
+member: system:property
+
+[DqwqOp273tvBW-kj3yOA1iSn18WoW_bqthwerMwydIQ]
+nonce: H_pDwMmB6qrrI1BFNVIqi3ZWrsyfUHA88b9vaMf9JBc, timestamp: 2026-11-30T18:26:47.824Z
+lww: {
+    model: $org.ankurah.commons.graph.edge_kind
+    property: $name
+    optional: false
+}
+member: system:model-property
+
+[Egvr0qmYwrOPQ0gMaUhjsmZptO0d4QLfU8OuZFCMxog]
+nonce: TbY5kI3XV2rP5kQtMUzCTJHj01Mia2kh45A_n8Yya-U, timestamp: 2026-11-30T18:26:47.824Z
+lww: {
+    name: "description"
+    backend: "lww"
+    value_type: "string"
+    minted_for: $org.ankurah.commons.graph.edge_kind
+    target_model: none
+}
+member: system:property
+
+[mNtczqZImpt8O63bjuYT0IYQFgyLDageBawfRZSVxGE]
+nonce: LrlaFhkFT_qecsqki-tna8EKGELGkkP0tjMF0fEF_RQ, timestamp: 2026-11-30T18:26:47.824Z
+lww: {
+    model: $org.ankurah.commons.graph.edge_kind
+    property: $description
+    optional: false
+}
+member: system:model-property
+
+[qDkpuuDGx5df6JCnnDJHbu-Mhq766GnOqwrXKEb1aWc]
+nonce: Z87MO5pEaIFRxAeTo_WEM1sz78G68GQxELbIkHEdeE4, timestamp: 2026-11-30T18:26:47.824Z
+lww: {
+    $name: "serves"
+    $description: "From a task, a scope or an intention to an intention: the first is for the sake of the second. Many to many; no cycles among intentions."
+}
+member: $org.ankurah.commons.graph.edge_kind
+
+[wsTg6bN2YnZX5sYLWIyuqziON78xF07n_dAMi5V-WjA]
+nonce: cuVWui1lT5ecT1qtizOvtoOcOKXcLTCO-xYq3N1M6WE, timestamp: 2026-11-30T18:26:47.824Z
+lww: {
+    $name: "interprets"
+    $description: "From a decision to an intention: the decision reads the intention in a context."
+}
+member: $org.ankurah.commons.graph.edge_kind
+
+[QZE4MHQfjMe3bo8ENom01RnhR2zTfojHLFmXvYO4gxk]
+nonce: cM59SLxVQ-B3uJ9l1wlnRvPDt2azyX0mzKDcBUyf7xU, timestamp: 2026-11-30T18:26:47.824Z
+lww: {
+    $name: "supports"
+    $description: "From a claim, a quotation, a fragment or an intuition to a claim, an intention, a decision, an intuition, an expectation or an edge: a reason to accept, want or rely on the second."
+}
+member: $org.ankurah.commons.graph.edge_kind
+
+[CwVnaR0ifnDG1yoyKwJcnksLyuPSEHgkrX5rsIje1tI]
+nonce: g55ns9GSSdFgo9xh-AEtJZ7tiLRp0JlvawpYd4Ptsv8, timestamp: 2026-11-30T18:26:47.824Z
+lww: {
+    $name: "disputes"
+    $description: "From a claim to a claim, an expectation or an edge: a reason against the second. Never to a perspective."
+}
+member: $org.ankurah.commons.graph.edge_kind
+
+[OlzaEJvM9QzAuFLqhCUpIUpgahuByfo1x8PGm5JjoY4]
+nonce: 7WOR6O1HESQZjeLOQytsU2m7iAQ-P_HzaY1OgYgza24, timestamp: 2026-11-30T18:26:47.824Z
+lww: {
+    $name: "cites"
+    $description: "From any record to any record: the first draws on the second, rests on it as a ruling, or was made in its context."
+}
+member: $org.ankurah.commons.graph.edge_kind
+
+[DuOw5tlxK7y0-QBlMw6n17MM323yMvDLfL8Ja-J5_Qc]
+nonce: tQDape_qYMammLdjMm1pkYdDPQHt0L61UyCmEMv_HrA, timestamp: 2026-11-30T18:26:47.824Z
+lww: {
+    $name: "supersedes"
+    $description: "From a record to an earlier record of its kind: the first replaces the second, which stays readable."
+}
+member: $org.ankurah.commons.graph.edge_kind
+
+[arOeXcm3Dhy0xPv7TbsL_XviXDtizr4lWcXiT2Mwr4A]
+nonce: fusVejzWoC5QmaKdarXCbllqeuTQtv_qWfDObxuBL2E, timestamp: 2026-11-30T18:26:47.824Z
+lww: {
+    $name: "assigned_to"
+    $description: "From an intention to a principal: the principal works toward the intention; several principals may each hold one. An Acceptance on the edge records whether the principal took it up."
+}
+member: $org.ankurah.commons.graph.edge_kind
+
+[wGROWxks7zYMEQvhGYpmxnwr7JT0IjYVeQgEtHEMfu8]
+nonce: FedgZbQKdxRXTdcsM44ovuJ_M88XZAlStPpZEyX9w84, timestamp: 2026-11-30T18:26:47.824Z
+lww: {
+    $name: "depends_on"
+    $description: "From a task to a task: the first is not ready until the second is done."
+}
+member: $org.ankurah.commons.graph.edge_kind
+
+[BBaq6087raEkk8ABMnFv4nExflCD5Yg7ibnZIysLRl0]
+nonce: WAhWP3pDP-3gTQ81s6gSNaY7f4cDI2OdGqmEnstzvVU, timestamp: 2026-11-30T18:26:47.824Z
+lww: {
+    $name: "subtask_of"
+    $description: "From a task to a task: the first is part of the second."
+}
+member: $org.ankurah.commons.graph.edge_kind
+
+[r2kgy3aQrDNO1eu0dM2Y7lTJs8GeQ3kQkCuxar0rZmE]
+nonce: lgTcg-GJJd-3miE4T1ZFdG4AZz8m_ulJPsuJnp-2GfA, timestamp: 2026-11-30T18:26:47.824Z
+lww: {
+    $name: "subscope_of"
+    $description: "From a scope to a scope: the first is part of the second. A scope may be part of several; no cycles."
+}
+member: $org.ankurah.commons.graph.edge_kind
+
+[9I_i63_oKX0M7SFtlHKkoGXqnkZ4ZKjsvgDxupYN64I]
+nonce: jBhqhRgL9-zj3APBPk16dyXb3ydh4tnRtBJh5AP2Epk, timestamp: 2026-11-30T18:26:47.824Z
+lww: {
+    $name: "worked_in"
+    $description: "From a task to a scope: the task's work happens in the scope."
+}
+member: $org.ankurah.commons.graph.edge_kind
+
+[LhpyYjbGv7n-3mf4dw8SkSAokXH6-amHAR9eq7oQQgg]
+nonce: qtOBAklK60KGXFXX3nWaYqrtY1u7iboRrjJxTRzaV14, timestamp: 2026-11-30T18:26:47.824Z
+lww: {
+    $name: "step_of"
+    $description: "From any record to a task: the first is a step of the task's checklist."
+}
+member: $org.ankurah.commons.graph.edge_kind
+
+[Kls4ElQ1gDnx9edW_W_pn9bLIsNC4wSLUv7KmYRFalQ]
+nonce: ISOv5F_TgB31WXujCgHTx3TEYp2x30zM1JeVW3qcwMg, timestamp: 2026-11-30T18:26:47.824Z
+lww: {
+    $name: "duplicates"
+    $description: "From a task to a task: both are the same work."
+}
+member: $org.ankurah.commons.graph.edge_kind
+
+[aCoJ8DpVM_N6qrAh0Kxs2NQM06v9hz6z2VgUfblZUsE]
+nonce: YfV2RcX8yklB9igbgvWz-KFbyT2P_gPCRlNVwj9FwtI, timestamp: 2026-11-30T18:26:47.824Z
+lww: {
+    $name: "discovered_from"
+    $description: "From a record to the record it surfaced from, or whose words it was made from, such as a message."
+}
+member: $org.ankurah.commons.graph.edge_kind
+
+[7Fd0Vk_qkZt7Sg3ayf4_zj5OKSCXDBM5kvQEEJudUzs]
+nonce: J9D86g--7TkjfjIrbGn4o1Dax8jmIFfVqhA--kIxEp4, timestamp: 2026-11-30T18:26:47.824Z
+lww: {
+    $name: "generated_by"
+    $description: "From a record to the activity that made it, such as an import run."
+}
+member: $org.ankurah.commons.graph.edge_kind
+
+[7mV6n7UwnkKT2PH1AZFRbsE5ykwY8QTqYMzvND-yPd8]
+nonce: 5DYyVkMHJzpV5psqKofY-s5PP26ImwJ6anCrUxnpAPI, timestamp: 2026-11-30T18:26:47.824Z
+lww: {
+    $name: "concerns"
+    $description: "From any record to any record: the first is about the second."
+}
+member: $org.ankurah.commons.graph.edge_kind
+
+[-T0XxberxaUe7NjyIKZKpIYkrig5EjVTFsMQZt19V0E]
+nonce: dfuKwsl3naQFhnuM81POjNOXiK0VnN78pshOzxZMsEU, timestamp: 2026-11-30T18:26:47.824Z
+lww: {
+    $name: "mention"
+    $description: "From a message to any record: the message's text names the record."
+}
+member: $org.ankurah.commons.graph.edge_kind
+
+[tXd1151lINeVyH7qkHo2uD_nX1pDvsz1Yn32LWdxzr8]
+nonce: GwU9fHpVklgD3aWcqL8CHIYryiHQHuhTUkw5cul29Uc, timestamp: 2026-11-30T18:26:47.825Z
+lww: {
+    $name: "anchored_at"
+    $description: "From a task to a fragment: the text or code the task is about."
+}
+member: $org.ankurah.commons.graph.edge_kind
+
+[jYyIs7AGcF6OiJAIfOF-oHG6fj2M5TRtaIphg2-lcX4]
+nonce: NKQbFkzP6h-uExtG8DRHHKwu-UN5r3VZe4zSP8RP3TE, timestamp: 2026-11-30T18:26:47.825Z
+lww: {
+    $name: "relates_to"
+    $description: "From any record to any record: an association not yet given a kind."
+}
+member: $org.ankurah.commons.graph.edge_kind
+
+[HkXdWAzfbRJAK1TxZa9BNch3LFlRCOIKkSFPLWyicto]
+nonce: 62wEpYZLVyGDnVFrW-yFGqhT9Cp0KfxxhLdTMHHIjRI, timestamp: 2026-11-30T18:26:47.825Z
+lww: {
+    $name: "governs"
+    $description: "From a decision to a scope: the decision governs the scope's work."
+}
+member: $org.ankurah.commons.graph.edge_kind
+
+[Qv83Bl6wIRtjgq_qqbvElb9rW-LyQPEc_Kpk9fH-0ZQ]
+nonce: aZonmBazHKMwd6YtAjmoTiMG2IYvCkyEFVdOUEnGSCo, timestamp: 2026-11-30T18:26:47.825Z
+lww: {
+    $name: "stakeholder_of"
+    $description: "From a principal to an intention: the principal's perspective on the intention is sought, and it hears of changes to it. It gives no power over the intention's words."
+}
+member: $org.ankurah.commons.graph.edge_kind

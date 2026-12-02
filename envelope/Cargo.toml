@@ -1,0 +1,26 @@
+[package]
+name = "ankurah-commons-envelope"
+version = "0.0.0"
+edition = "2021"
+license = "MIT OR Apache-2.0"
+publish = false
+
+[dependencies]
+ankurah-core = { git = "https://github.com/ankurah/ankurah", rev = "98627f862e0f913711ad2431077bcb8836bcbb00" }
+ankurah-core-types = { git = "https://github.com/ankurah/ankurah", rev = "98627f862e0f913711ad2431077bcb8836bcbb00" }
+base64 = "0.22"
+bytes = "1.6"
+ed25519-dalek = "2"
+half = "2"
+serde_json = "1"
+sha2 = "0.10.8"
+thiserror = "2"
+tokio = { version = "1.40", default-features = false, features = ["io-util"] }
+
+[dev-dependencies]
+hex = "0.4"
+tokio = { version = "1.40", default-features = false, features = [
+  "io-util",
+  "macros",
+  "rt",
+] }

@@ -1,0 +1,83 @@
+[X2yILEy0e6peFaKF1SjZzs9aYBWAZ2CGFO_ZQjGkJrc]
+nonce: towNPDgbk4uiB2dhLpkNVa5butnlLZIsKchISrIwVxU, timestamp: 2026-11-30T18:26:47.816Z
+lww: { label: "org.ankurah.commons.records.closed", name: "Closed" }, member: system:model
+
+[-Q2x0wlNpTO8OvcIsugzhjOssWAQEUGuK7bQNmwmYYg]
+nonce: WAW777SUz3GmQdR7HeBvClkJxgHkRaSYv3Uj6pzAqto, timestamp: 2026-11-30T18:26:47.816Z
+lww: {
+    name: "closed"
+    backend: "lww"
+    value_type: "i64"
+    minted_for: $org.ankurah.commons.records.closed
+    target_model: none
+}
+member: system:property
+
+[h7YX2XAe_946bomuXhuOWIgXz8bAV7clSuFHS1I1d5M]
+nonce: fx9hXy7eIrF8EK86HG2S5ff6uhPb0vkYv25V6lmctFU, timestamp: 2026-11-30T18:26:47.816Z
+lww: {
+    model: $org.ankurah.commons.records.closed
+    property: $closed
+    optional: true
+}
+member: system:model-property
+
+[SwZth72YjmorNkNH-vXNNi3sj_HDri7alIQ2RBaLd7M]
+nonce: TlvF9GX81RebzEAzJIH1dfOrt_0mzvlCVoDTZHlJXDA, timestamp: 2026-11-30T18:26:47.816Z
+lww: {
+    name: "by"
+    backend: "lww"
+    value_type: "entityid"
+    minted_for: $org.ankurah.commons.records.closed
+    target_model: none
+}
+member: system:property
+
+[m8ndoOrL7cMUzFCD5r6t-BE4L4GTS9N4IPvMeE6HXO0]
+nonce: djenaDb7B5XrVIyJmyqKREJKQFb69_YfhVWT9aZUK_w, timestamp: 2026-11-30T18:26:47.816Z
+lww: {
+    model: $org.ankurah.commons.records.closed
+    property: $by
+    optional: true
+}
+member: system:model-property
+
+[GtakeXrbX3IVS6LS4iW6mET8JuH9kqMwmwtaQlkrRoE]
+nonce: sWJzmtmI_Z4bPnDMv_YI7zUfj5qnnTHXUkkGqBMDyuE, timestamp: 2026-11-30T18:26:47.816Z
+lww: {
+    name: "outcome"
+    backend: "lww"
+    value_type: "string"
+    minted_for: $org.ankurah.commons.records.closed
+    target_model: none
+}
+member: system:property
+
+[x00aSSuJjfAoxPgmwA5FEBtV8nOo8BlbAE_WVjBEiUE]
+nonce: ZD4t6t3Ul3YgpV9Q6pIYQy_qVawv4LYMhxsDPxyxU38, timestamp: 2026-11-30T18:26:47.816Z
+lww: {
+    model: $org.ankurah.commons.records.closed
+    property: $outcome
+    optional: true
+}
+member: system:model-property
+
+[MjhWkw6wrzcTy1Ln2wKu-2GVF0z-2-k2zjEj3pQwi9E]
+nonce: qVu2c9BU54PUMiIRMxMNG3yHLjAVTyNjTlKy-lnw-Lc, timestamp: 2026-11-30T18:26:47.816Z
+lww: {
+    name: "reason"
+    backend: "lww"
+    value_type: "string"
+    minted_for: $org.ankurah.commons.records.closed
+    target_model: none
+}
+member: system:property
+
+[784tkXw8OzDiMjEUySEfEgAIqkIIrRQtj32Td12BUAU]
+nonce: 4rI7sRRG8AcHGoQB3bfrkUhbmGcGMFEMbCo5Yn6KMUs, timestamp: 2026-11-30T18:26:47.816Z
+lww: {
+    model: $org.ankurah.commons.records.closed
+    property: $reason
+    optional: true
+}
+member: system:model-property

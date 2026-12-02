@@ -1,0 +1,27 @@
+[Txr-5eOow96qmMY22VrsBOfagiB3M0qSQIYZTxXkSBc]
+nonce: 2eAwnW1M4d9P87xQ34d5wR9di6ULZkODuLUifxVZhd0, timestamp: 2026-12-02T09:53:08.909Z
+lww: {
+    label: "org.ankurah.commons.requests.not_understood"
+    name: "NotUnderstood"
+}
+member: system:model
+
+[QQDUvdI91gVK1QAsTlSKY9SiACtlEnyqRT3MyuYe53I]
+nonce: 58XtOuy3CgdDjUpsWdCgDalaLr2jCeyVbjbTFLUI2FI, timestamp: 2026-12-02T09:53:08.910Z
+lww: {
+    name: "components"
+    backend: "lww"
+    value_type: "json"
+    minted_for: $org.ankurah.commons.requests.not_understood
+    target_model: none
+}
+member: system:property
+
+[jDKHRttG4xXdn3EZUbaBStRRfhOUMEVMY71KoHmQFR4]
+nonce: t9kcIZEKkrMuz_q4GX6WxuBz7p0kzdw0Iaq6fFPy1h0, timestamp: 2026-12-02T09:53:08.910Z
+lww: {
+    model: $org.ankurah.commons.requests.not_understood
+    property: $components
+    optional: false
+}
+member: system:model-property

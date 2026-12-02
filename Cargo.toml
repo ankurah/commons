@@ -1,5 +1,9 @@
+[workspace]
+members = ["envelope", "derive"]
+resolver = "2"
+
 [package]
-name    = "ankurah-commons"
+name = "ankurah-commons"
 version = "0.0.0"
 edition = "2021"
 license = "MIT OR Apache-2.0"
@@ -8,40 +12,60 @@ license = "MIT OR Apache-2.0"
 publish = false
 
 [features]
-default   = ["identity"]
-full      = ["identity", "records", "health", "text", "git", "graph", "cognition", "work", "messaging", "scopes", "authority"]
-identity  = []
-records   = ["identity"]
-health    = ["identity"]
-text      = []
-git       = []
-graph     = []
+default = ["identity", "no-ffi"]
+# Keep these Rust components independent of a consumer's generated bindings.
+no-ffi = []
+full = [
+  "identity",
+  "records",
+  "health",
+  "text",
+  "git",
+  "graph",
+  "cognition",
+  "work",
+  "messaging",
+  "scopes",
+  "authority",
+  "requests",
+]
+identity = []
+records = ["identity"]
+health = ["identity"]
+text = []
+git = []
+graph = []
 cognition = []
-work      = ["scopes"]
+work = ["scopes"]
 messaging = []
-scopes    = []
+scopes = []
 authority = ["identity"]
+envelope = ["dep:ankurah-commons-envelope", "dep:ankurah-commons-derive"]
+requests = ["envelope"]
 # Conversions between `ankurah_patch::Timestamp` and `jiff::Timestamp`.
-jiff      = ["dep:jiff"]
+jiff = ["dep:jiff"]
 
 [dependencies]
-# Ankurah's main at c8df01cc, where a node imports events made outside it. An application
-# that uses this crate pins the same revision: crates from two revisions would not share
-# Ankurah's types.
-ankurah   = { git = "https://github.com/ankurah/ankurah", rev = "c8df01cc9354a1236d36443476baf7dc65f8ddee", features = ["derive"] }
-# Operation bytes of any length in `.akev` files, in the base64 of Ankurah's ids.
-base64    = "0.22.1"
-jiff      = { version = "0.2", default-features = false, features = ["std"], optional = true }
-serde     = { version = "1", features = ["derive"] }
-strum     = { version = "0.26", features = ["derive"] }
+ankurah-commons-envelope = { path = "envelope", optional = true }
+ankurah-commons-derive = { path = "derive", optional = true }
+# Consumers pin the same Ankurah revision so component and context types agree.
+ankurah = { git = "https://github.com/ankurah/ankurah", rev = "98627f862e0f913711ad2431077bcb8836bcbb00", features = [
+  "derive",
+] }
+# Text encoding of public identities.
+base64 = "0.22.1"
+jiff = { version = "0.2", default-features = false, features = [
+  "std",
+], optional = true }
+serde = { version = "1", features = ["derive"] }
+strum = { version = "0.26", features = ["derive"] }
+ulid = { version = "1", features = ["serde"] }
 
 [dev-dependencies]
-# Registration by a node that a declaration is sent to, to compare `registration` with.
-ankurah-connector-local-process = { git = "https://github.com/ankurah/ankurah", rev = "c8df01cc9354a1236d36443476baf7dc65f8ddee" }
-ankurah-storage-sled   = { git = "https://github.com/ankurah/ankurah", rev = "c8df01cc9354a1236d36443476baf7dc65f8ddee" }
-ankurah-storage-sqlite = { git = "https://github.com/ankurah/ankurah", rev = "c8df01cc9354a1236d36443476baf7dc65f8ddee" }
-# The nonce of an event that a struct's mint does not hold yet.
-rand                   = "0.9"
-serde_json             = "1"
-tempfile               = "3"
-tokio                  = { version = "1", features = ["macros", "rt"] }
+ankurah-storage-sled = { git = "https://github.com/ankurah/ankurah", rev = "98627f862e0f913711ad2431077bcb8836bcbb00" }
+serde_json = "1"
+tokio = { version = "1", features = ["macros", "rt"] }
+
+# Ankurah core also uses rand 0.8, whose wasm entropy backend is a Cargo feature.
+[target.'cfg(target_arch = "wasm32")'.dependencies]
+getrandom = { version = "0.2", features = ["js"] }

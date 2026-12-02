@@ -1,8 +1,7 @@
-use crate::ankurah_patch::Timestamp;
+use crate::component::prelude::*;
+
 use crate::identity::Principal;
 use crate::support::string_enum;
-use ankurah::{property::Ref, Model};
-use serde::{Deserialize, Serialize};
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Serialize, Deserialize, strum::Display, strum::EnumString)]
 #[strum(serialize_all = "snake_case")]
@@ -19,22 +18,17 @@ string_enum!(AcceptanceStatus);
 /// rejected record is also `Closed`. Never on an intention.
 // OPEN: whether accepting an `assigned_to` edge records that the assignee
 // undertakes the intention.
-#[derive(Model, Debug, Clone, Serialize, Deserialize)]
-#[model(label = "records.acceptance")]
-#[model(id = "Vjh2-m9dh74s9aJirrdXsBGhicRlsFqHQhcCUh5pGJk")]
-#[model(no_ffi)]
+#[cfg_attr(feature = "envelope", derive(crate::envelope::EnvelopeComponent))]
+#[derive(Component, Debug, Clone, Serialize, Deserialize)]
+#[component(mint = "acceptance.evpack")]
+#[cfg_attr(feature = "no-ffi", component(no_ffi))]
 pub struct Acceptance {
     #[active_type(LWW)]
-    #[property(id = "Pg3gkQMidFKKcnyiifxC6lu_IjptqHI2WKHJ5ahMQQ4")]
     pub status: AcceptanceStatus,
     /// Who answered. None while the record is proposed.
     #[active_type(LWW)]
-    #[property(id = "ocYOENr4MIrzykeI50bIyBnZYgbgKEVQScPMTdPaYLM")]
     pub by: Option<Ref<Principal>>,
     /// When it was answered. None while the record is proposed.
     #[active_type(LWW)]
-    #[property(id = "Mwc6ua0n6wjoNYPAup2fX7ElTgcbsfLRayVPKJXgrfU")]
     pub answered: Option<Timestamp>,
 }
-
-crate::minted::minted!(Acceptance, "acceptance.akev");

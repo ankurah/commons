@@ -1,0 +1,43 @@
+[a7T--7vsfTuRVhkjXYGlbhejASl0tmgv4iMThEktgc4]
+nonce: kTPglR6yqGGD0-tOtPRI1hvkhNyuvlF1vzgyjpXceT8, timestamp: 2026-11-30T18:26:47.826Z
+lww: { label: "org.ankurah.commons.cognition.intention", name: "Intention" }, member: system:model
+
+[RYgjwqUv9kEvQjv4du62QJM_4ZSFGcC9nod2-RhqATU]
+nonce: 8GH6NwbGEqx6-HDZvDl6sNLUb2r8hZuZ1z0F8nsXhh0, timestamp: 2026-11-30T18:26:47.826Z
+lww: {
+    name: "title"
+    backend: "lww"
+    value_type: "string"
+    minted_for: $org.ankurah.commons.cognition.intention
+    target_model: none
+}
+member: system:property
+
+[vPEtXBbZJIhQdRvaf-dakJWKlGZm-XeJNSC4zp0bBWE]
+nonce: VK4wUL18ZKTZo4sQjbyQAYOCSgrcip8CVnYp-WZqe9E, timestamp: 2026-11-30T18:26:47.826Z
+lww: {
+    model: $org.ankurah.commons.cognition.intention
+    property: $title
+    optional: false
+}
+member: system:model-property
+
+[k02Q8SDyQLsa0Fne8Ao2tNJBA2KKYzK4CYa3rxpGN1U]
+nonce: msedCm1CDAHlKLaEKIsfyjd60xG2L8BdL9e0zWukbn8, timestamp: 2026-11-30T18:26:47.826Z
+lww: {
+    name: "description"
+    backend: "lww"
+    value_type: "string"
+    minted_for: $org.ankurah.commons.cognition.intention
+    target_model: none
+}
+member: system:property
+
+[KEMvnHFMir9nyvYx353Q2R0A3SSfB0yoJGsXeKWRDw0]
+nonce: 3XWkU6pHMAMhQlTZJeGnpjgZbSuWyQY-37HFUvyHql8, timestamp: 2026-11-30T18:26:47.826Z
+lww: {
+    model: $org.ankurah.commons.cognition.intention
+    property: $description
+    optional: false
+}
+member: system:model-property

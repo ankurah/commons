@@ -151,6 +151,24 @@ impl Property for Identity {
     }
 }
 
+#[cfg(feature = "envelope")]
+impl From<Identity> for crate::envelope::Identity {
+    fn from(identity: Identity) -> Self {
+        match identity {
+            Identity::Ed25519(key) => Self::Ed25519(key),
+        }
+    }
+}
+
+#[cfg(feature = "envelope")]
+impl From<crate::envelope::Identity> for Identity {
+    fn from(identity: crate::envelope::Identity) -> Self {
+        match identity {
+            crate::envelope::Identity::Ed25519(key) => Self::Ed25519(key),
+        }
+    }
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;

@@ -1,0 +1,63 @@
+[-InJtyyTNVfdmzs8Ls9TyYI3pzMk1wH_1WHyPkrzhEE]
+nonce: N_p25MT6yu867zmo8dgabPrrvdq6F74PuAS3bt9AlQk, timestamp: 2026-11-30T18:26:47.824Z
+lww: { label: "org.ankurah.commons.graph.dyn_edge", name: "DynEdge" }, member: system:model
+
+[wKjqbD0lK4KBUr7YKwg0sHXIH5YsD4WSgtUOCY2L9dg]
+nonce: ayU8I4JhEoD2crGFiq0MZjl4T2o__3qa1CR6OgtfvUc, timestamp: 2026-11-30T18:26:47.824Z
+lww: {
+    name: "from"
+    backend: "lww"
+    value_type: "entityid"
+    minted_for: $org.ankurah.commons.graph.dyn_edge
+    target_model: none
+}
+member: system:property
+
+[pFXSyVYA93BkriG-Sh1ELQnla_WL96qqFywClTGX1sY]
+nonce: _LB12sE47l91Dy0dh38_4-yCYugMrnvIUzI6fsm5nTA, timestamp: 2026-11-30T18:26:47.824Z
+lww: {
+    model: $org.ankurah.commons.graph.dyn_edge
+    property: $from
+    optional: false
+}
+member: system:model-property
+
+[CNuWpnJSe4XHysY5T5Zf5uHRJ3Z89VyVmAQFw7_jjWs]
+nonce: jMXsMlW9W4UMQTGeaYYTOiAr1YieAAlnxCbkN3zkdHg, timestamp: 2026-11-30T18:26:47.824Z
+lww: {
+    name: "to"
+    backend: "lww"
+    value_type: "entityid"
+    minted_for: $org.ankurah.commons.graph.dyn_edge
+    target_model: none
+}
+member: system:property
+
+[CDPzhCdBkZn99HhbVanjDf2FZDPS-0YcMyvvl_u_Fso]
+nonce: 2toIInJA4X-dOyrEgFDi-_wnv6YvADjAnJ9LSthtVVE, timestamp: 2026-11-30T18:26:47.824Z
+lww: {
+    model: $org.ankurah.commons.graph.dyn_edge
+    property: $to
+    optional: false
+}
+member: system:model-property
+
+[vUW1ZkuXXZ3lFOSRwMIQwfAGq5CaIntzcMTYtD9urYo]
+nonce: QiC2ai8L_BKlXGRy9sggE-_fi20D1rL0vx1-_2PlpJo, timestamp: 2026-11-30T18:26:47.824Z
+lww: {
+    name: "kind"
+    backend: "lww"
+    value_type: "entityid"
+    minted_for: $org.ankurah.commons.graph.dyn_edge
+    target_model: none
+}
+member: system:property
+
+[JI8fCZU2Gid-5zHxcw4fmFZEv3s4Fs_SxL3JAAbwVVw]
+nonce: KtLcZJpHdO5TBUUFnbkk2DQXDIe_GEvlrIZkqdhbICg, timestamp: 2026-11-30T18:26:47.824Z
+lww: {
+    model: $org.ankurah.commons.graph.dyn_edge
+    property: $kind
+    optional: false
+}
+member: system:model-property

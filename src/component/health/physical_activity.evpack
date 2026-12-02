@@ -1,0 +1,87 @@
+[zv1jLIooYEMO1rqZ_tasJcq58bgEGLJ3HX0sz0XdElI]
+nonce: AQ2EOc3dCpsCrlLeTyny8S5wbfSQVJj6HgPpNWBgqUk, timestamp: 2026-11-30T18:26:47.820Z
+lww: {
+    label: "org.ankurah.commons.health.physical_activity"
+    name: "PhysicalActivity"
+}
+member: system:model
+
+[7h52XLOWqvvkCynrDtLpzh5RCu1WXHSvHQP9h5ECFoU]
+nonce: FyUplhDRxvitiSvujKlLpSrWCJyoVjCewnf2XDo0MfI, timestamp: 2026-11-30T18:26:47.820Z
+lww: {
+    name: "performed_by"
+    backend: "lww"
+    value_type: "entityid"
+    minted_for: $org.ankurah.commons.health.physical_activity
+    target_model: none
+}
+member: system:property
+
+[HUjgGzU5cI0dJwgN4IcUQhD1WhsLqTNzZrsw4RdsOsQ]
+nonce: PDv7FsSVYaE5ANUYJXro_IOgi4J4vQTZL9jmF8S2Blc, timestamp: 2026-11-30T18:26:47.820Z
+lww: {
+    model: $org.ankurah.commons.health.physical_activity
+    property: $performed_by
+    optional: false
+}
+member: system:model-property
+
+[aIGbv96VYuw0IC4Gss7JjUKnR_Ixm1nokvZiYr9NhhY]
+nonce: yjvZIPQtcJv-ORYyUFOt6JfBuQpg6CMxtPX2gJDVpPU, timestamp: 2026-11-30T18:26:47.820Z
+lww: {
+    name: "kind"
+    backend: "lww"
+    value_type: "string"
+    minted_for: $org.ankurah.commons.health.physical_activity
+    target_model: none
+}
+member: system:property
+
+[RbEO5s9NgImwng82Gkb8HPZmXiHWlyYqMYz--eujZuw]
+nonce: g1fkhXXUPegidPyUlm90yxg94rDjgRB4Dy6Mowe7U04, timestamp: 2026-11-30T18:26:47.820Z
+lww: {
+    model: $org.ankurah.commons.health.physical_activity
+    property: $kind
+    optional: false
+}
+member: system:model-property
+
+[h7PT226puq6c39r7KrzNX0APTENBowvrHgPEe6Z107o]
+nonce: AZfCbX-3NNGZSzmN-Uf33MrFKwGE_9DSdXehuoJxrYQ, timestamp: 2026-11-30T18:26:47.820Z
+lww: {
+    name: "started_at"
+    backend: "lww"
+    value_type: "i64"
+    minted_for: $org.ankurah.commons.health.physical_activity
+    target_model: none
+}
+member: system:property
+
+[14z8RGvTftzy0bVVIo5SPMYROT8Cc3e30vTEg76ZUXY]
+nonce: rthdWQx7UMVw_yrxXCM-mFHeaq6CUtGOEfCkMB0ctYs, timestamp: 2026-11-30T18:26:47.820Z
+lww: {
+    model: $org.ankurah.commons.health.physical_activity
+    property: $started_at
+    optional: false
+}
+member: system:model-property
+
+[GZJ6fNklz5vqaZucqT7lkmn5nMI9ZZrJ1AjTbIJIE3U]
+nonce: 5ft5XW1tkZEYeOUt4FSn3MWdXoS9xsMI0Am0qXVgoAs, timestamp: 2026-11-30T18:26:47.820Z
+lww: {
+    name: "ended_at"
+    backend: "lww"
+    value_type: "i64"
+    minted_for: $org.ankurah.commons.health.physical_activity
+    target_model: none
+}
+member: system:property
+
+[GhSS0ZiQExASWJwv_ZcuuLADx6aoFE0PznvDP0TG8cU]
+nonce: aEGFlUsziJ4Y4vW9ie6rusJnLVOCqpH7XZ2qGCQFVHY, timestamp: 2026-11-30T18:26:47.821Z
+lww: {
+    model: $org.ankurah.commons.health.physical_activity
+    property: $ended_at
+    optional: true
+}
+member: system:model-property

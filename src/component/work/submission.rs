@@ -1,6 +1,4 @@
-use crate::ankurah_patch::DynRef;
-use ankurah::Model;
-use serde::{Deserialize, Serialize};
+use crate::component::prelude::*;
 
 /// Work handed in as finished, with what shows it is finished. Each hand-in is
 /// a record of its own, so that work handed in, returned and handed in again
@@ -8,18 +6,14 @@ use serde::{Deserialize, Serialize};
 ///
 /// Who handed it in, and when, is `Created`; the answer is `Acceptance`; its
 /// return is `Closed`. All are on the same entity.
-#[derive(Model, Debug, Clone, Serialize, Deserialize)]
-#[model(label = "work.submission")]
-#[model(id = "vc9YgO8iHlsyARnnjQgKWwTQMbAjaQaoHHOKnHGYMFI")]
-#[model(no_ffi)]
+#[cfg_attr(feature = "envelope", derive(crate::envelope::EnvelopeComponent))]
+#[derive(Component, Debug, Clone, Serialize, Deserialize)]
+#[component(mint = "submission.evpack")]
+#[cfg_attr(feature = "no-ffi", component(no_ffi))]
 pub struct Submission {
     /// The work handed in, such as a task.
-    #[property(id = "d5NMYDDAtPXWYAQktcNtSSubJ0YTxkshgfgOHR9cCCQ")]
     pub of: DynRef,
     /// The commits, test runs and the like that show the work is done.
     #[active_type(LWW)]
-    #[property(id = "V23FeeQTh0UT5en2HGOV5lYIGu6ZXBAnmSPgCisvinI")]
     pub evidence: String,
 }
-
-crate::minted::minted!(Submission, "submission.akev");
