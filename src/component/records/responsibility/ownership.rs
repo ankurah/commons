@@ -4,7 +4,8 @@ use crate::identity::Principal;
 
 /// The principal to whom the application attributes ownership of this record.
 /// Applications enforce read and write permissions through their access policies.
-/// Never on an intention, which belongs to no one.
+/// On an intention, Ownership names who controls access to the record, not whose
+/// intention it is.
 #[cfg_attr(feature = "envelope", derive(crate::envelope::EnvelopeComponent))]
 #[derive(Component, Debug, Clone, Serialize, Deserialize)]
 #[component(mint = "ownership.evpack")]

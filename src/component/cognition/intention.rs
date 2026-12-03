@@ -1,7 +1,8 @@
 use crate::component::prelude::*;
 
 /// A statement of something wanted, in words that belong to no one, so it
-/// never carries `Attribution` or `Ownership`.
+/// never carries `Attribution`, and an `Ownership` on it names who controls
+/// access to the record, not whose intention it is.
 ///
 /// Who wrote it down is `Created`; its last rewording is `Edited`; how it
 /// ended, fulfilled or withdrawn, is `Closed`. All are on the same entity.
