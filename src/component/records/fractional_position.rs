@@ -10,7 +10,6 @@ use crate::component::prelude::*;
 /// that comparing two keys as text compares their fractions. Records with the
 /// same key stand in the order of their entity ids.
 // OPEN: whether to name it DivisiblePosition instead.
-#[cfg_attr(feature = "envelope", derive(crate::envelope::EnvelopeComponent))]
 #[derive(Component, Debug, Clone, Serialize, Deserialize)]
 #[component(mint = "fractional_position.evpack")]
 #[cfg_attr(feature = "no-ffi", component(no_ffi))]

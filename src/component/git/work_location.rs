@@ -4,7 +4,6 @@ use super::Repository;
 
 /// Where a body of work happens in git. Added to an entity that also carries
 /// `Scope`, from the `scopes` namespace, when the scope is first given a place.
-#[cfg_attr(feature = "envelope", derive(crate::envelope::EnvelopeComponent))]
 #[derive(Component, Debug, Clone, Serialize, Deserialize)]
 #[component(mint = "work_location.evpack")]
 #[cfg_attr(feature = "no-ffi", component(no_ffi))]

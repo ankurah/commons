@@ -9,7 +9,6 @@ use crate::identity::Principal;
 /// fields to none.
 // TODO: fields not optional, and the component taken off on unchecking, once
 // Ankurah can remove a component from an entity.
-#[cfg_attr(feature = "envelope", derive(crate::envelope::EnvelopeComponent))]
 #[derive(Component, Debug, Clone, Serialize, Deserialize)]
 #[component(mint = "checked.evpack")]
 #[cfg_attr(feature = "no-ffi", component(no_ffi))]

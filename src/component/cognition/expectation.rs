@@ -6,7 +6,6 @@ use crate::component::prelude::*;
 /// Each forecast is an entity of its own, linked to what it is about by a
 /// `concerns` edge. Its outcome is a `Claim` that `supports` or `disputes` it,
 /// and it ends through `Closed`: held, failed or inconclusive.
-#[cfg_attr(feature = "envelope", derive(crate::envelope::EnvelopeComponent))]
 #[derive(Component, Debug, Clone, Serialize, Deserialize)]
 #[component(mint = "expectation.evpack")]
 #[cfg_attr(feature = "no-ffi", component(no_ffi))]

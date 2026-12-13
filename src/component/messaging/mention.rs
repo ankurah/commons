@@ -8,7 +8,6 @@ use crate::component::prelude::*;
 ///
 /// Who caused it is the edge's `Created`; a name later edited out of the text
 /// is the edge's `Closed`.
-#[cfg_attr(feature = "envelope", derive(crate::envelope::EnvelopeComponent))]
 #[derive(Component, Debug, Clone, Serialize, Deserialize)]
 #[component(mint = "mention.evpack")]
 #[cfg_attr(feature = "no-ffi", component(no_ffi))]

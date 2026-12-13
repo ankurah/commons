@@ -13,7 +13,6 @@ use crate::identity::Principal;
 /// application that is asked to act: that the grantor had the authority to give, that
 /// a grant made from another stays within it and does not outlast it, and that it has
 /// neither run out nor been withdrawn.
-#[cfg_attr(feature = "envelope", derive(crate::envelope::EnvelopeComponent))]
 #[derive(Component, Debug, Clone, Serialize, Deserialize)]
 #[component(mint = "grant.evpack")]
 #[cfg_attr(feature = "no-ffi", component(no_ffi))]

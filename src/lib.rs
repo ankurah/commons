@@ -1,4 +1,4 @@
-//! Definitions of models and their properties that Ankurah applications can share, so
+//! Definitions of components and their properties that Ankurah applications can share, so
 //! that two applications, or two nodes, mean the same thing by "a message" or "a task".
 //!
 //! Component namespaces live in `component`, behind cargo features of the same name.
@@ -9,17 +9,9 @@
 //! Ankurah reads it at compile time and installs the definitions locally at first use;
 //! applications do not seed a node or maintain a list of components.
 
-extern crate self as ankurah_commons;
-
-/// Envelopes and the derive for components declared through this facade.
+/// Ankurah's streaming component graphs and signatures.
 #[cfg(feature = "envelope")]
-pub mod envelope {
-    /// Implements the envelope trait from a component's validated minted descriptor.
-    pub use ankurah_commons_derive::EnvelopeComponent;
-    pub use ankurah_commons_envelope::*;
-}
-#[cfg(feature = "envelope")]
-pub use envelope::EnvelopeComponent;
+pub use ankurah::envelope;
 
 pub mod component;
 pub mod property;

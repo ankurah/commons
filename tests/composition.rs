@@ -2,7 +2,7 @@
 
 use std::sync::Arc;
 
-use ankurah::{entity::LocalTrxEntity, policy::DEFAULT_CONTEXT, Context, EntityId, Model, Mutable, Node, PermissiveAgent};
+use ankurah::{entity::LocalTrxEntity, policy::DEFAULT_CONTEXT, Component, Context, EntityId, Mutable, Node, PermissiveAgent};
 use ankurah_commons::{
     authority::{Grant, GrantView},
     graph::{DynEdge, DynEdgeView, EDGE_KINDS},
@@ -20,7 +20,7 @@ async fn context() -> Context {
     node.context_async(DEFAULT_CONTEXT).await.unwrap()
 }
 
-async fn attach<M: Model>(context: &Context, entity: &LocalTrxEntity, component: &M) {
+async fn attach<M: Component>(context: &Context, entity: &LocalTrxEntity, component: &M) {
     let model = context.resolve_model_id::<M>().await.unwrap();
     component.initialize_new_entity(entity, model, entity.system_epoch()).unwrap();
 }
@@ -43,7 +43,7 @@ async fn applications_and_grants_compose_with_keys_scopes_and_expiry() {
     attach(&context, application.entity(), &KeyOwnership { key }).await;
     attach(&context, application.entity(), &ScopeMember { scope: scope.into() }).await;
     let application_id = application.id();
-    let permission = EntityId::from_base64(Scope::descriptor().explicit_id.unwrap()).unwrap();
+    let permission = Scope::descriptor().explicit_id.unwrap();
     let grant = transaction
         .create(&Grant {
             grantor: owner.into(),
@@ -64,10 +64,10 @@ async fn applications_and_grants_compose_with_keys_scopes_and_expiry() {
     let (application, ownership, membership) = &applications[0];
     assert_eq!(application.id(), application_id);
     assert_eq!(ownership.key().unwrap(), key);
-    assert_eq!(membership.scope().unwrap().id(), scope);
+    assert_eq!(membership.scope().unwrap().id().unwrap(), scope);
     let grants = context.fetch::<(GrantView, ExpiryView)>("may_delegate = true").await.unwrap();
     assert_eq!(grants.len(), 1);
-    assert_eq!(grants[0].0.grantee().unwrap().id(), application_id);
+    assert_eq!(grants[0].0.grantee().unwrap().id().unwrap(), application_id);
     assert_eq!(grants[0].0.targets().unwrap(), RefList(vec![scope]));
     assert_eq!(grants[0].1.expires().unwrap(), expires);
 }
@@ -90,5 +90,5 @@ async fn a_scope_can_belong_to_two_other_scopes_through_edges() {
     let mut expected = vec![first, second];
     expected.sort();
     assert_eq!(parents, expected);
-    assert!(edges.iter().all(|edge| edge.kind().unwrap().id() == kind));
+    assert!(edges.iter().all(|edge| edge.kind().unwrap().id().unwrap() == kind));
 }

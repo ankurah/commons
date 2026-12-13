@@ -22,11 +22,53 @@ application enables Ankurah's JavaScript or Swift bindings. They remain usable
 from Rust code compiled to WebAssembly. The optional `jiff` feature adds checked
 conversions between the timestamp property and `jiff::Timestamp`.
 
-The `envelope` feature adds byte-preserving component envelopes, signatures and
-streamed attachments. The `requests` feature adds general request, response,
-credential and refusal components and enables envelopes. `full` includes both.
-Components support envelope conversion through their same minted entity IDs;
-properties never acquire permanent numeric identifiers.
+Commons uses Ankurah's `core` feature for queries and transactions. The
+default `envelope` feature enables Ankurah's envelope views and re-exports
+its streaming and signing APIs. The `requests` feature adds request, response,
+credential and refusal components and enables `envelope`. `full` includes both.
+
+The same `Component` derive generates `NameView`, `NameMut` and `NameEnvelopeView`.
+To read an envelope, retain the decoded graph in an `Arc` and call
+`graph.view::<Name>(target)`. Await a reference field to follow it within the
+graph, or call `materialize()` to get the plain component. Envelope views are
+read-only. Use the envelope writer to add components.
+
+An envelope writes to the supplied asynchronous sink as operations are awaited.
+A `Vec<u8>` sink opts into buffering. Finish returns the sink after signing the
+complete envelope; receiving code must require the expected final signer before
+acting on its content:
+
+```rust,ignore
+use ankurah_commons::{
+    envelope::{self, SigningKey},
+    property::Ulid,
+    requests::Request,
+};
+use futures::io::Cursor;
+
+let signer = SigningKey::from_bytes(&signing_key_bytes);
+let writer = envelope::Writer::in_memory(&signer);
+writer.insert_entry_point(None, Request { request_id: Ulid::new() }).await?;
+let bytes = writer.finish().await?;
+let (graph, _) = envelope::Reader::new(Cursor::new(bytes)).read_all().await?;
+graph.require_final_signature(&expected_signer_bytes)?;
+let (request,) = graph.entry_point()?.get::<(Request,)>()?;
+```
+
+`Reader::next` exposes incremental events; `read_all` explicitly materializes the
+graph. Anonymous entity references are local to that graph and cannot be stored
+in Core as durable references. Required components use
+`#[component(must_understand)]`; selecting a tuple that omits one is refused.
+
+### Review dependency
+
+This migration depends on the accompanying Ankurah streaming-envelope branch.
+Its changes have not been committed yet, so `Cargo.toml` retains the previously
+published revision. Local review uses a Cargo patch configuration outside this
+repository. Before final staging or merging, replace both Ankurah git revisions
+with the reviewed upstream commit, regenerate `Cargo.lock` without that patch,
+and remove this temporary review note. The old Commons envelope wire format is
+not the new streaming format; downstream transports must migrate explicitly.
 
 For a browser WASM build, select the JavaScript entropy backend required by the
 pinned Ankurah revision:

@@ -9,7 +9,6 @@ use super::Scope;
 /// A record belongs to one scope this way. A scope is part of other scopes through
 /// `subscope_of` edges, from the `graph` namespace. Belonging to a scope gives no
 /// authority.
-#[cfg_attr(feature = "envelope", derive(crate::envelope::EnvelopeComponent))]
 #[derive(Component, Debug, Clone, Serialize, Deserialize)]
 #[component(mint = "scope_member.evpack")]
 #[cfg_attr(feature = "no-ffi", component(no_ffi))]

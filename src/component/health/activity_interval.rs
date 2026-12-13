@@ -3,7 +3,6 @@ use crate::component::prelude::*;
 use super::PhysicalActivity;
 
 /// A named portion of one physical activity, such as a work interval, rest, or lap.
-#[cfg_attr(feature = "envelope", derive(crate::envelope::EnvelopeComponent))]
 #[derive(Component, Debug, Clone, Serialize, Deserialize)]
 #[component(mint = "activity_interval.evpack")]
 #[cfg_attr(feature = "no-ffi", component(no_ffi))]

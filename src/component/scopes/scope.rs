@@ -7,7 +7,6 @@ use crate::component::prelude::*;
 /// A body of work is one use of a scope. Its tasks connect through `worked_in`
 /// edges, its intentions through `serves`, and its git location through
 /// `git::WorkLocation` on the same entity. Belonging to a scope gives no authority.
-#[cfg_attr(feature = "envelope", derive(crate::envelope::EnvelopeComponent))]
 #[derive(Component, Debug, Clone, Serialize, Deserialize)]
 #[component(mint = "scope.evpack")]
 #[cfg_attr(feature = "no-ffi", component(no_ffi))]

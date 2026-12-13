@@ -8,7 +8,6 @@ use crate::component::prelude::*;
 ///
 /// A message that asks something also carries `Assignment`: with an assignee
 /// it asks that principal, and with none it asks no one in particular.
-#[cfg_attr(feature = "envelope", derive(crate::envelope::EnvelopeComponent))]
 #[derive(Component, Debug, Clone, Serialize, Deserialize)]
 #[component(mint = "message.evpack")]
 #[cfg_attr(feature = "no-ffi", component(no_ffi))]

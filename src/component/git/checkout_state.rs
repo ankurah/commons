@@ -15,7 +15,6 @@ string_enum!(DiffSide);
 /// What the checkout held when an anchor was made, so that a machine without
 /// the anchor's basis can rebuild it. Only on an anchor made in a checkout,
 /// on the entity that carries its `FileAnchor`.
-#[cfg_attr(feature = "envelope", derive(crate::envelope::EnvelopeComponent))]
 #[derive(Component, Debug, Clone, Serialize, Deserialize)]
 #[component(mint = "checkout_state.evpack")]
 #[cfg_attr(feature = "no-ffi", component(no_ffi))]

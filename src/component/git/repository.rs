@@ -1,7 +1,6 @@
 use crate::component::prelude::*;
 
 /// A git repository.
-#[cfg_attr(feature = "envelope", derive(crate::envelope::EnvelopeComponent))]
 #[derive(Component, Debug, Clone, Serialize, Deserialize)]
 #[component(mint = "repository.evpack")]
 #[cfg_attr(feature = "no-ffi", component(no_ffi))]

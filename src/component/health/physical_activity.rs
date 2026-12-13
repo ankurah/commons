@@ -3,7 +3,6 @@ use crate::component::prelude::*;
 use crate::identity::Principal;
 
 /// One bout of physical activity by one person.
-#[cfg_attr(feature = "envelope", derive(crate::envelope::EnvelopeComponent))]
 #[derive(Component, Debug, Clone, Serialize, Deserialize)]
 #[component(mint = "physical_activity.evpack")]
 #[cfg_attr(feature = "no-ffi", component(no_ffi))]
