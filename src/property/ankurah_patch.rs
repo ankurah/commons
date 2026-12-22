@@ -1,4 +1,5 @@
-//! Temporary foundational property types missing from the pinned Ankurah revision.
+//! Temporary foundational property types missing from the Ankurah release this crate builds
+//! against.
 //!
 //! These belong in Ankurah rather than the Commons. Keep their stored representations
 //! stable when moving them upstream so existing records remain readable.

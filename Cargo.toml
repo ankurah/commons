@@ -7,8 +7,6 @@ name = "ankurah-commons"
 version = "0.0.0"
 edition = "2021"
 license = "MIT OR Apache-2.0"
-# Not yet: crates.io refuses git dependencies, and this builds against an unreleased
-# revision of Ankurah.
 publish = false
 
 [features]
@@ -48,7 +46,9 @@ jiff = ["dep:jiff"]
 [dependencies]
 ankurah-commons-envelope = { path = "envelope", optional = true }
 ankurah-commons-derive = { path = "derive", optional = true }
-# Consumers pin the same Ankurah revision so component and context types agree.
+# Consumers depend on a compatible Ankurah release, so that Cargo builds one `ankurah` and
+# component and context types agree. The components need `core` and `derive`; Cargo adds
+# what a consumer enables besides, such as `stream`.
 ankurah = { version = "0.10.2", default-features = false, features = ["core", "derive"] }
 # Text encoding of public identities.
 base64 = "0.22.1"

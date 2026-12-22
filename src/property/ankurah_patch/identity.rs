@@ -1,5 +1,5 @@
-//! A stand-in for the `Identity` of Ankurah's node-identity work, which the pinned
-//! revision lacks.
+//! A stand-in for the `Identity` of Ankurah's node-identity work, which the Ankurah release
+//! this crate builds against lacks.
 
 use std::{fmt, str::FromStr};
 
