@@ -19,7 +19,7 @@ async fn one_fetch_reads_a_task_with_every_part_of_it() {
     let transaction = context.begin();
     let mowing = transaction
         .create(&(
-            Task { status: TaskStatus::InProgress, hold: None },
+            Task { status: TaskStatus::InProgress },
             Title { title: "Mow the lawn".into() },
             Description { description: "The back lawn, behind the shed.".into() },
             Reason { reason: "It is knee high.".into() },
@@ -33,7 +33,7 @@ async fn one_fetch_reads_a_task_with_every_part_of_it() {
         .id();
     transaction
         .create(&(
-            Task { status: TaskStatus::InProgress, hold: None },
+            Task { status: TaskStatus::InProgress },
             Title { title: "Clear the gutter".into() },
             Description { description: "The north side.".into() },
             Reason { reason: "It overflows when it rains.".into() },

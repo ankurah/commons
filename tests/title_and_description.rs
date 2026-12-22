@@ -19,7 +19,7 @@ async fn context() -> Context {
 }
 
 fn a_task() -> Task {
-    Task { status: TaskStatus::Open, hold: None }
+    Task { status: TaskStatus::Open }
 }
 
 fn titled(title: &str) -> Title {

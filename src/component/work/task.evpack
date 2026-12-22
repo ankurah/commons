@@ -21,23 +21,3 @@ lww: {
     optional: false
 }
 member: system:model-property
-
-[SJlK_ZPsRUjHIbvolVG5B28ySvTiZXlnrlN7L9kIY6I]
-nonce: d32wE0yeYI4GSx3i97WKjf5cH06kE7-fJlqCSjpsPIA, timestamp: 2026-11-30T18:26:47.827Z
-lww: {
-    name: "hold"
-    backend: "lww"
-    value_type: "string"
-    minted_for: $org.ankurah.commons.work.task
-    target_model: none
-}
-member: system:property
-
-[z5Fn_gZNFuYO-F-cmQHWsF9YRGFyWIBPUOeI82EX1vY]
-nonce: bOfDtq_dIB69ReKvvZdwKxBiBgRlaWbO2TZ7-I5wM8Y, timestamp: 2026-11-30T18:26:47.827Z
-lww: {
-    model: $org.ankurah.commons.work.task
-    property: $hold
-    optional: true
-}
-member: system:model-property
