@@ -53,11 +53,14 @@ jiff = { version = "0.2", default-features = false, features = [
   "std",
 ], optional = true }
 serde = { version = "1", features = ["derive"] }
+# The hash by which a `ContentRef` names bytes.
+sha2 = "0.10"
 strum = { version = "0.26", features = ["derive"] }
 ulid = { version = "1", features = ["serde"] }
 
 [dev-dependencies]
 ankurah-storage-sled = "0.10.2"
+hex = "0.4"
 serde_json = "1"
 tokio = { version = "1", features = ["macros", "rt"] }
 
