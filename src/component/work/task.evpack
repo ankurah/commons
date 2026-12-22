@@ -2,46 +2,6 @@
 nonce: AyeyoXiIQeHtCG8DGnIYJ30uxuOAiQbd5hL8ok33Vlg, timestamp: 2026-11-30T18:26:47.827Z
 lww: { label: "org.ankurah.commons.work.task", name: "Task" }, member: system:model
 
-[uH-udC0RLQmrtXS63_HuxCzzje-V4t2lr4NY_S0bFW4]
-nonce: niZSGIZ8NWbYGdkZ_c1jB0COJpMVwshOGLFWA68qcxw, timestamp: 2026-11-30T18:26:47.827Z
-lww: {
-    name: "title"
-    backend: "lww"
-    value_type: "string"
-    minted_for: $org.ankurah.commons.work.task
-    target_model: none
-}
-member: system:property
-
-[xgAfSi3MON_lmHn3BKx6hQFue36MR_yLZ_DOLEIYqQk]
-nonce: Ck4A5jQaTsQXbB4bQO9_e5MQ_8oC_rq0fo948egz1Nk, timestamp: 2026-11-30T18:26:47.827Z
-lww: {
-    model: $org.ankurah.commons.work.task
-    property: $title
-    optional: false
-}
-member: system:model-property
-
-[2Khx_uYOb5BaQNuONFbllWyPQKTIrV9jKg-bEX9_vGM]
-nonce: Ttd9GOZk5pVe0S9ETbP_pEZDthzlV2N2lBaEeCU8CX4, timestamp: 2026-11-30T18:26:47.827Z
-lww: {
-    name: "what"
-    backend: "yrs"
-    value_type: "string"
-    minted_for: $org.ankurah.commons.work.task
-    target_model: none
-}
-member: system:property
-
-[f_ay4Bthfsaw1LpZ761adeeR9uenSyRYeXEXB8p2Ps8]
-nonce: 54zagPLb9dk6ZLbypHjpqtyfq-GqHmGmBujfypbNs4M, timestamp: 2026-11-30T18:26:47.827Z
-lww: {
-    model: $org.ankurah.commons.work.task
-    property: $what
-    optional: false
-}
-member: system:model-property
-
 [VH-66AWmD0FmKzl8x1azS3s_p9FKB37AVxHKCrxoqSA]
 nonce: 6bgEJWHFaNw-k2KWQTl9jnRYbUIdTaPsAu_vAK-hUtM, timestamp: 2026-11-30T18:26:47.827Z
 lww: {

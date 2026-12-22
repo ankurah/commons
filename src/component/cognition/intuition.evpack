@@ -2,26 +2,6 @@
 nonce: eBdu84uDvvw2iqIrewCHHrMRyr5-rLvKf5EPDyk2Xso, timestamp: 2026-11-30T18:26:47.826Z
 lww: { label: "org.ankurah.commons.cognition.intuition", name: "Intuition" }, member: system:model
 
-[OAnH5rung7UyhG2GZ4d_guxiMflP4CXb9zvNx7xxDQ4]
-nonce: 9CAs3f1XgU9hVVOC_ILL8wf5AKG4wS7yD5tSPrpv4pM, timestamp: 2026-11-30T18:26:47.826Z
-lww: {
-    name: "title"
-    backend: "lww"
-    value_type: "string"
-    minted_for: $org.ankurah.commons.cognition.intuition
-    target_model: none
-}
-member: system:property
-
-[LVtfG4Z1kY8TMuBocmcnmhuWqKtkgYrN0WoQpg7Bl2w]
-nonce: UjUGcQCaMmtD_F9VYzIIbzl3AIG7YchsB22lmkG2kvY, timestamp: 2026-11-30T18:26:47.826Z
-lww: {
-    model: $org.ankurah.commons.cognition.intuition
-    property: $title
-    optional: false
-}
-member: system:model-property
-
 [scCWJEJJAAImtxR3kObNGwTTSBKTX4laWR1_RDxa42U]
 nonce: u3crpmvRqxE3fxIONxEfS4ZrpLdjopRjuJAKMq1F-tI, timestamp: 2026-11-30T18:26:47.826Z
 lww: {

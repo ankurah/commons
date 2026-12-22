@@ -1,6 +1,7 @@
 use crate::component::prelude::*;
 
-/// Something someone asserts to be the case.
+/// Something someone asserts to be the case. What it is called is `Title`,
+/// on the same entity.
 ///
 /// Who wrote it down is `Created`; whose claim it is, when someone else
 /// wrote it down, is `Attribution`; its last rewording is `Edited`. All are
@@ -9,8 +10,6 @@ use crate::component::prelude::*;
 #[component(mint = "claim.evpack")]
 #[cfg_attr(feature = "no-ffi", component(no_ffi))]
 pub struct Claim {
-    #[active_type(LWW)]
-    pub title: String,
     #[active_type(LWW)]
     pub words: String,
 }

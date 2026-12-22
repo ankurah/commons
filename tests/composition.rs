@@ -23,7 +23,7 @@ async fn context() -> Context {
 async fn applications_and_grants_compose_with_keys_scopes_and_expiry() {
     let context = context().await;
     let transaction = context.begin();
-    let scope = transaction.create(&Scope { title: "Workshop".into() }).await.unwrap().id();
+    let scope = transaction.create(&Scope {}).await.unwrap().id();
     let owner = transaction
         .create(&Principal { kind: PrincipalKind::Human, handle: "owner".into(), display_name: "Workshop owner".into() })
         .await
@@ -71,9 +71,9 @@ async fn a_scope_can_belong_to_two_other_scopes_through_edges() {
     let context = context().await;
     let kind = EDGE_KINDS.iter().find(|kind| kind.name == "subscope_of").unwrap().id.parse::<EntityId>().unwrap();
     let transaction = context.begin();
-    let child = transaction.create(&Scope { title: "Shared lab".into() }).await.unwrap().id();
-    let first = transaction.create(&Scope { title: "Research".into() }).await.unwrap().id();
-    let second = transaction.create(&Scope { title: "Campus".into() }).await.unwrap().id();
+    let child = transaction.create(&Scope {}).await.unwrap().id();
+    let first = transaction.create(&Scope {}).await.unwrap().id();
+    let second = transaction.create(&Scope {}).await.unwrap().id();
     for parent in [first, second] {
         transaction.create(&DynEdge { from: child, to: parent, kind: kind.into() }).await.unwrap();
     }

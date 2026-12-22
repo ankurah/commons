@@ -12,7 +12,8 @@ pub enum TaskStatus {
 }
 string_enum!(TaskStatus);
 
-/// A piece of work someone can pick up and finish.
+/// A piece of work someone can pick up and finish. What it is called is
+/// `Title` and what is to be done is `Description`, on the same entity.
 ///
 /// Who filed it is `Created`, whom it waits on is `Assignment`, whether it
 /// was accepted when proposed is `Acceptance`, when it can be acted on is
@@ -22,10 +23,6 @@ string_enum!(TaskStatus);
 #[component(mint = "task.evpack")]
 #[cfg_attr(feature = "no-ffi", component(no_ffi))]
 pub struct Task {
-    #[active_type(LWW)]
-    pub title: String,
-    #[active_type(YrsString)]
-    pub what: String,
     #[active_type(YrsString)]
     pub why: String,
     #[active_type(YrsString)]

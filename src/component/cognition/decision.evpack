@@ -2,26 +2,6 @@
 nonce: AdHGs3HGKoSGKIkbmyOtcS37970Mh-rRmOR_mzzofcU, timestamp: 2026-11-30T18:26:47.825Z
 lww: { label: "org.ankurah.commons.cognition.decision", name: "Decision" }, member: system:model
 
-[xsIDk5m368CxEOWA7C3BxuH6mIO6f7wzDRneVts1Ijk]
-nonce: X8uPLpb38CAOf0f0KLatVARpXbJQu1Hhyl4om29_QPg, timestamp: 2026-11-30T18:26:47.825Z
-lww: {
-    name: "title"
-    backend: "lww"
-    value_type: "string"
-    minted_for: $org.ankurah.commons.cognition.decision
-    target_model: none
-}
-member: system:property
-
-[vckLrkuFX7U1DkhxcJXGppmT5rhq0-VEeU7hspK00UE]
-nonce: U7igXwmS81D8bhIJ-M1eLEVQ8bLR9X9B7yn-yUD77iY, timestamp: 2026-11-30T18:26:47.825Z
-lww: {
-    model: $org.ankurah.commons.cognition.decision
-    property: $title
-    optional: false
-}
-member: system:model-property
-
 [inBt-ctMbLZXOYsVFJUwHF1c8qxURnYq1tcYv8uNoCk]
 nonce: F32lrvCcu0ZTmbDb7biluWH_leb1Et2F4eRZwzcuEtA, timestamp: 2026-11-30T18:26:47.825Z
 lww: {

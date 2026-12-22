@@ -1,6 +1,7 @@
 use crate::component::prelude::*;
 
-/// A choice someone recorded so that others can rely on it.
+/// A choice someone recorded so that others can rely on it. What it is
+/// called is `Title`, on the same entity.
 ///
 /// Who wrote it down is `Created`; who ruled, and when, is `Acceptance`; how
 /// it ended, superseded or repealed, is `Closed`. All are on the same entity.
@@ -8,8 +9,6 @@ use crate::component::prelude::*;
 #[component(mint = "decision.evpack")]
 #[cfg_attr(feature = "no-ffi", component(no_ffi))]
 pub struct Decision {
-    #[active_type(LWW)]
-    pub title: String,
     #[active_type(LWW)]
     pub decision: String,
     /// What led to it, where recorded.

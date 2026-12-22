@@ -1,7 +1,8 @@
 use crate::component::prelude::*;
 
-/// A sense, hunch or suspicion, not necessarily asserted. What it is about
-/// arrives by `concerns` edges.
+/// A sense, hunch or suspicion, not necessarily asserted. What it is called
+/// is `Title`, on the same entity. What it is about arrives by `concerns`
+/// edges.
 ///
 /// Who wrote it down is `Created`; whose it is, when someone else wrote it
 /// down, is `Attribution`; its last rewording is `Edited`; that it was tested
@@ -10,8 +11,6 @@ use crate::component::prelude::*;
 #[component(mint = "intuition.evpack")]
 #[cfg_attr(feature = "no-ffi", component(no_ffi))]
 pub struct Intuition {
-    #[active_type(LWW)]
-    pub title: String,
     #[active_type(LWW)]
     pub words: String,
 }
