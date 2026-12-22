@@ -30,7 +30,8 @@ use ankurah_commons::{
     identity::{IdentityBinding, KeyOwnership, Principal},
     messaging::{Mention, Message},
     records::{
-        Acceptance, Assignment, Attribution, Checked, Closed, Created, Deferred, Edited, Expiry, FractionalPosition, Note, Ownership, Via,
+        Acceptance, Assignment, Attribution, Checked, Closed, Created, Deferred, Description, Edited, Expiry, FractionalPosition, Note,
+        Ownership, Title, Via,
     },
     requests::{AuthToken, NotUnderstood, Refusal, Request, Response},
     scopes::{Scope, ScopeMember},
@@ -99,7 +100,7 @@ async fn first_use_installs_each_components_definitions_as_its_struct_declares_t
     first_uses![ActivityInterval, Distance, HeartRate, HeartRateSummary, PhysicalActivity, Workout];
     first_uses![IdentityBinding, KeyOwnership, Principal];
     first_uses![Mention, Message];
-    first_uses![Deferred, FractionalPosition, Note];
+    first_uses![Deferred, Description, FractionalPosition, Note, Title];
     first_uses![Acceptance, Checked, Closed, Created, Edited, Expiry];
     first_uses![Attribution, Via];
     first_uses![Assignment, Ownership];

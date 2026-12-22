@@ -79,17 +79,17 @@ Ankurah at the tag of the release in this crate's [Cargo.toml](Cargo.toml),
 
 ```sh
 cargo run -p ankurah-evpack-cli -- mint \
-  --label org.ankurah.commons.example.title --name Title \
-  --property text:lww:string --out title.evpack
+  --label org.ankurah.commons.example.caption --name Caption \
+  --property text:lww:string --out caption.evpack
 ```
 
 Then name that file in the declaration:
 
 ```rust,ignore
 #[derive(Component, Debug, Clone)]
-#[component(mint = "title.evpack")]
+#[component(mint = "caption.evpack")]
 #[cfg_attr(feature = "no-ffi", component(no_ffi))]
-pub struct Title {
+pub struct Caption {
     #[active_type(LWW)]
     pub text: String,
 }

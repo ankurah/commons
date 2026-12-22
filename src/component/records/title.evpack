@@ -1,0 +1,23 @@
+[MGhbUXtYtR1tf3lNLmppQYQ3iDyOjbW4JFn_K31AeWo]
+nonce: GNUGCuRIM6bGwibZyWkVlbrBCQfG3eR8I7t6KAs9y1o, timestamp: 2026-12-22T10:18:23.301Z
+lww: { label: "org.ankurah.commons.records.title", name: "Title" }, member: system:model
+
+[66NES7KRSFsenjrhcK0C89W5pS_u5kD0kSTKQCE7opE]
+nonce: 71zBu7056NF0TkgDQWsyKySZMHcsbVntYfyJmdPF_ig, timestamp: 2026-12-22T10:18:23.301Z
+lww: {
+    name: "title"
+    backend: "lww"
+    value_type: "string"
+    minted_for: $org.ankurah.commons.records.title
+    target_model: none
+}
+member: system:property
+
+[xSkO16li0mfgj0czUJLMXy_UNqOA-4YUIqu4bcbBY8A]
+nonce: _0cEhNRn_HztTIf-QmOnqEFW6oZudeYaLjWBx7llW2g, timestamp: 2026-12-22T10:18:23.301Z
+lww: {
+    model: $org.ankurah.commons.records.title
+    property: $title
+    optional: false
+}
+member: system:model-property
