@@ -100,10 +100,12 @@ async fn first_use_installs_each_components_definitions_as_its_struct_declares_t
     first_uses![ActivityInterval, Distance, HeartRate, HeartRateSummary, PhysicalActivity, Workout];
     first_uses![IdentityBinding, KeyOwnership, Principal];
     first_uses![Mention, Message];
-    first_uses![Deferred, Description, FractionalPosition, Note, Title];
-    first_uses![Acceptance, Checked, Closed, Created, Edited, Expiry];
+    first_uses![Note];
+    first_uses![Acceptance, Checked, Closed, Created, Deferred, Edited, Expiry];
+    first_uses![FractionalPosition];
     first_uses![Attribution, Via];
     first_uses![Assignment, Ownership];
+    first_uses![Description, Title];
     first_uses![AuthToken, NotUnderstood, Refusal, Request, Response];
     first_uses![Scope, ScopeMember];
     first_uses![Fragment, Quotation];
