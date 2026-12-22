@@ -1,12 +1,11 @@
-use crate::envelope::EnvelopeComponent;
 use ankurah::{Component, EntityId};
 
 /// A credential and the entity ID of its format. The receiver must understand
 /// the format and verify the credential before accepting its authority.
-#[derive(Component, EnvelopeComponent, Clone, PartialEq)]
+#[derive(Component, Clone, PartialEq)]
 #[component(mint = "auth_token.evpack")]
 #[cfg_attr(feature = "no-ffi", component(no_ffi))]
-#[envelope(must_understand)]
+#[component(must_understand)]
 pub struct AuthToken {
     #[active_type(LWW)]
     pub format: EntityId,

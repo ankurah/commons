@@ -24,10 +24,16 @@ from Rust code compiled to WebAssembly. The optional `jiff` feature adds checked
 conversions between the timestamp property and `jiff::Timestamp`.
 
 The `envelope` feature adds byte-preserving component envelopes, signatures and
-streamed attachments. The `requests` feature adds general request, response,
-credential and refusal components and enables envelopes. `full` includes both.
-Components support envelope conversion through their same minted entity IDs;
-properties never acquire permanent numeric identifiers.
+streamed attachments. Components outside `requests` support envelope conversion
+through their same minted entity IDs; properties never acquire permanent
+numeric identifiers.
+
+The default `stream` feature enables Ankurah's `stream` feature and re-exports
+`ankurah::stream` as `ankurah_commons::stream`. The one `Component` derive then
+gives each component a stream view beside its Core view, and a component and
+its properties have the same minted entity IDs in both. The `requests` feature
+adds general request, response, credential and refusal components and enables
+`stream`. `full` includes both.
 
 For a browser WASM build, select the JavaScript entropy backend that Ankurah
 requires:
@@ -35,6 +41,37 @@ requires:
 ```sh
 RUSTFLAGS='--cfg getrandom_backend="wasm_js"' cargo check --target wasm32-unknown-unknown --features full,ankurah/wasm
 ```
+
+### Sending and reading a request
+
+A writer sends each entity to its sink as it is inserted, or collects the bytes
+in memory. `finish()` signs the complete stream. When the sender must be a
+particular principal, require that its key signed the complete stream, as
+`require_final_signature` does below, before acting on the request.
+
+```rust,ignore
+use ankurah_commons::{
+    property::Ulid,
+    requests::Request,
+    stream::{Reader, SigningKey, Writer},
+};
+
+let signer = SigningKey::from_bytes(&signing_key_bytes);
+let writer = Writer::in_memory(&signer);
+writer.insert_entry_point(Request { request_id: Ulid::new() }).await?;
+let bytes = writer.finish().await?;
+
+let (graph, remaining) = Reader::new(bytes.as_slice()).read_all().await?;
+assert!(remaining.is_empty());
+graph.require_final_signature(&expected_signer_bytes)?;
+let request = graph.entry_point()?.get::<Request>()?;
+```
+
+`AuthToken` is declared `#[component(must_understand)]`. A reader that asks for
+the `Request` alone is refused when the entity also holds a token; it reads
+both together, with `graph.entry_point()?.get::<(Request, AuthToken)>()?`. The
+documentation of `ankurah::stream` says how to write to a connection and how
+to read a stream while its sender is still writing.
 
 ## Adding a component
 

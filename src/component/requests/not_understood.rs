@@ -1,9 +1,9 @@
-use crate::{envelope::EnvelopeComponent, property::RefList};
+use crate::property::RefList;
 use ankurah::Component;
 
 /// Full entity IDs of component definitions the receiver needed to understand
 /// but did not.
-#[derive(Component, EnvelopeComponent, Debug, Clone, PartialEq)]
+#[derive(Component, Debug, Clone, PartialEq)]
 #[component(mint = "not_understood.evpack")]
 #[cfg_attr(feature = "no-ffi", component(no_ffi))]
 pub struct NotUnderstood {

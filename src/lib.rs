@@ -21,6 +21,11 @@ pub mod envelope {
 #[cfg(feature = "envelope")]
 pub use envelope::EnvelopeComponent;
 
+/// Ankurah's streams: a writer and a reader that carry these components from one program to
+/// another as a signed graph of entities.
+#[cfg(feature = "stream")]
+pub use ankurah::stream;
+
 pub mod component;
 pub mod property;
 #[cfg(any(feature = "identity", feature = "records", feature = "git", feature = "work"))]

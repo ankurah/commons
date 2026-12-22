@@ -10,7 +10,7 @@ license = "MIT OR Apache-2.0"
 publish = false
 
 [features]
-default = ["identity", "no-ffi"]
+default = ["identity", "no-ffi", "stream"]
 # Keep these Rust components independent of a consumer's generated bindings.
 no-ffi = []
 full = [
@@ -39,7 +39,10 @@ messaging = []
 scopes = []
 authority = ["identity"]
 envelope = ["dep:ankurah-commons-envelope", "dep:ankurah-commons-derive"]
-requests = ["envelope"]
+# Ankurah's streams: a stream view of each component, and `ankurah::stream` re-exported.
+stream = ["ankurah/stream"]
+# A request and its answer are sent from one program to another, so they bring `stream`.
+requests = ["stream"]
 # Conversions between `ankurah_patch::Timestamp` and `jiff::Timestamp`.
 jiff = ["dep:jiff"]
 
@@ -47,8 +50,9 @@ jiff = ["dep:jiff"]
 ankurah-commons-envelope = { path = "envelope", optional = true }
 ankurah-commons-derive = { path = "derive", optional = true }
 # Consumers depend on a compatible Ankurah release, so that Cargo builds one `ankurah` and
-# component and context types agree. The components need `core` and `derive`; Cargo adds
-# what a consumer enables besides, such as `stream`.
+# component and context types agree. The components need `core` and `derive`. This crate's
+# `stream` feature enables Ankurah's `stream`, and Cargo adds what a consumer enables besides,
+# such as `wasm`.
 ankurah = { version = "0.10.2", default-features = false, features = ["core", "derive"] }
 # Text encoding of public identities.
 base64 = "0.22.1"

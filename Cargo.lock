@@ -114,6 +114,7 @@ dependencies = [
  "ankurah-digest-tree",
  "ankurah-proto",
  "ankurah-signals",
+ "ankurah-stream",
  "anyhow",
  "append-only-vec",
  "async-trait",
