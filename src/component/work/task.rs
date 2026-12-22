@@ -18,7 +18,6 @@ string_enum!(TaskStatus);
 /// was accepted when proposed is `Acceptance`, when it can be acted on is
 /// `Deferred`, and how it ended is `Closed`, all on the same entity. Each
 /// hand-in of it is a `Submission` of its own.
-#[cfg_attr(feature = "envelope", derive(crate::envelope::EnvelopeComponent))]
 #[derive(Component, Debug, Clone, Serialize, Deserialize)]
 #[component(mint = "task.evpack")]
 #[cfg_attr(feature = "no-ffi", component(no_ffi))]

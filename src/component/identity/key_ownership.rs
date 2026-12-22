@@ -10,7 +10,6 @@ use crate::component::prelude::*;
 ///
 /// This component only records the key. Checking a signature against it, and deciding
 /// who may replace it, is the application's access policy.
-#[cfg_attr(feature = "envelope", derive(crate::envelope::EnvelopeComponent))]
 #[derive(Component, Debug, Clone, Serialize, Deserialize)]
 #[component(mint = "key_ownership.evpack")]
 #[cfg_attr(feature = "no-ffi", component(no_ffi))]

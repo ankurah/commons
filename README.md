@@ -23,11 +23,6 @@ application enables Ankurah's JavaScript or Swift bindings. They remain usable
 from Rust code compiled to WebAssembly. The optional `jiff` feature adds checked
 conversions between the timestamp property and `jiff::Timestamp`.
 
-The `envelope` feature adds byte-preserving component envelopes, signatures and
-streamed attachments. Components outside `requests` support envelope conversion
-through their same minted entity IDs; properties never acquire permanent
-numeric identifiers.
-
 The default `stream` feature enables Ankurah's `stream` feature and re-exports
 `ankurah::stream` as `ankurah_commons::stream`. The one `Component` derive then
 gives each component a stream view beside its Core view, and a component and

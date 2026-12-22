@@ -18,7 +18,6 @@ string_enum!(AcceptanceStatus);
 /// rejected record is also `Closed`. Never on an intention.
 // OPEN: whether accepting an `assigned_to` edge records that the assignee
 // undertakes the intention.
-#[cfg_attr(feature = "envelope", derive(crate::envelope::EnvelopeComponent))]
 #[derive(Component, Debug, Clone, Serialize, Deserialize)]
 #[component(mint = "acceptance.evpack")]
 #[cfg_attr(feature = "no-ffi", component(no_ffi))]

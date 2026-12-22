@@ -6,7 +6,6 @@ use crate::identity::Principal;
 /// agent recording what a person said they want. With no Attribution, the
 /// words are the creator's; with one whose speaker is None, they are someone
 /// else's, speaker unknown.
-#[cfg_attr(feature = "envelope", derive(crate::envelope::EnvelopeComponent))]
 #[derive(Component, Debug, Clone, Serialize, Deserialize)]
 #[component(mint = "attribution.evpack")]
 #[cfg_attr(feature = "no-ffi", component(no_ffi))]

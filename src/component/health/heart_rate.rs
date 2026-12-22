@@ -3,7 +3,6 @@ use crate::component::prelude::*;
 use crate::identity::Principal;
 
 /// A heart rate observed for one person, including at rest or during recovery.
-#[cfg_attr(feature = "envelope", derive(crate::envelope::EnvelopeComponent))]
 #[derive(Component, Debug, Clone, Serialize, Deserialize)]
 #[component(mint = "heart_rate.evpack")]
 #[cfg_attr(feature = "no-ffi", component(no_ffi))]

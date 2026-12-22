@@ -6,7 +6,6 @@ use crate::identity::Principal;
 /// Applications enforce read and write permissions through their access policies.
 /// On an intention, Ownership names who controls access to the record, not whose
 /// intention it is.
-#[cfg_attr(feature = "envelope", derive(crate::envelope::EnvelopeComponent))]
 #[derive(Component, Debug, Clone, Serialize, Deserialize)]
 #[component(mint = "ownership.evpack")]
 #[cfg_attr(feature = "no-ffi", component(no_ffi))]

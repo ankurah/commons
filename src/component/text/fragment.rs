@@ -8,7 +8,6 @@ use crate::component::prelude::*;
 /// on the same entity says that: `FileAnchor`, in the `git` namespace, for a
 /// file kept in git. The two together are a highlight. Who marked it, and
 /// when, is `Created`.
-#[cfg_attr(feature = "envelope", derive(crate::envelope::EnvelopeComponent))]
 #[derive(Component, Debug, Clone, Serialize, Deserialize)]
 #[component(mint = "fragment.evpack")]
 #[cfg_attr(feature = "no-ffi", component(no_ffi))]

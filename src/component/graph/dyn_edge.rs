@@ -12,7 +12,6 @@ use super::EdgeKind;
 /// retraction is `Closed`. All are on the same entity.
 // TODO: removable, so that retracting an edge takes it off, once Ankurah can
 // remove a component from an entity.
-#[cfg_attr(feature = "envelope", derive(crate::envelope::EnvelopeComponent))]
 #[derive(Component, Debug, Clone, Serialize, Deserialize)]
 #[component(mint = "dyn_edge.evpack")]
 #[cfg_attr(feature = "no-ffi", component(no_ffi))]

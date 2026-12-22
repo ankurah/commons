@@ -9,18 +9,6 @@
 //! Ankurah reads it at compile time and installs the definitions locally at first use;
 //! applications do not seed a node or maintain a list of components.
 
-extern crate self as ankurah_commons;
-
-/// Envelopes and the derive for components declared through this facade.
-#[cfg(feature = "envelope")]
-pub mod envelope {
-    /// Implements the envelope trait from a component's validated minted descriptor.
-    pub use ankurah_commons_derive::EnvelopeComponent;
-    pub use ankurah_commons_envelope::*;
-}
-#[cfg(feature = "envelope")]
-pub use envelope::EnvelopeComponent;
-
 /// Ankurah's streams: a writer and a reader that carry these components from one program to
 /// another as a signed graph of entities.
 #[cfg(feature = "stream")]
