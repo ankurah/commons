@@ -12,8 +12,12 @@ pub enum TaskStatus {
 }
 string_enum!(TaskStatus);
 
-/// A piece of work someone can pick up and finish. What it is called is
-/// `Title` and what is to be done is `Description`, on the same entity.
+/// A piece of work someone can pick up and finish.
+///
+/// What it is called is `Title`, what is to be done is `Description`, why it
+/// is to be done is `Reason`, what shows that it is done is
+/// `AcceptanceCriteria`, how urgent it is is `Priority`, and its labels are
+/// `Labels`, all on the same entity.
 ///
 /// Who filed it is `Created`, whom it waits on is `Assignment`, whether it
 /// was accepted when proposed is `Acceptance`, when it can be acted on is
@@ -23,18 +27,9 @@ string_enum!(TaskStatus);
 #[component(mint = "task.evpack")]
 #[cfg_attr(feature = "no-ffi", component(no_ffi))]
 pub struct Task {
-    #[active_type(YrsString)]
-    pub why: String,
-    #[active_type(YrsString)]
-    pub done_when: String,
     #[active_type(LWW)]
     pub status: TaskStatus,
     /// The reason the task is on hold. Set means held.
     #[active_type(LWW)]
     pub hold: Option<String>,
-    /// 0 is most urgent.
-    #[active_type(LWW)]
-    pub priority: Option<i64>,
-    /// An array of strings.
-    pub labels: Json,
 }

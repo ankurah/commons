@@ -4,7 +4,7 @@
 
 use std::sync::Arc;
 
-use ankurah::{policy::DEFAULT_CONTEXT, property::Json, Context, Node, PermissiveAgent};
+use ankurah::{policy::DEFAULT_CONTEXT, Context, Node, PermissiveAgent};
 use ankurah_commons::{
     records::{Description, Title},
     scopes::Scope,
@@ -19,14 +19,7 @@ async fn context() -> Context {
 }
 
 fn a_task() -> Task {
-    Task {
-        why: "It is knee high.".into(),
-        done_when: "No blade is longer than a finger.".into(),
-        status: TaskStatus::Open,
-        hold: None,
-        priority: None,
-        labels: Json::new(serde_json::json!([])),
-    }
+    Task { status: TaskStatus::Open, hold: None }
 }
 
 fn titled(title: &str) -> Title {
@@ -50,7 +43,7 @@ async fn one_fetch_by_title_reads_a_task_with_its_title_and_its_description() {
     assert_eq!(found.len(), 1);
     let (task, title, description) = &found[0];
     assert_eq!(task.id(), mowing);
-    assert_eq!(task.why().unwrap(), "It is knee high.");
+    assert_eq!(task.status().unwrap(), TaskStatus::Open);
     assert_eq!(title.title().unwrap(), "Mow the lawn");
     assert_eq!(description.description().unwrap(), "The back lawn, behind the shed.");
 }
