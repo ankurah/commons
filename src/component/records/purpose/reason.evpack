@@ -1,0 +1,23 @@
+[61SLegtSP7ZyaZCrS01XCZseD0iPuMFqd23xG6MP1qg]
+nonce: MuPBn_I-rpjfeou2qa9CDLjPERdm-Y6UNQ1xHzZcaa4, timestamp: 2026-12-22T11:01:17.334Z
+lww: { label: "org.ankurah.commons.records.reason", name: "Reason" }, member: system:model
+
+[6PqYRt3BZtBmU4g7IHPu4ibY8wabheZNn8JwqaZixEM]
+nonce: l0HSCNjWOark2jnt4jScDP_0bkUby5C86SMkSZTId-k, timestamp: 2026-12-22T11:01:17.334Z
+lww: {
+    name: "reason"
+    backend: "yrs"
+    value_type: "string"
+    minted_for: $org.ankurah.commons.records.reason
+    target_model: none
+}
+member: system:property
+
+[nVe2JjyPcNc9YY1tYCx8RVgdjzc0mVoblTQfsY4T1E8]
+nonce: Rs2xJ_nNCaQWCB5LEFcspf53F1kIzIp-gHLi8CfTR3c, timestamp: 2026-12-22T11:01:17.334Z
+lww: {
+    model: $org.ankurah.commons.records.reason
+    property: $reason
+    optional: false
+}
+member: system:model-property

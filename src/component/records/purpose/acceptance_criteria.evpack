@@ -1,0 +1,27 @@
+[uzY55e-V3tXgnKUySaFYYU1UAIk_js_UIiTNTzLrgQk]
+nonce: 3WiMXCwHNwboxR2zhgT38m9Ciw3b66b8u9s-hG1exIo, timestamp: 2026-12-22T11:01:17.990Z
+lww: {
+    label: "org.ankurah.commons.records.acceptance_criteria"
+    name: "AcceptanceCriteria"
+}
+member: system:model
+
+[WJxLSEl1bKB53i-_XE7t-4E_N2Bu8d0UmK9U0OWwnJk]
+nonce: AOdRqOJEZYyM1gUtjTfj0wxy9glHmOC6fLfKjmsTHQc, timestamp: 2026-12-22T11:01:17.990Z
+lww: {
+    name: "criteria"
+    backend: "yrs"
+    value_type: "string"
+    minted_for: $org.ankurah.commons.records.acceptance_criteria
+    target_model: none
+}
+member: system:property
+
+[3Q9qL-3etn3bfaIq2q7rRhNsnucTaSYWvNm760xXjak]
+nonce: vbn18TMMiL9rL8Nup35aub2bgG_vo8mJPUMAhQn19Mk, timestamp: 2026-12-22T11:01:17.990Z
+lww: {
+    model: $org.ankurah.commons.records.acceptance_criteria
+    property: $criteria
+    optional: false
+}
+member: system:model-property
