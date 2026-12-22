@@ -1,8 +1,8 @@
-[z7CISFUOhtDoq4nRlCu02fiRi7xJ_vWssihe9k7yvpo]
+[7_KIkbwlWtgZz8jnzxEgZUTwOpsTOps5MBHwQ1x4zDY]
 nonce: 6kSMfWGELxeyDzm6m3Dhz-IWVGHgZly0HzRn-5kAx98, timestamp: 2026-11-30T18:26:47.817Z
 lww: { label: "org.ankurah.commons.records.attribution", name: "Attribution" }, member: system:model
 
-[Juz2nDWq0ki6OVZ8VfldTHRXsaaE3VmAXwVwZ0kcsLc]
+[RagVDf68q0cgu1tvNJWdwy03KsqKcLPAUUFXfJ3i14I]
 nonce: aUvp1QVdul_yKGa8ku8Yvzi6qdAIYJF1QxwHXj5oCMA, timestamp: 2026-11-30T18:26:47.817Z
 lww: {
     name: "speaker"
@@ -13,7 +13,7 @@ lww: {
 }
 member: system:property
 
-[55lCKFF65Uj85Cjy_qNTRWT9eaSmlnVf1si_M1Q0P5Y]
+[3z5oTJspO_qeFOzeFrODZGakJ3CpbQV5V5CNlSzxba8]
 nonce: lnlK_FTLdl2SFRydKoACjpi4TQu7L-Bei_j8wft0ROw, timestamp: 2026-11-30T18:26:47.817Z
 lww: {
     model: $org.ankurah.commons.records.attribution

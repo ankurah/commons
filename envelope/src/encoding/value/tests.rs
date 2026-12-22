@@ -27,7 +27,7 @@ fn each_value_type_has_its_form() {
         // An integral float stays a float.
         (Value::F64(4.0), &[0xf9, 0x44, 0x00]),
         (Value::Bool(true), &[0xf5]),
-        (Value::EntityId(EntityId::from_bytes([7; 32])), &entity),
+        (Value::Ref(EntityId::from_bytes([7; 32])), &entity),
         (Value::Binary(vec![1, 2, 3, 4]), &[0x44, 1, 2, 3, 4]),
         (Value::Object(vec![]), &[0x40]),
         (Value::Json(json!(["a", 1, -1, 1.5, true, null])), &[0x86, 0x61, b'a', 0x01, 0x20, 0xf9, 0x3e, 0x00, 0xf5, 0xf6]),
@@ -50,7 +50,7 @@ fn every_value_type_reads_back_as_written() {
         Value::F64(-0.0),
         Value::F64(f64::INFINITY),
         Value::Bool(false),
-        Value::EntityId(EntityId::from_bytes([9; 32])),
+        Value::Ref(EntityId::from_bytes([9; 32])),
         Value::Binary((0..=255).collect()),
         Value::Object(vec![0xff; 3]),
         Value::Json(json!(["application/pdf", "application/vnd.cups-raw"])),
@@ -72,8 +72,8 @@ fn an_item_of_another_form_does_not_read_as_a_propertys_value() {
     let big = encoded(&Value::I64(40_000));
     assert!(matches!(refused(&big, ValueType::I16), ValueProblem::OutOfRange { expected: ValueType::I16 }));
     let short = encoded(&Value::Binary(vec![0; 31]));
-    assert!(matches!(refused(&short, ValueType::EntityId), ValueProblem::NotAnEntityId { len: 31 }));
-    let id = encoded(&Value::EntityId(EntityId::from_bytes([1; 32])));
+    assert!(matches!(refused(&short, ValueType::Ref), ValueProblem::NotAnEntityId { len: 31 }));
+    let id = encoded(&Value::Ref(EntityId::from_bytes([1; 32])));
     assert!(matches!(refused(&id, ValueType::String), ValueProblem::UnexpectedType { found: "a byte string", .. }));
 }
 

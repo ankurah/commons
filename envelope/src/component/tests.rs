@@ -2,7 +2,7 @@
 //! declared value type gives it, or refused, naming the component and the property.
 
 use ankurah_core::property::Json;
-use ankurah_core_types::Value;
+use ankurah_core_types::{LocalRefScope, Ref, RefTarget, StreamId, Value};
 use serde_json::json;
 
 use super::*;
@@ -102,6 +102,35 @@ fn json_with_parts_is_refused() {
     let refused = written(|properties| properties.write(property(6), &Json(json!({ "width": 4 }))));
     assert!(
         matches!(refused, Err(EncodeError::JsonWithParts { component, property: id }) if component == component_id() && id == property(6))
+    );
+}
+
+/// What becomes of a component whose property refers to `target`.
+fn written_with_a_reference_to(target: RefTarget) -> Result<WrittenComponent, EncodeError> {
+    written(|properties| properties.write(property(14), &Ref::<()>::from_target(target)))
+}
+
+#[test]
+fn a_reference_to_an_entity_by_its_id_is_written_as_the_id() {
+    let named = written_with_a_reference_to(RefTarget::Entity(EntityId::from_bytes([7; 32]))).unwrap();
+    assert_eq!(named.properties, [(property(14), [&[0x58, 0x20][..], &[7; 32]].concat())]);
+}
+
+#[test]
+fn a_reference_to_an_anonymous_entity_of_a_local_graph_is_refused() {
+    let refused = written_with_a_reference_to(RefTarget::Local { scope: LocalRefScope::new(), index: 0 });
+    assert!(
+        matches!(refused, Err(EncodeError::AnonymousReference { component, property: id }) if component == component_id() && id == property(14)),
+        "{refused:?}"
+    );
+}
+
+#[test]
+fn a_reference_to_an_anonymous_entity_of_an_identified_stream_is_refused() {
+    let refused = written_with_a_reference_to(RefTarget::IdentifiedStream { id: StreamId::from_bytes([3; 28]), index: 0 });
+    assert!(
+        matches!(refused, Err(EncodeError::AnonymousReference { component, property: id }) if component == component_id() && id == property(14)),
+        "{refused:?}"
     );
 }
 

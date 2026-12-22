@@ -1,4 +1,4 @@
-[Zl584YKLBrla4gJy_r3CnGLlIuBu5om8evyAjemAxsA]
+[rn1JlUm8R8azheI8z3C8Fznx44g-HVWxVsO9-cxVUoo]
 nonce: ZK8nnBZZTvkBNgBxxQlpNrwAOMoSPG9elO1Xz5_HQTc, timestamp: 2026-11-30T18:26:47.820Z
 lww: {
     label: "org.ankurah.commons.health.heart_rate_summary"
@@ -6,7 +6,7 @@ lww: {
 }
 member: system:model
 
-[402CIMeCBQ7GmQl0xylVmoGcJa2P-7VpJeguNqee3Zo]
+[KUVlie2JuB07mWwvsY9Db99C_F4-eF5vtChx6a55X-w]
 nonce: BLZLCyLp-Q8Oxf4CB5sWxOh5Hxu2tQ9S22CjfO8xu1M, timestamp: 2026-11-30T18:26:47.820Z
 lww: {
     name: "measured_person"
@@ -17,7 +17,7 @@ lww: {
 }
 member: system:property
 
-[Ag9RPz5--y1hoPxFajIQH2r9X3fA3lTsQCFf-EVK5Xg]
+[1PzQKSSkYzVaZiad9UzkI5N0wiy0e7mXjOpSmApRYpM]
 nonce: lYJT2C8oubmW6nV9FnjIiX8Rif-lLrin-ScOqaWZZVc, timestamp: 2026-11-30T18:26:47.820Z
 lww: {
     model: $org.ankurah.commons.health.heart_rate_summary
@@ -26,7 +26,7 @@ lww: {
 }
 member: system:model-property
 
-[2740si9bCm5SRK2DadblIYJGhNL4xmx8ddrlaDVRzSo]
+[blufEUZznHtpQcqRcWVmR45ErCbChE9NgUS8rwDsc98]
 nonce: 48WJXCqhN4jnXe7cPfBagY-bsAXWzHRj6orY1Du0uP8, timestamp: 2026-11-30T18:26:47.820Z
 lww: {
     name: "activity"
@@ -37,7 +37,7 @@ lww: {
 }
 member: system:property
 
-[b_OjQqmoHK_0l3Wp1gpk4aL9yQ7FvWxK59D_hHSRFJ4]
+[wxGWVliURdt4at9UWF7htK17AAh_OhJC6iZXqfSs5Ow]
 nonce: Ue1FlJknCnKxbFpnKqzoNJOmEbSZ7bG-Gmdc87dBiyo, timestamp: 2026-11-30T18:26:47.820Z
 lww: {
     model: $org.ankurah.commons.health.heart_rate_summary
@@ -46,7 +46,7 @@ lww: {
 }
 member: system:model-property
 
-[GXnwOCmyUIzvd6tdAMuGzP6Y83acNJ5RKa6hQglrizA]
+[uy-Qbcljh1ydmnhEP-x1ChTHCVZ0QAUxzX0o4xz39Fc]
 nonce: xrKyNWSgrxr2SBxZveWiqrSfmqr3uWrjKvwI8Rw4t5Q, timestamp: 2026-11-30T18:26:47.820Z
 lww: {
     name: "window_start"
@@ -57,7 +57,7 @@ lww: {
 }
 member: system:property
 
-[ER9T9ykefsSFcuXfDISXC_QrQc12suwpRMmjdjDRaqQ]
+[DzaUXS0HI1nDZy23MSPZK3MQpvrttFjuo6_s8qKTcY8]
 nonce: jTVmN5oTLSVIHAspQ8XNxzDYSoOmUSRz8cRJaLNpLwY, timestamp: 2026-11-30T18:26:47.820Z
 lww: {
     model: $org.ankurah.commons.health.heart_rate_summary
@@ -66,7 +66,7 @@ lww: {
 }
 member: system:model-property
 
-[y_D44h2qbBdjYIjGuOQxEMXlkKnQcOXEiMwIfth8h2E]
+[035JciLbTEx5UP69GhQNCtfK7I51vXCA3poWRSb8rEo]
 nonce: __pKZo9HyE26RGY3iai4FQlCN998fKPVPbwM9IYov9w, timestamp: 2026-11-30T18:26:47.820Z
 lww: {
     name: "window_end"
@@ -77,7 +77,7 @@ lww: {
 }
 member: system:property
 
-[w3CEngknH0_BbANX0IWg80LzrL4t_OrigKzyYpJCJJY]
+[LU9xtmzIUoe7kuSiIncsRR4geKPxgu4eweBtpi4tHRk]
 nonce: -w4o6q2Ob46guwdUZ67mCoR3XW0Bw1VDX1OVlqhxHxQ, timestamp: 2026-11-30T18:26:47.820Z
 lww: {
     model: $org.ankurah.commons.health.heart_rate_summary
@@ -86,7 +86,7 @@ lww: {
 }
 member: system:model-property
 
-[Ltf3WYsj2Zw1tbefdNJHyUZcuy1qvbUo6ddZ9qKlLmo]
+[tcOjepEO_OhrCoUfhmx41R3FWCb5dMNrr7m5QcJPFgg]
 nonce: VVeYJfK0abhLHQD0GIQKsmMiEj_dOwd9SU-Dymz7FjE, timestamp: 2026-11-30T18:26:47.820Z
 lww: {
     name: "sample_count"
@@ -97,7 +97,7 @@ lww: {
 }
 member: system:property
 
-[mhKRk8juKyH-HP7qnvC8md2h9vZsxa7s9w6YBeos7b4]
+[OFLmyvXpqcojFmgLDJfr2Grz2gMcpwsk_QkcEofXuMo]
 nonce: OHCKRtMb51Fjq_jR1g8HKAQWs2gJnKX7RN574-QwdKM, timestamp: 2026-11-30T18:26:47.820Z
 lww: {
     model: $org.ankurah.commons.health.heart_rate_summary
@@ -106,7 +106,7 @@ lww: {
 }
 member: system:model-property
 
-[9fKt1U1o-TBx8u63LfhTlm1JxyMGtagz7LN62AH3nC0]
+[UOZb3XGaSIsWHiBJ2k4qURlF_saGRzOAHveHEYVntr0]
 nonce: 62vmvFUir8bemzW_siyApsZ40_8Q8twLBxY4ILXU7-k, timestamp: 2026-11-30T18:26:47.820Z
 lww: {
     name: "min_bpm"
@@ -117,7 +117,7 @@ lww: {
 }
 member: system:property
 
-[0asU0o_Ntq0u00WlCDfkDVl5kkWf6Y8brDjxBDGg6Mw]
+[FCMnnbCG63eq0HwSu4PHYQ-N890NwE4O8-glb3hW0XY]
 nonce: ACQx2N0XL1wNEZamFYrRThtrNxDYLARIQQ6kfpbKt0Q, timestamp: 2026-11-30T18:26:47.820Z
 lww: {
     model: $org.ankurah.commons.health.heart_rate_summary
@@ -126,7 +126,7 @@ lww: {
 }
 member: system:model-property
 
-[XBD3FKs7lWf8SuoqBYLbX43pygaX_qFVGgWfH0zakIo]
+[AbmUPxjLKKT65Y-wyx9nIVmHgcgxBERH-yCmtx-wEoo]
 nonce: CAYoAj0HjGEgnEIa8s8Egv4FybC6MCQLvz9iZUkihOQ, timestamp: 2026-11-30T18:26:47.820Z
 lww: {
     name: "max_bpm"
@@ -137,7 +137,7 @@ lww: {
 }
 member: system:property
 
-[-Y5WW-BMLL_v9tlp8tDN0JPMkpk2BHj_8CFcqVxVHrU]
+[cwOBdaVlBWpOcgyoLV8xnR1FkBq7bJormuPhbogGw8U]
 nonce: fuyAyS0p16HbZQox8GSZwbgIg62j46ECA7XNXJdeHdA, timestamp: 2026-11-30T18:26:47.820Z
 lww: {
     model: $org.ankurah.commons.health.heart_rate_summary

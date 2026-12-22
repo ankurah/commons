@@ -1,6 +1,6 @@
 #![cfg(feature = "requests")]
 
-use ankurah::{Component, EntityId, Model};
+use ankurah::{BaseComponent, Component, EntityId};
 use ankurah_commons::{
     envelope::{Envelope, EnvelopeComponent, Limits, ReadError},
     property::{RefList, Ulid},
@@ -15,7 +15,7 @@ fn requests_and_credentials_round_trip_with_minted_property_ids() {
     let received = Envelope::decode(sent.bytes().clone(), &Limits::default()).unwrap();
     assert_eq!(received.get::<(Request, AuthToken)>().unwrap(), (request, token.clone()));
     assert!(matches!(received.get::<Request>(), Err(ReadError::NotUnderstood { components }) if components == [AuthToken::id()]));
-    let property = EntityId::from_base64(Request::descriptor().properties[0].explicit_id.unwrap()).unwrap();
+    let property = Request::descriptor().properties[0].explicit_id.unwrap();
     assert!(sent.body().windows(32).any(|bytes| bytes == property.to_bytes()));
 }
 

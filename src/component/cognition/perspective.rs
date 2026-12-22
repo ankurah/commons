@@ -19,7 +19,7 @@ pub struct Perspective {
 
 #[cfg(test)]
 mod tests {
-    use super::{Perspective, PerspectiveView};
+    use super::Perspective;
     use crate::ankurah_patch::SnapshotRef;
     use ankurah::{
         policy::DEFAULT_CONTEXT,
@@ -32,7 +32,6 @@ mod tests {
     #[tokio::test]
     async fn a_fetch_by_the_entity_a_perspective_is_of_finds_it() {
         let node = Node::new_durable(Arc::new(SledStorageEngine::new_test().unwrap()), PermissiveAgent::new());
-        node.system.create().await.unwrap();
         let context = node.context_async(DEFAULT_CONTEXT).await.unwrap();
         let [intention, claim] = [1, 2].map(|byte| EntityId::from_bytes([byte; 32]));
         let head = Clock::new(vec![(1, EventId::from_bytes([3; 32]))]).unwrap();
@@ -43,7 +42,7 @@ mod tests {
         }
         transaction.commit().await.unwrap();
 
-        let found: Vec<PerspectiveView> = context.fetch(format!("of.entity = '{}'", claim.to_base64())).await.unwrap();
+        let found = context.fetch::<Perspective>(format!("of.entity = '{}'", claim.to_base64())).await.unwrap();
         let words: Vec<String> = found.iter().map(|perspective| perspective.words().unwrap()).collect();
         assert_eq!(words, ["of the claim"]);
     }

@@ -28,8 +28,9 @@ dependencies = [
 
 [[package]]
 name = "ankql"
-version = "0.10.0"
-source = "git+https://github.com/ankurah/ankurah?rev=98627f862e0f913711ad2431077bcb8836bcbb00#98627f862e0f913711ad2431077bcb8836bcbb00"
+version = "0.10.2"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "710195fa623e71b650b87c30667258e2916310a4e5067c48d438f1ac471db70f"
 dependencies = [
  "ankurah-core-types",
  "pest",
@@ -41,14 +42,17 @@ dependencies = [
 
 [[package]]
 name = "ankurah"
-version = "0.10.0"
-source = "git+https://github.com/ankurah/ankurah?rev=98627f862e0f913711ad2431077bcb8836bcbb00#98627f862e0f913711ad2431077bcb8836bcbb00"
+version = "0.10.2"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "043a4cd211f6cafc0172fb842394385bda73b76092ecd8ef339e229fcfffb8e8"
 dependencies = [
  "ankql",
  "ankurah-core",
+ "ankurah-core-types",
  "ankurah-derive",
  "ankurah-proto",
  "ankurah-signals",
+ "ankurah-stream",
  "serde",
  "serde_json",
  "tracing",
@@ -100,8 +104,9 @@ dependencies = [
 
 [[package]]
 name = "ankurah-core"
-version = "0.10.0"
-source = "git+https://github.com/ankurah/ankurah?rev=98627f862e0f913711ad2431077bcb8836bcbb00#98627f862e0f913711ad2431077bcb8836bcbb00"
+version = "0.10.2"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "2ebbc7260cfe59ba3a14f826a03cf9ba6cb5092ad30e54c6b563312cce4fd323"
 dependencies = [
  "ankql",
  "ankurah-core-types",
@@ -136,10 +141,12 @@ dependencies = [
 
 [[package]]
 name = "ankurah-core-types"
-version = "0.10.0"
-source = "git+https://github.com/ankurah/ankurah?rev=98627f862e0f913711ad2431077bcb8836bcbb00#98627f862e0f913711ad2431077bcb8836bcbb00"
+version = "0.10.2"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "515aca97acfe99beae0b08fbbc3196f1c87fb8a9d37ed3aa56cc7f8abdb475e0"
 dependencies = [
  "anyhow",
+ "append-only-vec",
  "base64",
  "getrandom 0.3.4",
  "rand 0.9.5",
@@ -151,8 +158,9 @@ dependencies = [
 
 [[package]]
 name = "ankurah-derive"
-version = "0.10.0"
-source = "git+https://github.com/ankurah/ankurah?rev=98627f862e0f913711ad2431077bcb8836bcbb00#98627f862e0f913711ad2431077bcb8836bcbb00"
+version = "0.10.2"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "056e08bdf09276d03df90da1f01b22e70a18e98200a37a7f80fb5cd9f1bd87bb"
 dependencies = [
  "ankql",
  "ankurah-core-types",
@@ -171,8 +179,9 @@ dependencies = [
 
 [[package]]
 name = "ankurah-digest-tree"
-version = "0.10.0"
-source = "git+https://github.com/ankurah/ankurah?rev=98627f862e0f913711ad2431077bcb8836bcbb00#98627f862e0f913711ad2431077bcb8836bcbb00"
+version = "0.10.2"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "fddc8ea098d6408aae4826a9da28d497ada573f3e6a2a64183943b8d75560bb6"
 dependencies = [
  "ankurah-core-types",
  "blake3",
@@ -186,8 +195,9 @@ dependencies = [
 
 [[package]]
 name = "ankurah-evpack"
-version = "0.10.0"
-source = "git+https://github.com/ankurah/ankurah?rev=98627f862e0f913711ad2431077bcb8836bcbb00#98627f862e0f913711ad2431077bcb8836bcbb00"
+version = "0.10.2"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "848eb44e3d716f86765928a27b89d9026f3d8def27c08c55c9b6a72f426dab08"
 dependencies = [
  "ankurah-core-types",
  "base64",
@@ -195,8 +205,9 @@ dependencies = [
 
 [[package]]
 name = "ankurah-proto"
-version = "0.10.0"
-source = "git+https://github.com/ankurah/ankurah?rev=98627f862e0f913711ad2431077bcb8836bcbb00#98627f862e0f913711ad2431077bcb8836bcbb00"
+version = "0.10.2"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "0a4c28446220a42230eb0ff9454d58ffb54d29c2b93afa5c4e6730394cd5fe54"
 dependencies = [
  "ankql",
  "ankurah-core-types",
@@ -208,6 +219,7 @@ dependencies = [
  "getrandom 0.3.4",
  "rand 0.9.5",
  "serde",
+ "serde_json",
  "sha2",
  "strum 0.27.2",
  "thiserror 1.0.69",
@@ -217,8 +229,9 @@ dependencies = [
 
 [[package]]
 name = "ankurah-signals"
-version = "0.10.0"
-source = "git+https://github.com/ankurah/ankurah?rev=98627f862e0f913711ad2431077bcb8836bcbb00#98627f862e0f913711ad2431077bcb8836bcbb00"
+version = "0.10.2"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "d403cbd126b0bc96c36272dafd36243c969011c67badf96ac7a4475477d67952"
 dependencies = [
  "reactive_graph",
  "tokio",
@@ -227,8 +240,9 @@ dependencies = [
 
 [[package]]
 name = "ankurah-storage-common"
-version = "0.10.0"
-source = "git+https://github.com/ankurah/ankurah?rev=98627f862e0f913711ad2431077bcb8836bcbb00#98627f862e0f913711ad2431077bcb8836bcbb00"
+version = "0.10.2"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "35d4d6bd07bea9c5557a455e5046158f3d163ec977542030eaf85f8631c600fb"
 dependencies = [
  "ankql",
  "ankurah-core",
@@ -243,8 +257,9 @@ dependencies = [
 
 [[package]]
 name = "ankurah-storage-sled"
-version = "0.10.0"
-source = "git+https://github.com/ankurah/ankurah?rev=98627f862e0f913711ad2431077bcb8836bcbb00#98627f862e0f913711ad2431077bcb8836bcbb00"
+version = "0.10.2"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "e0d4edd105b01508f16bcfea053cbcfd98675ca328728ebecc63c5ee1bb96340"
 dependencies = [
  "ankql",
  "ankurah-core",
@@ -262,6 +277,23 @@ dependencies = [
  "thiserror 2.0.21",
  "tokio",
  "tracing",
+]
+
+[[package]]
+name = "ankurah-stream"
+version = "0.10.2"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "1faec1d0c54538be0f8e2c8c0aad429c88bd42722ca4767562b6792b77d2ff18"
+dependencies = [
+ "ankurah-core-types",
+ "ankurah-signals",
+ "ed25519-dalek",
+ "event-listener",
+ "futures",
+ "ryu",
+ "serde_json",
+ "sha2",
+ "thiserror 2.0.21",
 ]
 
 [[package]]
@@ -1559,6 +1591,12 @@ name = "rustversion"
 version = "1.0.23"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "cf54715a573b99ac80df0bc206da022bcd442c974952c7b9720069370852e21f"
+
+[[package]]
+name = "ryu"
+version = "1.0.23"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "9774ba4a74de5f7b1c1451ed6cd5285a32eddb5cccb8cc655a4e50009e06477f"
 
 [[package]]
 name = "scopeguard"

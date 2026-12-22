@@ -14,6 +14,10 @@
 //! | `json`            | `null`, `false`, `true`, an integer, a finite float or a text string, or |
 //! |                   | an array of those                                                        |
 //!
+//! An `entityid` value is a reference, and it travels as the id of the entity it refers to. A
+//! reference to an anonymous entity, which Ankurah names by its slot in a stream, has no form: the
+//! entity has no id, and the slot names it only within that stream.
+//!
 //! An integer reads as an `f64` because JavaScript's encoders write every integral number as one.
 //! A value goes through its type's `Property` impl both ways, as a stored entity's does, so that a
 //! value the type's own rule refuses is refused in an envelope too.
@@ -28,6 +32,14 @@ use ankurah_core_types::{EntityId, Value, ValueType};
 use super::cbor::{self, Item, Reader};
 
 pub(crate) use json::JsonWithoutForm;
+
+/// Why a value has no form in an envelope.
+#[derive(Debug)]
+pub(crate) enum ValueWithoutForm {
+    Json(JsonWithoutForm),
+    /// It refers to an anonymous entity, by its slot in a stream.
+    AnonymousReference,
+}
 
 /// Why a property's value in a received envelope does not read.
 #[derive(Debug, thiserror::Error)]
@@ -52,7 +64,7 @@ fn named(value_type: ValueType) -> &'static str {
         ValueType::I64 => "an i64",
         ValueType::F64 => "an f64",
         ValueType::Bool => "a bool",
-        ValueType::EntityId => "an entityid",
+        ValueType::Ref => "an entityid",
         ValueType::Object => "an object",
         ValueType::Binary => "a binary",
         ValueType::Json => "a json",
@@ -65,7 +77,7 @@ fn form(value_type: ValueType) -> &'static str {
         ValueType::I16 | ValueType::I32 | ValueType::I64 => "an integer",
         ValueType::F64 => "a float or an integer",
         ValueType::Bool => "true or false",
-        ValueType::EntityId | ValueType::Binary | ValueType::Object => "a byte string",
+        ValueType::Ref | ValueType::Binary | ValueType::Object => "a byte string",
         ValueType::Json => "null, true, false, a number or a text string, or an array of those",
     }
 }
@@ -81,7 +93,7 @@ pub(crate) const fn value_type(name: &str) -> ValueType {
         b"i64" => ValueType::I64,
         b"f64" => ValueType::F64,
         b"bool" => ValueType::Bool,
-        b"entityid" => ValueType::EntityId,
+        b"entityid" => ValueType::Ref,
         b"object" => ValueType::Object,
         b"binary" => ValueType::Binary,
         b"json" => ValueType::Json,
@@ -89,10 +101,11 @@ pub(crate) const fn value_type(name: &str) -> ValueType {
     }
 }
 
-/// Appends `value` in its form, in RFC 8949's core deterministic encoding. Refuses JSON with
-/// parts, integer literals with no exact representation, and floating overflow or underflow.
-/// Decimal/exponent JSON numbers otherwise use binary-double rounding.
-pub(crate) fn encode(value: &Value, out: &mut Vec<u8>) -> Result<(), JsonWithoutForm> {
+/// Appends `value` in its form, in RFC 8949's core deterministic encoding. Refuses a reference to
+/// an anonymous entity, JSON with parts, integer literals with no exact representation, and
+/// floating overflow or underflow. Decimal/exponent JSON numbers otherwise use binary-double
+/// rounding.
+pub(crate) fn encode(value: &Value, out: &mut Vec<u8>) -> Result<(), ValueWithoutForm> {
     match value {
         Value::I16(number) => cbor::write_integer(out, i64::from(*number)),
         Value::I32(number) => cbor::write_integer(out, i64::from(*number)),
@@ -100,9 +113,10 @@ pub(crate) fn encode(value: &Value, out: &mut Vec<u8>) -> Result<(), JsonWithout
         Value::F64(number) => cbor::write_float(out, *number),
         Value::Bool(truth) => out.push(if *truth { cbor::TRUE } else { cbor::FALSE }),
         Value::String(text) => cbor::write_text(out, text),
-        Value::EntityId(id) => cbor::write_bytes(out, &id.to_bytes()),
+        Value::Ref(id) => cbor::write_bytes(out, &id.to_bytes()),
+        Value::LocalRef { .. } | Value::StreamRef { .. } => return Err(ValueWithoutForm::AnonymousReference),
         Value::Object(bytes) | Value::Binary(bytes) => cbor::write_bytes(out, bytes),
-        Value::Json(json) => json::encode(json, out)?,
+        Value::Json(json) => json::encode(json, out).map_err(ValueWithoutForm::Json)?,
     }
     Ok(())
 }
@@ -132,8 +146,8 @@ pub(crate) fn decode(item: &[u8], value_type: ValueType) -> Result<Value, ValueP
             Value::F64(float)
         }
         (ValueType::Bool, Item::Bool(truth)) => Value::Bool(truth),
-        (ValueType::EntityId, Item::Bytes(bytes, _)) => {
-            Value::EntityId(EntityId::from_bytes(bytes.try_into().map_err(|_| ValueProblem::NotAnEntityId { len: bytes.len() })?))
+        (ValueType::Ref, Item::Bytes(bytes, _)) => {
+            Value::Ref(EntityId::from_bytes(bytes.try_into().map_err(|_| ValueProblem::NotAnEntityId { len: bytes.len() })?))
         }
         (ValueType::Binary, Item::Bytes(bytes, _)) => Value::Binary(bytes.to_vec()),
         (ValueType::Object, Item::Bytes(bytes, _)) => Value::Object(bytes.to_vec()),

@@ -1,4 +1,4 @@
-[29w3LiPgvBACXWea8uwd80lrcuJ-0xJWf7ERPsGCZMQ]
+[_T4Y2ZVUcjz3Vc36sj3PMk9Vuf8PTM4x5hS90sSJaJU]
 nonce: UIecP-nEaiy0cI0R2ujs-jsEdbaqBIxn2dglAazCGn0, timestamp: 2026-11-30T18:26:47.825Z
 lww: {
     label: "org.ankurah.commons.cognition.expectation"
@@ -6,7 +6,7 @@ lww: {
 }
 member: system:model
 
-[Zmk9Rt7Ts27pF4ssu2_NksRcqbJ-GzJSYzMSsf3rbVQ]
+[LoCDbK-8FW3R6Lt9m1Kz5QkWb0vtcTOfei27cthRfRM]
 nonce: 1g2EAFk-Sc7Yul2CQSxDFHo3BqVkTg40SLN-MwvA36I, timestamp: 2026-11-30T18:26:47.825Z
 lww: {
     name: "expects"
@@ -17,7 +17,7 @@ lww: {
 }
 member: system:property
 
-[Pz954bzwVAT6UbpkJ9rvilR0euvmB87omw5f8B4HtRQ]
+[L_ftjRvqvMxcjtHh4Og8S7ilOqOesuyzXCiBuslaevM]
 nonce: 4suS5jmg2Q_d2uIIQUyVR844bSAwBR3oltM7PckcWKI, timestamp: 2026-11-30T18:26:47.825Z
 lww: {
     model: $org.ankurah.commons.cognition.expectation
@@ -26,7 +26,7 @@ lww: {
 }
 member: system:model-property
 
-[BMO0kMCigkeLgt8MCDnmVcdPUteBzZrpAaPmjCdffZs]
+[gcdKh_9qdZlcRLcZ4dV1qux_eIpFlVwoWJggQO8N0-k]
 nonce: QxfutV7VERUy5ECFIsDijLjHmp8PmTHc5JAdh_-RTZg, timestamp: 2026-11-30T18:26:47.825Z
 lww: {
     name: "check"
@@ -37,7 +37,7 @@ lww: {
 }
 member: system:property
 
-[uv9bNC3_ngCUAm_za8k4DRCpezSYM9ez4NatH0F5I6A]
+[tmRM2Oxg7nmGSO8-BXw6bs9X078Vaxj1Vfbbgei7GY8]
 nonce: _cQb89_0XR__lCGs6orlhlE7n6rdIGGnqGmqjMKd0J0, timestamp: 2026-11-30T18:26:47.826Z
 lww: {
     model: $org.ankurah.commons.cognition.expectation
@@ -46,7 +46,7 @@ lww: {
 }
 member: system:model-property
 
-[1lcY_QAZaxYyp1LNOW3S3LvlFGNQ59F7BO4WJBG6EhM]
+[dAqyfKsxNoZevRoxSluvpC8vnFP80rebF3FqueP4xO4]
 nonce: LPU3s8-G91J2xP5lGskdtNaYtpDH8rcyhe8hvYQq3EQ, timestamp: 2026-11-30T18:26:47.826Z
 lww: {
     name: "due"
@@ -57,7 +57,7 @@ lww: {
 }
 member: system:property
 
-[wQx2KtkjOLvre4lGLRc5ZDJiXbsQH1KNQmsYnrrnieU]
+[BU9oK_cWkpgnnM7LTdCRTR0cbzU-L-yzcBu4eku8FWw]
 nonce: NDu1oU5DZbwWNFHKZB4sytNwVDSMbpmt_TCARVhsGZk, timestamp: 2026-11-30T18:26:47.826Z
 lww: {
     model: $org.ankurah.commons.cognition.expectation
@@ -66,7 +66,7 @@ lww: {
 }
 member: system:model-property
 
-[S6wzy5SoDjrCkygLVnaUH8JeqaAOgFyeuKMWBQMtYXA]
+[6V1cZhCvtj3qUBThzbe-Mfw7VZj48mqFG8TxKFTqgxY]
 nonce: SD3-0nGQvtwKduD1QNjxnS7LMRMzU5855eeK2t9pbIo, timestamp: 2026-11-30T18:26:47.826Z
 lww: {
     name: "counts_against"
@@ -77,7 +77,7 @@ lww: {
 }
 member: system:property
 
-[3ayQuCzZTIr3U7V3D-zqV8J2DzzXa_W08keWddYmrLM]
+[tAafHPPAtjtvealHNUXi3Uc_40QBQ27Zu_mnqLBfaZA]
 nonce: jwPqJtb6fWXCii5oGEfbjsjy6_F3sLNImH47XEihxHE, timestamp: 2026-11-30T18:26:47.826Z
 lww: {
     model: $org.ankurah.commons.cognition.expectation
@@ -86,7 +86,7 @@ lww: {
 }
 member: system:model-property
 
-[2KfKeiOfQQtRE86ikhzpwDgVJVrLg9tYFB7Ba2r9MsE]
+[EUs4S_w33WrEQKKXt8-76yuQ4IINumgjR94XiYnVZQY]
 nonce: I7q9Aoay0jgUTjXIfUFQAVvV4aQiCzF4P2oE2MBIFWQ, timestamp: 2026-11-30T18:26:47.826Z
 lww: {
     name: "probability"
@@ -97,7 +97,7 @@ lww: {
 }
 member: system:property
 
-[ORFBL8Sib0gyR9cFmNfnstBl54-PD8IwQ03DW8key44]
+[wH3U-EXGwZ7TxxF9WEkPct5sJd8XM9uUE5baeNunFOI]
 nonce: eyVyisRpVNF5A3Hq9wy6ruf4lyHuX58hsW0ZixTcH6M, timestamp: 2026-11-30T18:26:47.826Z
 lww: {
     model: $org.ankurah.commons.cognition.expectation

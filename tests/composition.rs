@@ -2,27 +2,21 @@
 
 use std::sync::Arc;
 
-use ankurah::{entity::LocalTrxEntity, policy::DEFAULT_CONTEXT, Context, EntityId, Model, Mutable, Node, PermissiveAgent};
+use ankurah::{policy::DEFAULT_CONTEXT, BaseComponent, Context, EntityId, Node, PermissiveAgent};
 use ankurah_commons::{
-    authority::{Grant, GrantView},
-    graph::{DynEdge, DynEdgeView, EDGE_KINDS},
-    identity::{KeyOwnership, KeyOwnershipView, Principal, PrincipalKind, PrincipalView},
+    authority::Grant,
+    graph::{DynEdge, EDGE_KINDS},
+    identity::{KeyOwnership, Principal, PrincipalKind},
     property::{Identity, RefList, Timestamp},
-    records::{Expiry, ExpiryView},
-    scopes::{Scope, ScopeMember, ScopeMemberView},
+    records::Expiry,
+    scopes::{Scope, ScopeMember},
 };
 use ankurah_storage_sled::SledStorageEngine;
 
 async fn context() -> Context {
     let node = Node::new_durable(Arc::new(SledStorageEngine::new_test().unwrap()), PermissiveAgent::new());
-    node.system.create().await.unwrap();
     node.wait_ready().await.unwrap();
     node.context_async(DEFAULT_CONTEXT).await.unwrap()
-}
-
-async fn attach<M: Model>(context: &Context, entity: &LocalTrxEntity, component: &M) {
-    let model = context.resolve_model_id::<M>().await.unwrap();
-    component.initialize_new_entity(entity, model, entity.system_epoch()).unwrap();
 }
 
 #[tokio::test]
@@ -40,10 +34,10 @@ async fn applications_and_grants_compose_with_keys_scopes_and_expiry() {
         .await
         .unwrap();
     let key = Identity::Ed25519([7; 32]);
-    attach(&context, application.entity(), &KeyOwnership { key }).await;
-    attach(&context, application.entity(), &ScopeMember { scope: scope.into() }).await;
+    application.add_components(KeyOwnership { key }).await.unwrap();
+    application.add_components(ScopeMember { scope: scope.into() }).await.unwrap();
     let application_id = application.id();
-    let permission = EntityId::from_base64(Scope::descriptor().explicit_id.unwrap()).unwrap();
+    let permission = Scope::descriptor().explicit_id.unwrap();
     let grant = transaction
         .create(&Grant {
             grantor: owner.into(),
@@ -56,18 +50,18 @@ async fn applications_and_grants_compose_with_keys_scopes_and_expiry() {
         .await
         .unwrap();
     let expires = Timestamp::from_unix_millis(2_000_000_000_000);
-    attach(&context, grant.entity(), &Expiry { expires }).await;
+    grant.add_components(Expiry { expires }).await.unwrap();
     transaction.commit().await.unwrap();
 
-    let applications = context.fetch::<(PrincipalView, KeyOwnershipView, ScopeMemberView)>("kind = 'application'").await.unwrap();
+    let applications = context.fetch::<(Principal, KeyOwnership, ScopeMember)>("kind = 'application'").await.unwrap();
     assert_eq!(applications.len(), 1);
     let (application, ownership, membership) = &applications[0];
     assert_eq!(application.id(), application_id);
     assert_eq!(ownership.key().unwrap(), key);
-    assert_eq!(membership.scope().unwrap().id(), scope);
-    let grants = context.fetch::<(GrantView, ExpiryView)>("may_delegate = true").await.unwrap();
+    assert_eq!(membership.scope().unwrap().id().unwrap(), scope);
+    let grants = context.fetch::<(Grant, Expiry)>("may_delegate = true").await.unwrap();
     assert_eq!(grants.len(), 1);
-    assert_eq!(grants[0].0.grantee().unwrap().id(), application_id);
+    assert_eq!(grants[0].0.grantee().unwrap().id().unwrap(), application_id);
     assert_eq!(grants[0].0.targets().unwrap(), RefList(vec![scope]));
     assert_eq!(grants[0].1.expires().unwrap(), expires);
 }
@@ -84,11 +78,11 @@ async fn a_scope_can_belong_to_two_other_scopes_through_edges() {
         transaction.create(&DynEdge { from: child, to: parent, kind: kind.into() }).await.unwrap();
     }
     transaction.commit().await.unwrap();
-    let edges = context.fetch::<DynEdgeView>(format!("\"from\" = '{}'", child)).await.unwrap();
+    let edges = context.fetch::<DynEdge>(format!("\"from\" = '{}'", child)).await.unwrap();
     let mut parents = edges.iter().map(|edge| edge.to().unwrap()).collect::<Vec<_>>();
     parents.sort();
     let mut expected = vec![first, second];
     expected.sort();
     assert_eq!(parents, expected);
-    assert!(edges.iter().all(|edge| edge.kind().unwrap().id() == kind));
+    assert!(edges.iter().all(|edge| edge.kind().unwrap().id().unwrap() == kind));
 }

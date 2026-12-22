@@ -7,7 +7,7 @@ use ankurah_core::property::{Property, PropertyError};
 use ankurah_core_types::{EntityId, ValueType};
 use bytes::Bytes;
 
-use crate::encoding::value::{self, JsonWithoutForm};
+use crate::encoding::value::{self, JsonWithoutForm, ValueWithoutForm};
 use crate::ValueProblem;
 
 #[cfg(test)]
@@ -56,6 +56,10 @@ pub enum EncodeError {
     /// overflows or underflows. Decimal/exponent forms otherwise keep binary-double rounding.
     #[error("property {property} of component {component} holds a JSON number whose integer form loses precision or whose floating form overflows or underflows")]
     JsonNumberOutOfRange { component: EntityId, property: EntityId },
+    /// An envelope carries a reference as the id of the entity it names. An anonymous entity has
+    /// none, and its slot names it only within the stream that holds it.
+    #[error("property {property} of component {component} holds a reference to an anonymous entity, by its slot in a stream, which no envelope carries")]
+    AnonymousReference { component: EntityId, property: EntityId },
 }
 
 /// Why components a reader asked for did not read.
@@ -100,8 +104,9 @@ impl PropertyWriter {
         }
         let mut bytes = Vec::new();
         value::encode(&value, &mut bytes).map_err(|without_form| match without_form {
-            JsonWithoutForm::WithParts => EncodeError::JsonWithParts { component, property },
-            JsonWithoutForm::NumberOutOfRange => EncodeError::JsonNumberOutOfRange { component, property },
+            ValueWithoutForm::Json(JsonWithoutForm::WithParts) => EncodeError::JsonWithParts { component, property },
+            ValueWithoutForm::Json(JsonWithoutForm::NumberOutOfRange) => EncodeError::JsonNumberOutOfRange { component, property },
+            ValueWithoutForm::AnonymousReference => EncodeError::AnonymousReference { component, property },
         })?;
         self.properties.push((property, bytes));
         Ok(())

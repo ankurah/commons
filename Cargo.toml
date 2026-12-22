@@ -49,9 +49,7 @@ jiff = ["dep:jiff"]
 ankurah-commons-envelope = { path = "envelope", optional = true }
 ankurah-commons-derive = { path = "derive", optional = true }
 # Consumers pin the same Ankurah revision so component and context types agree.
-ankurah = { git = "https://github.com/ankurah/ankurah", rev = "98627f862e0f913711ad2431077bcb8836bcbb00", features = [
-  "derive",
-] }
+ankurah = { version = "0.10.2", default-features = false, features = ["core", "derive"] }
 # Text encoding of public identities.
 base64 = "0.22.1"
 jiff = { version = "0.2", default-features = false, features = [
@@ -62,7 +60,7 @@ strum = { version = "0.26", features = ["derive"] }
 ulid = { version = "1", features = ["serde"] }
 
 [dev-dependencies]
-ankurah-storage-sled = { git = "https://github.com/ankurah/ankurah", rev = "98627f862e0f913711ad2431077bcb8836bcbb00" }
+ankurah-storage-sled = "0.10.2"
 serde_json = "1"
 tokio = { version = "1", features = ["macros", "rt"] }
 

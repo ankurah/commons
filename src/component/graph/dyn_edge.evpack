@@ -1,8 +1,8 @@
-[-InJtyyTNVfdmzs8Ls9TyYI3pzMk1wH_1WHyPkrzhEE]
+[ydZdpDyU4I4qrkEVPbN7tSpcWexF4FvjIWx7aQPRiQs]
 nonce: N_p25MT6yu867zmo8dgabPrrvdq6F74PuAS3bt9AlQk, timestamp: 2026-11-30T18:26:47.824Z
 lww: { label: "org.ankurah.commons.graph.dyn_edge", name: "DynEdge" }, member: system:model
 
-[wKjqbD0lK4KBUr7YKwg0sHXIH5YsD4WSgtUOCY2L9dg]
+[yad1yL-TW8KBS9NSCVeWG8z-in7IbD1JvSKXUQmzXjY]
 nonce: ayU8I4JhEoD2crGFiq0MZjl4T2o__3qa1CR6OgtfvUc, timestamp: 2026-11-30T18:26:47.824Z
 lww: {
     name: "from"
@@ -13,7 +13,7 @@ lww: {
 }
 member: system:property
 
-[pFXSyVYA93BkriG-Sh1ELQnla_WL96qqFywClTGX1sY]
+[tHyHmhuRSviT0nq7FJSffZ-B1RiqsnYAFeHW6IT1kE0]
 nonce: _LB12sE47l91Dy0dh38_4-yCYugMrnvIUzI6fsm5nTA, timestamp: 2026-11-30T18:26:47.824Z
 lww: {
     model: $org.ankurah.commons.graph.dyn_edge
@@ -22,7 +22,7 @@ lww: {
 }
 member: system:model-property
 
-[CNuWpnJSe4XHysY5T5Zf5uHRJ3Z89VyVmAQFw7_jjWs]
+[HsNqBW3NFRMd6RxkzxMecqJ2AnJFDTbUC3lrzaw1vnI]
 nonce: jMXsMlW9W4UMQTGeaYYTOiAr1YieAAlnxCbkN3zkdHg, timestamp: 2026-11-30T18:26:47.824Z
 lww: {
     name: "to"
@@ -33,7 +33,7 @@ lww: {
 }
 member: system:property
 
-[CDPzhCdBkZn99HhbVanjDf2FZDPS-0YcMyvvl_u_Fso]
+[yVhvfG0Y1Htpr9usjvOINGL1kLGNKqIacOfGNwKMtDI]
 nonce: 2toIInJA4X-dOyrEgFDi-_wnv6YvADjAnJ9LSthtVVE, timestamp: 2026-11-30T18:26:47.824Z
 lww: {
     model: $org.ankurah.commons.graph.dyn_edge
@@ -42,7 +42,7 @@ lww: {
 }
 member: system:model-property
 
-[vUW1ZkuXXZ3lFOSRwMIQwfAGq5CaIntzcMTYtD9urYo]
+[vj_stCOmpp2-KPancFAcIQFB3TGthILOhycRBVakc_w]
 nonce: QiC2ai8L_BKlXGRy9sggE-_fi20D1rL0vx1-_2PlpJo, timestamp: 2026-11-30T18:26:47.824Z
 lww: {
     name: "kind"
@@ -53,7 +53,7 @@ lww: {
 }
 member: system:property
 
-[JI8fCZU2Gid-5zHxcw4fmFZEv3s4Fs_SxL3JAAbwVVw]
+[lakIvKyLsBBLANo9XX4wFCNtwzHXVekCBdvI9okcMGM]
 nonce: KtLcZJpHdO5TBUUFnbkk2DQXDIe_GEvlrIZkqdhbICg, timestamp: 2026-11-30T18:26:47.824Z
 lww: {
     model: $org.ankurah.commons.graph.dyn_edge

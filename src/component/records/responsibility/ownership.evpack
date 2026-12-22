@@ -1,8 +1,8 @@
-[HHr_iPSBMyvI5go-eZaWy3oP0OYhVQ-b8eSFGDCEZD0]
+[BksR1nChlFinBZeOX-5vZdqB91BwukZkPeDO-vs0gh4]
 nonce: 7G-knikBShNMcVlhMrJJK4UEsNv8VjoHzYj2450vlKA, timestamp: 2026-11-30T18:26:47.818Z
 lww: { label: "org.ankurah.commons.records.ownership", name: "Ownership" }, member: system:model
 
-[qTG4JRD2nWNKQEGhRohVPLQcxK0-_ypSEVO9yWvlebo]
+[KdW_itubFV9LrBBY0_dEf7m4sz9uE2kaoutRlDtPaR8]
 nonce: g4la3KSL9iMCmZx2iZ1CIyg3sZb67FCLTpYfATKwmzE, timestamp: 2026-11-30T18:26:47.818Z
 lww: {
     name: "owner"
@@ -13,7 +13,7 @@ lww: {
 }
 member: system:property
 
-[_sqI4JeLj4b-DI1Waip9SNalLsZMSJdNSUtyfaxhzm4]
+[UJ8ejJ1WVxx6rebRnN5nDUWJI0riFdutO63K9AChhS4]
 nonce: hbAPBx1Bp9NCbEQS0biSNXvZSuXCII9VwLvMidmrnN0, timestamp: 2026-11-30T18:26:47.818Z
 lww: {
     model: $org.ankurah.commons.records.ownership

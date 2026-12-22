@@ -57,24 +57,21 @@ pub use rows::{DecodedRows, EntityRow, EntityRows, EntityRowsBuilder};
 /// envelope's users see.
 #[doc(hidden)]
 pub mod __private {
-    pub use ankurah_core::model::Model;
     pub use ankurah_core::property::Property;
-    pub use ankurah_core_types::EntityId;
+    pub use ankurah_core_types::{BaseComponent, EntityId};
 
     /// The Component derive validates these IDs when it compiles the declared mint.
-    pub fn component_id<M: Model>() -> EntityId {
-        EntityId::from_base64(M::descriptor().explicit_id.expect("a minted component has a definition ID"))
-            .expect("the Component derive validated the minted definition ID")
+    pub fn component_id<C: BaseComponent>() -> EntityId {
+        C::descriptor().explicit_id.expect("a minted component has a definition ID")
     }
 
-    pub fn property_id<M: Model>(field: &str) -> EntityId {
-        let property = M::descriptor()
+    pub fn property_id<C: BaseComponent>(field: &str) -> EntityId {
+        let property = C::descriptor()
             .properties
             .iter()
             .find(|property| property.field == field)
             .expect("the Component derive includes every non-ephemeral field");
-        EntityId::from_base64(property.explicit_id.expect("a minted field has a property ID"))
-            .expect("the Component derive validated the minted property ID")
+        property.explicit_id.expect("a minted field has a property ID")
     }
 
     /// Fails to compile, where a property is declared, when its value type has no form in an

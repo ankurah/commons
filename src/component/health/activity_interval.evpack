@@ -1,4 +1,4 @@
-[NDJ3bwCiL58cAyKxfY_xl9isnIBdi7V5fRsoBGwC9tI]
+[_xskfEKcFode3Ds-R1cQ5sRy7zViqukYzvRbdjVo4I0]
 nonce: shyNoJ9ae5L4kMhCOI1_KhLivNpoP-WrVseSs7WrZJ8, timestamp: 2026-11-30T18:26:47.818Z
 lww: {
     label: "org.ankurah.commons.health.activity_interval"
@@ -6,7 +6,7 @@ lww: {
 }
 member: system:model
 
-[Y5rQuXp_XmA6sO-cUKIrma0EZ7AYmschuSVTUMVLuP0]
+[i4tfwWHVE3ELeC3xVrVzIgb1Lu8F-xRiQqbPvYvrTtA]
 nonce: l78gh29MZGGUExszA0ElZppBRunvoo9gPWAFio7IepM, timestamp: 2026-11-30T18:26:47.818Z
 lww: {
     name: "activity"
@@ -17,7 +17,7 @@ lww: {
 }
 member: system:property
 
-[TOty2GuusH_CL3szRMciBxTU1sWKfvsUrFd8sXQDDsc]
+[qxh6tKn02MtT67FZceqVhLL0CaXiUUly8vp9GIoiwgk]
 nonce: 1IBMBMDmnRon_iSScTXEEktiL4DHcDffj4jWTBiE6A0, timestamp: 2026-11-30T18:26:47.819Z
 lww: {
     model: $org.ankurah.commons.health.activity_interval
@@ -26,7 +26,7 @@ lww: {
 }
 member: system:model-property
 
-[CFijHm8ZdXcl7LqnV7kGntgFmhA-WdJSre4V2_C1vzA]
+[H4jWUGH6V0DmRof2xJ2DWRMROots9lcyNPTFlRhtgXc]
 nonce: JNJoz8fCe5HDLkK3PwFu4amWJ7SQ8j6orNlZBAfmrC8, timestamp: 2026-11-30T18:26:47.819Z
 lww: {
     name: "kind"
@@ -37,7 +37,7 @@ lww: {
 }
 member: system:property
 
-[_62G-Qx2MBVXH363yaR-9NPCJ0lTHkhtH1QyD1kiqAQ]
+[o51D8k0nIKWaB-rrmBn9Rh0Hsky-xkAIRGsiS-VOi4E]
 nonce: FhO8lSlpjsuCK3MgBdcfsOfSPBX6nsHtRtj-oyQlIlM, timestamp: 2026-11-30T18:26:47.819Z
 lww: {
     model: $org.ankurah.commons.health.activity_interval
@@ -46,7 +46,7 @@ lww: {
 }
 member: system:model-property
 
-[dugyvGx2crQACLfrUBEirH_NJp2LvNuFEHpGIWgKHes]
+[Trgxdl_c9xmpJNqT3gV1WoexxK5tnozmER4VexnwIHw]
 nonce: S_fexe-0KznKeECzQg6NV4u7FKnwybGGfb5Fjt4dLJk, timestamp: 2026-11-30T18:26:47.819Z
 lww: {
     name: "started_at"
@@ -57,7 +57,7 @@ lww: {
 }
 member: system:property
 
-[X5MC5GCYwywMI-B9Z7blMnqYR2WayTeRiRRQEKmO2V0]
+[nkA1nCvLTITlEzHeuUbNgdCB1tiVEmtnYku9-04Nxk8]
 nonce: 3smCmMCdn_Gtlah1XveVc85ZAKVOeFuGhucYwdJm-bE, timestamp: 2026-11-30T18:26:47.819Z
 lww: {
     model: $org.ankurah.commons.health.activity_interval
@@ -66,7 +66,7 @@ lww: {
 }
 member: system:model-property
 
-[XUgoodHd0uPmxwjwN_YQlpdhbHJK87qY8buXOwn8XZc]
+[gLoq2r7gnesplvCTUka4xKy7fTr6ngMlvMOl4uEqdVE]
 nonce: CL-jUae7aM0aaZITfUCMWLEgsLX6RhPbtmUWABDXrCo, timestamp: 2026-11-30T18:26:47.819Z
 lww: {
     name: "ended_at"
@@ -77,7 +77,7 @@ lww: {
 }
 member: system:property
 
-[P9t_egzdhXT1yH1p-h-ZU0RakqURUWWxdLZEO4l1UtI]
+[hrBBNdVnupCBrHkmUVyv32saIdUBcwZ9eO0TAyzkhRQ]
 nonce: 5QagKtIpDaGRmZj-y_OM1KUpT-M9Ee6kuhoyTprEgiY, timestamp: 2026-11-30T18:26:47.819Z
 lww: {
     model: $org.ankurah.commons.health.activity_interval

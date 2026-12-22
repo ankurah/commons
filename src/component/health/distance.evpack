@@ -1,8 +1,8 @@
-[hDPAyWseh7e_2rmLk-tAhoxBHl8W73lHl8AQPhvFyqY]
+[0T7zk4ZpyTDQnZ7Ahs5efmW28QMbv41UFHXes_BlkeU]
 nonce: oDzmrY8_GB4WxvOjIN5TlUQYDv5_pQBGMa1bBidTx1A, timestamp: 2026-11-30T18:26:47.819Z
 lww: { label: "org.ankurah.commons.health.distance", name: "Distance" }, member: system:model
 
-[l0A3WwLVwXVmOW8xjxZyWUMYhLBSCBSV6RAsfEGQ3Hs]
+[Z9NsQB8Z5surNNrPF8RtOIrmMhkT5joCW43o9HTd0UE]
 nonce: 3PdOKKATUquQCx7oT2xYsBNi6vRQH7YeiNNpryPnaAw, timestamp: 2026-11-30T18:26:47.819Z
 lww: {
     name: "meters"
@@ -13,7 +13,7 @@ lww: {
 }
 member: system:property
 
-[VJTvT9CbdvC61WC2J4x_FKwGDOaehf51BDDrxutuDMk]
+[RZrpJcSpj4K9xovw5s3sLEvkxQm8TyAq72M69awjVSU]
 nonce: WBIR9PAFIP4xOL2UP0f3c2ng2LBs_owPicdUnV6fJxg, timestamp: 2026-11-30T18:26:47.819Z
 lww: {
     model: $org.ankurah.commons.health.distance
