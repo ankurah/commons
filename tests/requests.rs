@@ -1,6 +1,6 @@
 #![cfg(feature = "requests")]
 
-use ankurah::{BaseComponent, EntityId};
+use ankurah::{BaseComponent, Component, EntityId};
 use ankurah_commons::{
     property::{RefList, Ulid},
     requests::{AuthToken, NotUnderstood, Refusal, Request, Response},
@@ -50,15 +50,43 @@ async fn a_response_can_explain_refusal_and_unknown_components() {
     assert_eq!(received.get::<(Response, Refusal, NotUnderstood)>().unwrap(), (response, refusal, unknown));
 }
 
-#[test]
-fn credential_contents_never_appear_in_debug() {
+// The same definition declared in a different Rust field order must keep its wire identity.
+#[derive(Component)]
+#[component(mint = "../src/component/requests/auth_token.evpack", no_ffi, must_understand)]
+pub struct ReorderedToken {
+    #[active_type(LWW)]
+    credential: Vec<u8>,
+    #[active_type(LWW)]
+    format: EntityId,
+}
+
+#[tokio::test]
+async fn rust_field_order_does_not_change_property_identity_or_bytes() {
+    let format = EntityId::from_bytes([5; 32]);
+    let credential = vec![1, 2, 3];
+    let original = encode((AuthToken { format, credential: credential.clone() },)).await;
+    let reordered = encode((ReorderedToken { credential, format },)).await;
+    assert_eq!(original, reordered);
+    assert_eq!(decode(&reordered).await.entry_point().unwrap().get::<AuthToken>().unwrap().format, format);
+}
+
+#[tokio::test]
+async fn credential_contents_never_appear_in_typed_or_graph_debug() {
     let token = AuthToken { format: EntityId::from_bytes([9; 32]), credential: b"secret credential".to_vec() };
     let other = AuthToken { credential: vec![241; token.credential.len()], ..token.clone() };
+    let decoded = decode(&encode((token.clone(),)).await).await;
+    let other_decoded = decode(&encode((other.clone(),)).await).await;
 
     // Changing only credential bytes must not affect Debug, regardless of whether a
     // formatter would render them as text, escaped bytes, hex, or decimal numbers.
-    assert_eq!(format!("{token:?}"), format!("{other:?}"));
-    assert_eq!(format!("{token:#?}"), format!("{other:#?}"));
+    for (left, right) in [
+        (&token as &dyn std::fmt::Debug, &other as &dyn std::fmt::Debug),
+        (&decoded, &other_decoded),
+        (&decoded.entry_point().unwrap(), &other_decoded.entry_point().unwrap()),
+    ] {
+        assert_eq!(format!("{left:?}"), format!("{right:?}"));
+        assert_eq!(format!("{left:#?}"), format!("{right:#?}"));
+    }
 }
 
 #[cfg(feature = "records")]
